@@ -709,7 +709,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.hidden=true});
 function fillPer(){perSel.innerHTML=PER.map((pp,i)=>`<option value="${i}"${pp===per?' selected':''}>${pp[1]}. kvartál ${pp[0]}</option>`).join('')}
 
 /* ===== Ukladanie: localStorage + OneDrive (Microsoft Graph, OAuth2 PKCE) – rovnako ako BENCON ===== */
-const DEFAULT_CLIENT_ID='';
+const DEFAULT_CLIENT_ID='e59a31d9-a353-4d19-9d57-aa3cfa7fdbbd';
 const OD_SCOPES='Files.ReadWrite offline_access openid profile';
 const OD_AUTH='https://login.microsoftonline.com/common/oauth2/v2.0';
 const lsGet=(k,d=null)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
