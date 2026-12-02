@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Výkony</title>
+<meta name="theme-color" content="#2b59ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Výkony">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Výkony – evidencia produkcie a rozpracovanosti klientov. Jeden súbor, dáta v JSON na OneDrive.
+   IDEA hotová aplikácia, ktorá sa dá preklikať
+   PICTURE okno aplikácie so 4 obrazovkami (Prehľad, Plán mesiaca, Klienti, Hypotéky)
+   COLOUR čistá biela, atramentová čierna, kobaltová modrá
+   TYPE Plus Jakarta Sans
+   LAYOUT nadpis, pod tým okno aplikácie na celú šírku; na mobile pod sebou */
+html{color-scheme:light;--bg:#ffffff;--ink:#15171c;--mut:#6b7280;--line:#eceef2;--card:#f7f8fb;--win:#ffffff;--g:#2b59ff;--on:#ffffff;--soft:#eef2ff;--coral:#f0603c;--ff:"Plus Jakarta Sans";--hw:600;--r:16px;--sh:0 1px 2px rgba(16,24,40,.04),0 20px 60px rgba(30,50,120,.08);--winb:1px solid #eceef2;--plan:#b8c7ff;--min:#f6a5a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ff),system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+h1,h2,h3{font-family:var(--ff),sans-serif;font-weight:var(--hw);letter-spacing:-.025em;line-height:1.1;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:16ch}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.lead p{margin:0;color:var(--mut);font-size:17px;max-width:60ch}
+.win{background:var(--win);color:var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:var(--winb);display:grid;grid-template-columns:210px minmax(0,1fr);min-height:600px}
+.side{background:var(--win);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:var(--hw);font-size:19px;padding:0 12px 18px;letter-spacing:-.02em}
+.brand span{color:var(--mut);font-size:13px;font-weight:400}
+.tab{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;color:var(--mut)}
+.tab:hover{background:var(--card);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.tab{display:flex;align-items:center;gap:11px}
+.tab svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true] svg{color:var(--g)}
+.tab:focus-visible{outline:2px solid var(--g)}
+.side .q{margin-top:auto;font-size:13px;color:var(--mut);padding:10px 12px}
+.main{padding:26px clamp(16px,2.8vw,36px)}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+.mh h2{font-size:24px}
+.mh small{color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:calc(var(--r) - 4px);padding:16px 18px}
+.kpi b{display:block;font-weight:var(--hw);font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.gbar{height:6px;border-radius:99px;background:#dfe5ff;margin-top:10px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.kpi span{display:block}
+.kpi.hi{background:var(--g);color:var(--on)}.kpi.hi span{color:var(--on);opacity:.8}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:18px 20px}
+.box h3{font-size:16px;margin-bottom:10px}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) max-content;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.track{position:relative;height:22px;background:var(--card);border-radius:99px;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--g);opacity:.18;border-radius:99px}
+.track em{position:absolute;inset:5px auto 5px 5px;background:var(--g);border-radius:99px}
+.mon{margin:14px 0 4px}
+.mname{font-weight:600;font-size:14px;margin-bottom:4px}
+.brow,.axis{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px;margin:3px 0}
+.brow>span:first-child{color:var(--mut)}
+.bt{height:12px;position:relative}
+.bt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 99px 99px 0}
+.axis{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.axis div{position:relative;height:16px}
+.axis em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.pie{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
+.pie svg{width:100%;max-width:190px;height:auto;margin:4px auto 0;display:block}
+.pt{font-size:26px;font-weight:600;fill:var(--ink)}.ps{font-size:12px;fill:var(--mut)}
+.pl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.pl li{display:grid;grid-template-columns:12px minmax(0,1fr) max-content 4.2em;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.pl li span{overflow-wrap:anywhere}
+.pl b,.pl em{white-space:nowrap}
+.pl s{width:12px;height:12px;border-radius:3px}
+.pl b{font-weight:600;font-variant-numeric:tabular-nums}
+.pl em{font-style:normal;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.legend{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.legend s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;text-decoration:none}
+.alert{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.alert:first-of-type{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--coral)}
+.dot.ok{background:var(--g)}.dot.info{background:#ffb400}
+.seg{display:inline-flex;background:var(--card);border-radius:99px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--win);box-shadow:0 0 0 1px var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);padding:8px 6px}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer;border:0;font-family:inherit}
+.perw{display:block;padding:0 12px 16px}
+.perw span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.perw select,.mv{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:10px;background:var(--win) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E") no-repeat right 10px center/10px;font:500 14px var(--ff),sans-serif;color:var(--ink);padding:8px 28px 8px 10px;cursor:pointer;width:100%}
+.mvb{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}
+.mvb:hover{color:var(--g);border-color:var(--g);background:var(--soft)}
+.mvb:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.mvb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pop{position:fixed;z-index:20;width:min(300px,calc(100vw - 24px));background:var(--win);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(16,24,40,.16);padding:14px;font-size:14px}
+.poph b{display:block;font-size:15px}.poph span{display:block;color:var(--mut);font-size:12.5px;margin:2px 0 8px}
+.popq{display:grid;grid-template-columns:4.4em minmax(0,1fr);align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.popq em{font-style:normal;color:var(--mut);font-size:12.5px}
+.popq div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.popq button{all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;background:var(--card);font-weight:500}
+.popq button:hover:not([disabled]),.popq button:focus-visible{background:var(--g);color:var(--on)}
+.popq button[disabled]{opacity:.35;cursor:default}
+.popx{all:unset;cursor:pointer;display:block;margin:8px 0 0 auto;color:var(--mut);font-size:13px;padding:4px 6px}
+.mv{width:auto;font-size:13px;padding:6px 26px 6px 10px;color:var(--mut)}
+.mv:hover,.perw select:hover{border-color:var(--mut)}
+.moved{font-size:12px;color:#8a5a00;margin-top:3px}
+.toast{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.toast span{flex:1 1 16em}
+.toast button,.btn{all:unset;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--g);padding:4px 8px;border-radius:8px}
+.toast button:hover,.btn:hover{background:var(--win)}
+.btn{border:1px dashed var(--g);margin-top:6px;padding:8px 12px}
+.empty{color:var(--mut);text-align:center;padding:28px 8px}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.inp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--win)}
+.inp input{all:unset;width:5.5em;text-align:right;font:500 15px var(--ff),sans-serif;padding:7px 6px 7px 0;font-variant-numeric:tabular-nums}
+.inp em{font-style:normal;color:var(--mut);font-size:13px}
+.inp:focus-within{border-color:var(--g)}
+.klist,.slist{list-style:none;margin:0;padding:0}
+.klist li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.klist s{width:12px;height:12px;border-radius:3px}
+.klist input[type=text]{border:0;font:15px var(--ff),sans-serif;color:var(--ink);background:none;padding:5px 4px;border-radius:6px}
+.klist input[type=text]:focus{outline:1px solid var(--g)}
+.sw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.slist li{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:13px;color:var(--mut)}
+.slist em{font-style:normal}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.chk input,.sw input{accent-color:var(--g);width:16px;height:16px;margin-top:2px}
+@media(max-width:860px){.perw{padding:0;width:100%;margin-bottom:6px}.sets{grid-template-columns:minmax(0,1fr)}}
+.mhr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btnp{all:unset;cursor:pointer;background:var(--g);color:var(--on);font-weight:600;font-size:14px;padding:9px 16px;border-radius:99px}
+.btnp:hover{filter:brightness(1.08)}.btnp:focus-visible,.btns:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btns{all:unset;cursor:pointer;font-weight:500;font-size:14px;padding:9px 14px;border-radius:99px;color:var(--mut)}
+.btns:hover{background:var(--card);color:var(--ink)}
+.nt{display:inline-block;margin-left:8px;font-size:11.5px;color:var(--mut);background:var(--card);border-radius:6px;padding:1px 6px;cursor:help}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(15,20,35,.32);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.dlg{background:var(--win);color:var(--ink);border-radius:18px;width:min(520px,100%);padding:22px 24px;box-shadow:0 30px 80px rgba(16,24,40,.25);margin:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dh h2{font-size:22px}
+.dx{all:unset;cursor:pointer;font-size:24px;line-height:1;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+.dx:hover{background:var(--card)}
+.ff{display:block;margin-bottom:12px}
+.ff[hidden]{display:none}
+.ff>span:first-child{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+.ff>input,.ff>select,.ff>textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px var(--ff),sans-serif;color:var(--ink);background:var(--win)}
+.ff>select{appearance:none;-webkit-appearance:none;background:var(--win) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E") no-repeat right 12px center/11px;padding-right:32px;cursor:pointer}
+.ff>input:focus,.ff>select:focus,.ff>textarea:focus{outline:none;border-color:var(--g)}
+.ff textarea{resize:vertical;min-height:72px}
+.ff .inp{display:flex;padding:0 12px}.ff .inp input{width:100%;font-size:16px;padding:10px 6px 10px 0;text-align:left}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.ferr{color:#a8321f;background:#ffe4e0;border-radius:8px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+.ferr[hidden]{display:none}
+.kpan{border-top:1px solid var(--line);padding-top:12px;margin:4px 0 12px;font-size:14px}
+.fa{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fa span{flex:1}
+.del{all:unset;cursor:pointer;color:#a8321f;font-size:13.5px;font-weight:500;padding:8px 6px;border-radius:8px}
+.del:hover{background:#ffe4e0}
+@media(max-width:480px){.f2{grid-template-columns:minmax(0,1fr)}.dlg{padding:18px 16px}}
+.rtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.rtabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--mut)}
+.rtabs button span{font-size:12px;background:var(--card);border-radius:99px;padding:1px 7px;color:var(--mut)}
+.rtabs button:hover{color:var(--ink);border-color:var(--mut)}
+.rtabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--on)}
+.rtabs button[aria-pressed=true] span{background:rgba(255,255,255,.22);color:var(--on)}
+.rtabs button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.rsec{margin-bottom:16px}
+.rsh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.rsh h3{margin:0 0 2px}.rsh small{color:var(--mut);font-size:13px}
+.btnp.sm{font-size:13px;padding:7px 13px;white-space:nowrap}
+.rt tbody tr{cursor:pointer}.rt tbody tr:hover td{background:var(--card)}
+.rt b{font-weight:500}
+.ok{color:#16703a;font-weight:700}.mu{color:var(--mut)}
+.ff2{margin:30px 0 12px}
+.tsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tsum div{position:relative;background:var(--card);border-radius:12px;padding:12px 14px;overflow:hidden}
+.tsum b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}.tsum span{font-size:13px;color:var(--mut)}
+.tsum .bad b{color:#c2410c}
+.tsum .alld{background:#22a55a;color:#fff;animation:celpop .5s cubic-bezier(.2,1.4,.4,1)}.tsum .alld span{color:#e3f7ea}.tsum .alld i{background:#fff;opacity:.5}.tsum i{position:absolute;left:0;bottom:0;height:4px;background:var(--g)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tbar input[type=search]{flex:1 1 200px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:14px var(--ff),sans-serif;color:var(--ink);background:var(--win)}
+.tbar input[type=search]:focus{outline:none;border-color:var(--g)}
+.tsw{font-size:14px;color:var(--mut);align-items:center}
+.sug{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.sug>b{display:block;font-size:13px;margin-bottom:6px}
+.sgi{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(43,89,255,.12);font-size:14px}
+.sgi:first-of-type{border-top:0}
+.sgi span{flex:1}.sgi em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
+.sgi button{all:unset;cursor:pointer;font-weight:600;font-size:13px;color:var(--g);padding:5px 8px;border-radius:8px;white-space:nowrap}
+.sgi button:hover{background:var(--win)}
+.sgx{all:unset;cursor:pointer;color:var(--mut);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tcol{background:var(--card);border-radius:16px;padding:12px 10px 10px}
+.tch2{display:flex;align-items:center;gap:8px;padding:2px 6px 10px;font-size:15px}
+.tch2 .cnt{margin-left:auto;font-size:13px;color:var(--mut);background:var(--win);border-radius:99px;padding:1px 9px}
+.pd{width:9px;height:9px;border-radius:50%;flex:none}
+.p-v .pd{background:#ef4444}.p-s .pd{background:#f5a524}.p-n .pd{background:#94a3b8}
+.tl{min-height:90px;display:flex;flex-direction:column;gap:8px;border-radius:12px;padding:2px;transition:background .15s}
+.tl.over{background:var(--soft)}
+.tc{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:var(--win);border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 10px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:box-shadow .15s,transform .15s}
+.tc:hover{box-shadow:0 6px 18px rgba(16,24,40,.08);transform:translateY(-1px)}
+.tc.drag{opacity:.4}
+.p-v .tc{border-left:3px solid #ef4444}.p-s .tc{border-left:3px solid #f5a524}.p-n .tc{border-left:3px solid #94a3b8}
+.tck{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;border:1.6px solid #c3c9d4;display:grid;place-items:center;margin-top:1px}
+.tck svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tck:hover{border-color:#22a55a}.tck:hover svg{opacity:.5;stroke:#22a55a}
+.tc.done .tck{background:#22a55a;border-color:#22a55a}.tc.done .tck svg{opacity:1;stroke:#fff}
+.tck:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.tt{font-size:14.5px;font-weight:500;line-height:1.35}
+.tc.done .tt{color:var(--mut);text-decoration:line-through;text-decoration-color:#c3c9d4}
+.tc.done{background:transparent;box-shadow:none}
+.tm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tch{font-size:12px;color:var(--mut);background:var(--card);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tch.late{background:#ffe4e0;color:#a8321f;font-weight:600}.tch.today{background:#e8eeff;color:#1f45d6;font-weight:600}
+.tph{height:44px;border:2px dashed var(--g);border-radius:12px;background:var(--soft)}
+.tempty{font-size:13px;color:var(--mut);text-align:center;padding:24px 8px;border:1.5px dashed var(--line);border-radius:12px}
+.tadd input{width:100%;border:0;background:transparent;font:500 14px var(--ff),sans-serif;color:var(--mut);padding:10px 8px;margin-top:4px;border-radius:10px}
+.tadd input:focus{outline:none;background:var(--win);color:var(--ink);box-shadow:0 0 0 1px var(--g)}
+.tdlg{width:min(600px,100%)}
+.tdone{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.tdone input{accent-color:#22a55a;width:18px;height:18px}
+.prsel{display:flex;gap:8px;flex-wrap:wrap}
+.prsel button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.prsel button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.subl{list-style:none;margin:0 0 8px;padding:0}
+.subl li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.subl .chk input{accent-color:#22a55a}
+.sdone{text-decoration:line-through;color:var(--mut)}
+.subadd{display:flex;gap:8px;flex-wrap:wrap}
+.subadd input{flex:1 1 200px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:15px var(--ff),sans-serif}
+.subadd input:focus{outline:none;border-color:var(--g)}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.tsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.demo{all:unset;cursor:pointer;color:var(--g);font-weight:600;margin-left:4px}
+.demo:hover{text-decoration:underline}
+.cel{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(15,20,35,.18);animation:celin .3s ease-out}
+.cel.out{opacity:0;transition:opacity .4s}
+.cel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
+.celc{position:relative;background:var(--win);border-radius:22px;padding:28px 34px 22px;text-align:center;box-shadow:0 30px 80px rgba(16,24,40,.25);display:grid;justify-items:center;gap:6px;animation:celpop .5s cubic-bezier(.2,1.4,.4,1)}
+.celr{width:64px;height:64px;border-radius:50%;background:#22a55a;display:grid;place-items:center;margin-bottom:6px}
+.celr svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:celck .5s .25s forwards}
+.celc b{font-size:24px;letter-spacing:-.02em}.celc span{color:var(--mut);font-size:15px}
+.celc button{all:unset;cursor:pointer;margin-top:10px;background:var(--g);color:#fff;font-weight:600;padding:9px 22px;border-radius:99px}
+@keyframes celin{from{opacity:0}}
+@keyframes celpop{from{transform:scale(.6);opacity:0}}
+@keyframes celck{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.cel,.celc,.celr svg{animation:none}.celr svg{stroke-dashoffset:0}}
+.stav{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;font:600 13px/1 var(--ff),sans-serif;padding:7px 28px 7px 12px;cursor:pointer;background-repeat:no-repeat;background-position:right 10px center;background-size:10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E")}
+.stav:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.s-k{background-color:#ffe4e0;color:#a8321f}
+.s-a{background-color:#fff1d9;color:#8a5a00}
+.s-p{background-color:#e8eeff;color:#1f45d6}
+.s-s{background-color:#f0eaff;color:#6236c9}
+.s-d{background-color:#d9f4e2;color:#16703a}
+.p-done{background:var(--soft);color:var(--ink)}
+.p-wait{background:light-dark(#fff0d6,#3a2c10);color:light-dark(#8a5a00,#ffcf70)}
+.p-zero{background:light-dark(#ffe3de,#3d1d18);color:light-dark(#a8321f,#ff9c8c)}
+.cl{all:unset;cursor:pointer;font-weight:500;border-bottom:1px dashed var(--mut)}
+.sum td{font-weight:700;border-bottom:0}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--card);border-radius:calc(var(--r) - 4px);padding:12px;min-height:280px}
+.col h3{font-size:14px;margin:0 2px 10px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mut);font-weight:500}
+.cd{background:var(--win);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:13.5px}
+.cd b{display:block;font-size:14px}
+.cd span{color:var(--mut)}
+.panel{margin-top:16px;border:1px solid var(--g);border-radius:calc(var(--r) - 4px);padding:16px 18px}
+.panel[hidden]{display:none}
+.tip{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.sec{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 56px;padding-block:48px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h2{font-size:clamp(24px,2.8vw,32px)}
+.sec p{margin:0 0 12px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.c{background:var(--win);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:18px 20px;font-size:15px}
+.c h3{font-size:17px;margin-bottom:6px}
+.c p{margin:0}
+.c.rec{background:var(--g);color:var(--on);border-color:var(--g)}.c.rec p{color:var(--on);opacity:.85}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;background:var(--on);color:var(--g);border-radius:99px;padding:1px 9px;margin-bottom:6px}
+ul.fx{margin:0;padding-left:20px}ul.fx li{margin-bottom:8px}
+.sheet{display:grid;grid-template-columns:2fr 1.3fr 1.6fr 1.4fr;gap:6px;font-size:13px}
+.sheet div{border-radius:6px;padding:10px;min-height:64px}
+.z1{background:var(--g);color:var(--on);grid-row:span 2}.z2{background:var(--line);color:var(--mut)}.z3{background:var(--soft)}.z4{background:light-dark(#fff0d6,#3a2c10)}.z5{background:var(--card);grid-column:1}
+@media(max-width:860px){.win{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.brand,.side .q{display:none}.tab{padding:8px 10px;font-size:14px}.grid2{grid-template-columns:minmax(0,1fr)}.lead,.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.sheet{grid-template-columns:1fr 1fr}.z1{grid-row:auto}.hide-s{display:none}}
+html,body{min-height:100%}
+.app{min-height:100vh;min-height:100dvh}
+.app .win{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100dvh}
+.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.main{padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));max-width:1300px}
+.sync{margin-top:auto;padding:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:grid;gap:6px}
+.sync .row{display:flex;align-items:center;gap:7px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#c3c9d4;flex:none}
+.sync.ok i{background:#22a55a}.sync.busy i{background:#f5a524}.sync.warn i{background:#ef4444}
+.sync button{all:unset;cursor:pointer;color:var(--g);font-weight:600}
+.toastx{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#15171c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100vw - 32px)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff1d9;color:#5c3d00;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.banner span{flex:1 1 16em}
+.banner button{all:unset;cursor:pointer;font-weight:600;font-size:13.5px;color:#8a5a00;padding:4px 8px;border-radius:8px}
+.banner button:hover{background:#fff}
+.djin{width:5em;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:inherit;text-align:right;background:var(--win);color:var(--ink)}
+.djin:focus{outline:none;border-color:var(--g)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fld input[type=text]{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:14px var(--ff),sans-serif;width:min(260px,100%)}
+.small{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+@media(max-width:860px){.side{position:static;height:auto;padding-top:calc(12px + env(safe-area-inset-top,0px))}.sync{width:100%;border-top:0;padding:4px 2px 0}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<div class="win">
+   <nav class="side" role="tablist">
+    <div class="brand">Výkony</div>
+    <label class="perw"><span>Obdobie</span><select id="per" aria-label="Obdobie"></select></label>
+    <button class="tab" role="tab" data-v="prehlad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Prehľad</button>
+    <button class="tab" role="tab" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg>Plán mesiaca</button>
+    <button class="tab" role="tab" data-v="klienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Rozpracovanosť klientov</button>
+    <button class="tab" role="tab" data-v="hypo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9l1.8 1.8L12.5 7.5M7.5 15.5l1.8 1.8 3.2-3.3M14.5 9.5H17M14.5 16H17"/></svg>To do List</button>
+    <button class="tab" role="tab" data-v="nast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>Nastavenia</button>
+    <div class="sync" id="sync"></div>
+   </nav>
+   <div class="main" id="main"></div>
+  </div>
+</div>
+<script>
+{
+const MN=['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'];
+const MG=['januára','februára','marca','apríla','mája','júna','júla','augusta','septembra','októbra','novembra','decembra'];
+const O=2026*12+9; // október 2026
+let data,A,DJ,S,PER,KAT,RD,T;
+// úvodné dáta: 4. kvartál 2026 z Google tabuľky
+const SEED_A=[
+['Roman Králik','hypotéka',2,390,null],['Roman Králik','poistenie domu',1,30,30],['Inchartio s. r. o.','poistenie auta',2,40,null],
+['Marek Berta','životné poistenie',0,80,81],['Peter Deďo','hypotéka',2,250,null],['Peter Dostál','hypotéka',1,190,190],
+['Juraj Krnavec','hypotéka',1,418.5,418],['Roman Králik','životné poistenie',0,217,217],['František Muzika','životné poistenie',1,86,86],
+['František Muzika','poistenie domu',0,20,20],['Matej Luky','poistenie domu',0,27,27],['Tomáš Plavecký','hypotéka',1,270,283],
+['Robert Futák','poistenie chaty',0,20,20],['Silvia Lachkovičová','hypotéka',1,90,90],['Peter Dostál','poistenie bytu',0,15,15],
+['Jakub Hanák','PZP',0,3,3],['Iveta Ambrová','PZP',0,4,4],['Martin Zahradník','hypotéka',2,200,null],
+['Silvia Lachkovičová','poistenie domu',0,24,24],['Romana Krochlaková','hypotéka',0,120,120],['Speedier s.r.o.','biznis úver',2,150,null],
+['Juraj Krnavec','poistenie bytov',1,18,18],['Iveta Ambrová','poistenie bytu',1,25,25],['Jakub Tej','poistenie domu',2,20,null],
+['Peter Dostál','životné poistenie',2,70,null],['Anna Hrišová','životné poistenie',2,120,null],['Elena Rečná','investície',2,0,null]
+].map(r=>({k:r[0],p:r[1],mk:O+r[2],pl:r[3],re:r[4],st:r[4]!=null?'Produkcia':r[3]===0?'Kontakt':r[2]===2&&/hypot|úver/.test(r[1])?'Poradenstvo':'Analýza',from:null}));
+const ST=[['Kontakt','s-k'],['Analýza','s-a'],['Poradenstvo','s-p'],['Servis','s-s'],['Produkcia','s-d']];
+const SEED_DJ={[O]:[187,187],[O+1]:[200,null]}; // dojednotkovanie
+const dj=mk=>DJ[mk]||[0,null];
+// nastavenia
+const SEED_S={bod:6,min:800,ciel:{},cielDef:2400,ponuka:true};
+const SEED_PER=[[2026,4],[2027,1],[2027,2],[2027,3],[2027,4]];
+const qs=([y,q])=>y*12+(q-1)*3;
+const pl=([y,q])=>`Q${q} ${y}`;
+const cielP=per=>S.ciel[pl(per)]??S.cielDef;
+const lab=mk=>MN[mk%12]+' '+Math.floor(mk/12);
+let per=null,pie='r',view='prehlad',mon=1,last=null;
+const SEED_KAT=[['Hypotéka','#2b59ff','hypot'],['Investície','#ec6aa0','invest'],['Životné poistenie','#20b2aa','život'],['Poistenie vozidla','#8b5cf6','auta|PZP'],['Poistenie nehnuteľnosti','#ffb020','domu|byt|chat'],['Poistenie podnikateľa','#0ea5e9','podnikat'],['Spotrebné úvery','#64748b','spotreb'],['Podnikateľské úvery','#0f3d91','biznis|podnikateľsk'],['2. pilier','#84cc16','^2\\.'],['3. pilier','#f97316','^3\\.']].map(([n,c,rx])=>({n,c,rx,on:true}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('sk-SK',{maximumFractionDigits:1});
+const eur=v=>new Intl.NumberFormat('sk-SK',{maximumFractionDigits:0}).format(v)+' €';
+const inPer=a=>a.mk>=qs(per)&&a.mk<qs(per)+3;
+const tot=mk=>{let p=dj(mk)[0],r=dj(mk)[1]||0;A.filter(a=>a.mk===mk).forEach(a=>{p+=a.pl;r+=a.re||0});return{p,r}};
+function kolac(){
+ const L=A.filter(inPer),ks=[0,1,2].map(i=>qs(per)+i);
+ const v=KAT.map((k,ki)=>({...k,ki})).filter(k=>k.on).map(({n,c,ki})=>({n,c,e:L.filter(a=>katIdx(a)===ki).reduce((s,a)=>s+(pie==='r'?(a.re||0):a.pl),0)}));
+ v.push({n:'Dojednotkovanie',c:'#b4bcc8',e:ks.reduce((s,mk)=>s+(pie==='r'?(dj(mk)[1]||0):dj(mk)[0]),0)});
+ const T=v.reduce((s,x)=>s+x.e,0),R=70,C=2*Math.PI*R;let off=0;
+ const arcs=T?v.filter(x=>x.e>0).map(x=>{const d=x.e/T*C,el=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.c}" stroke-width="30" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=d;return el}).join(''):`<circle r="${R}" cx="100" cy="100" fill="none" stroke="var(--line)" stroke-width="30"/>`;
+ return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Koláčový graf portfólia">${arcs}<text x="100" y="98" text-anchor="middle" class="pt">${nf.format(T)}</text><text x="100" y="120" text-anchor="middle" class="ps">EH ${pie==='r'?'aktuálne':'plánované'}</text></svg>
+ <ul class="pl">${v.map(x=>`<li><s style="background:${x.c}"></s><span>${esc(x.n)}</span><b>${nf.format(x.e)}</b><em>${T?nf.format(x.e/T*100):0} %</em></li>`).join('')}</ul></div>`;
+}
+const HY=[['Peter Deďo','kúpa RD',215000,'',''],['Roman Králik','refinanc',260000,'X','X'],['Filip Vadovič','refinanc',100000,'','']];
+const PH=[['Jakub Sporer','výstavba RD',150000],['Petra Baričičová','výstavba RD',160000],['Miška Ondrejkovičová','kúpa bytu',150000],['Simona Lukáčová','kúpa bytu/RD',200000]];
+const INV=[['Ludovit Czagan','Generali',2850,0],['Veronika Hudeková','Generali',2560,0],['Ludovit Czagan','Allianz',3850,0],['Zdenka Valentyniová','Metlife',3000,0],['Dominika Suchárová','Allianz',4756,25],['Peter Suchár','Allianz',11133,75],['Rado Peciar','Allianz',1800,0],['Ada Peciarová','Allianz',2100,0],['Brano Kozik','Allianz',1800,0],['Vlado Peciar','Allianz',6970,25]];
+const main=document.getElementById('main'),perSel=document.getElementById('per');
+const tabs=[...document.querySelectorAll('.tab')];
+function prehlad(){
+ const ks=[0,1,2].map(i=>qs(per)+i),t=ks.map(tot),P=t.reduce((s,x)=>s+x.p,0),R=t.reduce((s,x)=>s+x.r,0),CI=cielP(per);
+ const sc=Math.ceil(Math.max(S.min,...t.map(x=>Math.max(x.p,x.r)))/400)*400;
+ const cur=inQ(curMk(),per);
+ return `<div class="mh"><h2>Prehľad ${per[1]}. kvartálu ${per[0]}</h2><small>${cur?'stav k '+new Date().toLocaleDateString('sk-SK'):'plán kvartálu'}</small></div>
+ <div class="kpis"><div class="kpi hi"><b>${nf.format(R)} EH</b><span>realizované z ${nf.format(P)} plánovaných${P?` (${Math.round(R/P*100)} %)`:''}</span></div>
+ <div class="kpi"><b>${eur(R*S.bod)}</b><span>príjem z ${eur(P*S.bod)} plánovaných</span></div>
+ <div class="kpi goal"><b>${nf.format(R/CI*100)} %</b><span>plnenie minimálneho cieľa ${nf.format(CI)} EH, chýba ${nf.format(Math.max(CI-R,0))} EH</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div></div></div>
+ <div class="grid2"><div class="box"><h3>Aktuálne, plánované a minimum po mesiacoch</h3>
+ <div class="legend" style="margin-bottom:6px"><span><s style="background:var(--g)"></s>aktuálne EH</span><span><s style="background:var(--plan)"></s>plánované EH</span><span><s style="background:var(--min)"></s>minimum ${nf.format(S.min)} EH</span></div>
+ ${t.map((x,i)=>`<div class="mon"><div class="mname">${MN[ks[i]%12]}</div>${[['Aktuálne',x.r,'var(--g)'],['Plánované',x.p,'var(--plan)'],['Minimum',S.min,'var(--min)']].map(([l,v,c])=>`<div class="brow"><span>${l}</span><div class="bt"><i style="width:${v/sc*100}%;background:${c}"></i></div><span class="n">${nf.format(v)}</span></div>`).join('')}</div>`).join('')}
+ <div class="axis"><span></span><div>${[0,1,2,3,4].map(k=>`<em style="left:${k*25}%">${nf.format(sc*k/4)}</em>`).join('')}</div><span></span></div>
+ </div>
+ <div class="box"><div class="mh" style="margin-bottom:6px"><h3 style="margin:0">Portfólio podľa produktov</h3><div class="seg">${[['r','Aktuálne'],['p','Plánované']].map(([k,l])=>`<button data-pie="${k}" aria-pressed="${pie===k}">${l}</button>`).join('')}</div></div>
+ ${kolac()}
+ </div></div>`;
+}
+const ICAL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M3 9.5h13M7 3v4M12 3v4"/><path d="M14 15h7M18 12l3 3-3 3"/></svg>';
+function moveSel(a,i){
+ return `<button class="mvb" data-mvb="${i}" title="Presunúť do iného mesiaca" aria-label="Presunúť ${esc(a.k)} do iného mesiaca">${ICAL}</button>`;
+}
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;document.body.appendChild(pop);
+function openPop(i,btn){
+ const a=A[i],hi=qs(PER[PER.length-1])+2;
+ const qq=PER.filter(pp=>qs(pp)+2>a.mk);
+ pop.innerHTML=`<div class="poph"><b>Presunúť do mesiaca</b><span>${esc(a.k)}, ${esc(a.p)} · teraz ${MN[a.mk%12].toLowerCase()} ${Math.floor(a.mk/12)}</span></div>
+ ${qq.map(pp=>`<div class="popq"><em>${pl(pp)}</em><div>${[0,1,2].map(k=>qs(pp)+k).map(mk=>`<button data-to="${mk}" data-i="${i}"${mk<=a.mk||mk>hi?' disabled':''}>${MN[mk%12].slice(0,3)}</button>`).join('')}</div></div>`).join('')}
+ <button class="popx" data-close>Zrušiť</button>`;
+ pop.hidden=false;
+ const r=btn.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;
+ let x=Math.min(r.right-W,innerWidth-W-12),y=r.bottom+6;if(y+H>innerHeight-8)y=Math.max(8,r.top-H-6);
+ pop.style.left=Math.max(12,x)+'px';pop.style.top=y+'px';
+ pop.querySelector('button:not([disabled])')?.focus();
+}
+function doMove(i,to){const a=A[i];last={i,k:a.k,p:a.p,to,prev:a.mk,pf:a.from,pn:a.n};if(a.from==null)a.from=a.mk;a.n=(a.n||0)+1;a.mk=to;if(a.from===to){a.from=null;a.n=0}pop.hidden=true;render()}
+pop.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b&&!b.disabled){doMove(+b.dataset.i,+b.dataset.to);return}if(e.target.closest('[data-close]'))pop.hidden=true});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('[data-mvb]'))pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true});
+addEventListener('scroll',()=>{pop.hidden=true});
+function _oldMoveSel(a,i){
+ const lo=qs(PER[0]),hi=qs(PER[PER.length-1])+2;
+ const og=PER.map(pp=>`<optgroup label="${pl(pp)}">${[0,1,2].map(k=>qs(pp)+k).filter(mk=>mk!==a.mk&&mk>=lo&&mk<=hi).map(mk=>`<option value="${mk}">${lab(mk)}</option>`).join('')}</optgroup>`).join('');
+ return `<select class="mv" data-mv="${i}" aria-label="Presunúť: ${esc(a.k)}"><option value="" selected>Presunúť…</option>${og}</select>`;
+}
+function carry(mk){
+ if(!S.ponuka||mk!==curMk())return '';
+ const op=A.filter(a=>a.mk===mk-1&&a.st!=='Produkcia');if(!op.length)return '';
+ return `<div class="banner"><span>${op.length} ${op.length===1?'obchod':op.length<5?'obchody':'obchodov'} z ${MG[(mk-1)%12]} ešte nie ${op.length===1?'je':'sú'} v produkcii.</span><button data-carry="${mk}">Presunúť do ${MG[mk%12]}</button><button data-go="${mk-1}">Pozrieť</button></div>`;
+}
+function plan(){
+ const mk=qs(per)+mon,rows=A.map((a,i)=>({a,i})).filter(x=>x.a.mk===mk),t=tot(mk);
+ const st=(a,i)=>`<select class="stav ${ST.find(x=>x[0]===a.st)[1]}" data-st="${i}" aria-label="Stav: ${esc(a.k)}">${ST.map(([n])=>`<option${n===a.st?' selected':''}>${n}</option>`).join('')}</select>`;
+ return `<div class="mh"><h2>Plán mesiaca</h2><div class="mhr"><button class="btnp" data-new>+ Nový obchod</button><div class="seg">${[0,1,2].map(i=>`<button data-m="${i}" aria-pressed="${i===mon}">${MN[(qs(per)+i)%12].slice(0,3)}</button>`).join('')}</div></div></div>
+ ${carry(mk)}${last?`<div class="toast"><span>${esc(last.k)} (${esc(last.p)}) presunutý do <b>${MG[last.to%12]} ${Math.floor(last.to/12)}</b>.</span><button data-go="${last.to}">Prejsť na ${MN[last.to%12].toLowerCase()}</button><button data-undo>Späť</button></div>`:''}
+ <div class="kpis"><div class="kpi"><b>${nf.format(t.p)} EH</b><span>plán ${MN[mk%12].toLowerCase()} ${Math.floor(mk/12)}</span></div><div class="kpi hi"><b>${nf.format(t.r)} EH</b><span>realizované, ${eur(t.r*S.bod)}</span></div><div class="kpi"><b>${rows.filter(x=>x.a.st!=='Produkcia').length}</b><span>aktivít ešte nie je v produkcii</span></div></div>
+ <div class="scroll"><table><thead><tr><th>Klient</th><th class="hide-s">Produkt</th><th class="n">Plán</th><th class="n">Real.</th><th>Stav</th><th>Presun</th></tr></thead><tbody>
+ ${rows.length?rows.map(({a,i})=>`<tr><td><button class="cl" data-e="${i}">${esc(a.k)}</button>${a.note?`<span class="nt" title="${esc(a.note)}">poznámka</span>`:''}${a.from!=null?`<div class="moved">presunuté z ${MG[a.from%12]}${a.n>1?` · ${a.n}×`:''}</div>`:''}</td><td class="hide-s">${esc(a.p)}</td><td class="n">${nf.format(a.pl)}</td><td class="n">${a.re==null?'–':nf.format(a.re)}</td><td>${st(a,i)}</td><td>${moveSel(a,i)}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">V tomto mesiaci zatiaľ nie je nič naplánované. Aktivitu sem presuniete z iného mesiaca cez stĺpec Presun.</td></tr>`}
+ <tr><td>Dojednotkovanie</td><td class="hide-s"></td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="0" value="${dj(mk)[0]||''}" placeholder="0" aria-label="Plánované dojednotkovanie"></td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="1" value="${dj(mk)[1]??''}" placeholder="–" aria-label="Realizované dojednotkovanie"></td><td></td><td></td></tr>
+ <tr class="sum"><td>Spolu</td><td class="hide-s"></td><td class="n">${nf.format(t.p)}</td><td class="n">${nf.format(t.r)}</td><td></td><td></td></tr>
+ </tbody></table></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Stav vyberiete z ponuky; pri Produkcii sa EH započítajú do realizovaných. Ikonou v stĺpci Presun posuniete aktivitu na neskorší mesiac, aj do ďalšieho kvartálu. Kliknutím na meno klienta otvoríte jeho údaje a môžete ich upraviť.</p>`;
+}
+const RS={
+ uv:{n:'Úvery',sec:[
+  {id:'uvr',t:'Rozriešené hypotéky a úvery',sum:'vy',c:[['k','Klient'],['ty','Typ'],['pr','Protokol','chk'],['zi','Žiadosť','chk'],['da','Dátum','date'],['vy','Výška','eur']]},
+  {id:'uvf',t:'Hypotéky, na ktoré nemožno zabudnúť',sum:'vy',empty:'Zatiaľ žiadne. Pridajte hypotéku, ktorej sa blíži koniec fixácie.',c:[['k','Klient'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]},
+  {id:'uvp',t:'Potenciálne hypotéky a úvery',sum:'vy',c:[['k','Klient'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]}]},
+ inv:{n:'Investície',sec:[
+  {id:'inr',t:'Rozriešené investície',sum:'uv',c:[['k','Klient'],['ty','Typ'],['sp','Spoločnosť'],['uv','Úvodný vklad','eur'],['mv','Mesačný vklad','eur']]}]},
+ zp:{n:'Životné poistenie',sec:[
+  {id:'zpr',t:'Rozpracované životné poistenie',sum:'eh',c:[['k','Klient'],['po','Poisťovňa'],['pm','Mesačné poistné','eur'],['eh','EH','num'],['st','Stav','st'],['no','Poznámka']]}]},
+ nz:{n:'Neživotné poistenie',sec:[
+  {id:'nzr',t:'Rozpracované neživotné poistenie',sum:'eh',c:[['k','Klient'],['ty','Typ','sel',['Dom','Byt','Chata','Auto, PZP','Havarijné','Podnikateľ','Iné']],['po','Poisťovňa'],['pr','Ročné poistné','eur'],['eh','EH','num'],['st','Stav','st']]}]},
+ do:{n:'Dôchodky',sec:[
+  {id:'dor',t:'Dôchodkové sporenie',sum:'eh',c:[['k','Klient'],['pi','Pilier','sel',['2. pilier','3. pilier']],['sp','Spoločnosť'],['pm','Mesačný príspevok','eur'],['eh','EH','num'],['st','Stav','st']]}]}
+};
+const seedRD=A=>({
+ uvr:HY.map(h=>({k:h[0],ty:h[1],pr:!!h[3],zi:!!h[4],da:'',vy:h[2]})),
+ uvf:[],
+ uvp:PH.map(h=>({k:h[0],ty:h[1],fx:'',vy:h[2]})),
+ inr:INV.map(v=>({k:v[0],ty:'EIC',sp:v[1],uv:v[2],mv:v[3]||null})),
+ zpr:A.filter(a=>/život/.test(a.p)).map(a=>({k:a.k,po:'',pm:null,eh:a.re??a.pl,st:a.st,no:''})),
+ nzr:A.filter(a=>/domu|byt|chat|auta|PZP/.test(a.p)).map(a=>({k:a.k,ty:/domu/.test(a.p)?'Dom':/byt/.test(a.p)?'Byt':/chat/.test(a.p)?'Chata':'Auto, PZP',po:'',pr:null,eh:a.re??a.pl,st:a.st})),
+ dor:[{k:'Pali Fillo',pi:'2. pilier',sp:'',pm:null,eh:10,st:'Produkcia'},{k:'Marek Berta',pi:'2. pilier',sp:'',pm:null,eh:10,st:'Produkcia'},{k:'Lenka Sporerová',pi:'3. pilier',sp:'',pm:null,eh:5,st:'Produkcia'}]
+});
+let rtab='uv';
+const fdate=v=>v?v.split('-').reverse().join('. '):'–';
+function cell(c,v){const t=c[2];
+ if(t==='chk')return v?'<span class="ok">✓</span>':'<span class="mu">–</span>';
+ if(t==='eur')return v==null||v===''?'<span class="mu">–</span>':eur(v);
+ if(t==='num')return v==null||v===''?'<span class="mu">–</span>':nf.format(v);
+ if(t==='date')return fdate(v);
+ if(t==='st')return v?`<span class="pill ${ST.find(x=>x[0]===v)?.[1]||''}">${esc(v)}</span>`:'<span class="mu">–</span>';
+ return v?esc(v):'<span class="mu">–</span>';}
+function klienti(){
+ const T=RS[rtab];
+ return `<div class="mh"><h2>Rozpracovanosť klientov</h2></div>
+ <div class="rtabs" role="tablist">${Object.entries(RS).map(([k,v])=>`<button data-rt="${k}" aria-pressed="${k===rtab}">${v.n}<span>${v.sec.reduce((s,x)=>s+RD[x.id].length,0)}</span></button>`).join('')}</div>
+ ${T.sec.map(sc=>{const rows=RD[sc.id],sm=rows.reduce((s,r)=>s+(+r[sc.sum]||0),0),sc2=sc.c.find(c=>c[0]===sc.sum);
+ return `<div class="box rsec"><div class="rsh"><div><h3>${sc.t}</h3><small>${rows.length} ${rows.length===1?'klient':rows.length>1&&rows.length<5?'klienti':'klientov'} · spolu ${sc2[2]==='eur'?eur(sm):nf.format(sm)+' EH'}</small></div><button class="btnp sm" data-radd="${sc.id}">+ Pridať</button></div>
+ <div class="scroll"><table class="rt"><thead><tr>${sc.c.map((c,ci)=>`<th class="${/eur|num/.test(c[2])?'n':''}${ci>1&&c[2]!=='st'&&!/eur|num/.test(c[2])?' hide-s':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>
+ ${rows.length?rows.map((r,ri)=>`<tr data-red="${sc.id}:${ri}">${sc.c.map((c,ci)=>`<td class="${/eur|num/.test(c[2])?'n':''}${ci>1&&c[2]!=='st'&&!/eur|num/.test(c[2])?' hide-s':''}">${ci===0?`<b>${esc(r.k)}</b>`:cell(c,r[c[0]])}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${sc.c.length}" class="empty">${sc.empty||'Zatiaľ žiadni klienti.'}</td></tr>`}
+ </tbody></table></div></div>`}).join('')}
+ <p style="font-size:13px;color:var(--mut);margin:4px 0 0">Kliknutím na riadok údaje upravíte. Prázdne polia (poisťovňa, poistné) v tabuľke zatiaľ nie sú, v aplikácii ich doplníte.</p>`;
+}
+let rEd=null;
+function openRow(sid,ri){
+ const sc=Object.values(RS).flatMap(t=>t.sec).find(x=>x.id===sid);rEd={sid,ri};
+ const r=ri==null?{}:RD[sid][ri];
+ const fld=c=>{const [k,l,t,o]=c,v=r[k];
+  if(t==='chk')return `<label class="chk ff2"><input type="checkbox" id="r-${k}"${v?' checked':''}> ${l}</label>`;
+  if(t==='sel'||t==='st'){const op=t==='st'?ST.map(x=>x[0]):o;return `<label class="ff"><span>${l}</span><select id="r-${k}">${op.map(x=>`<option${x===(v||(t==='st'?'Kontakt':''))?' selected':''}>${x}</option>`).join('')}</select></label>`}
+  if(t==='eur'||t==='num')return `<label class="ff"><span>${l}</span><span class="inp"><input id="r-${k}" type="number" min="0" step="any" value="${v??''}"><em>${t==='eur'?'€':'EH'}</em></span></label>`;
+  if(t==='date')return `<label class="ff"><span>${l}</span><input id="r-${k}" type="date" value="${v||''}"></label>`;
+  return `<label class="ff"><span>${l}</span><input id="r-${k}" value="${esc(v||'')}"${k==='k'?' list="f-kl" autocomplete="off"':''}></label>`};
+ const names=[...new Set(A.map(x=>x.k).concat(...Object.values(RD).map(a=>a.map(x=>x.k))))].sort((x,y)=>x.localeCompare(y,'sk'));
+ const [first,...rest]=sc.c;
+ ov.innerHTML=`<form class="dlg" id="fr" role="dialog" aria-modal="true" aria-labelledby="rh" novalidate>
+ <div class="dh"><div><h2 id="rh">${ri==null?'Nový záznam':'Upraviť záznam'}</h2><small style="color:var(--mut);font-size:13px">${sc.t}</small></div><button type="button" class="dx" data-cl aria-label="Zavrieť">×</button></div>
+ ${fld(first)}<datalist id="f-kl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <div class="f2">${rest.map(fld).join('')}</div>
+ <p class="ferr" id="f-err" hidden></p>
+ <div class="fa">${ri==null?'':'<button type="button" class="del" data-rdel>Odstrániť</button>'}<span></span><button type="button" class="btns" data-cl>Zrušiť</button><button type="submit" class="btnp">${ri==null?'Pridať':'Uložiť zmeny'}</button></div></form>`;
+ ov.hidden=false;document.getElementById('r-k').focus();
+ ov._sc=sc;
+}
+const initRows=()=>{
+ov.addEventListener('submit',e=>{
+ if(e.target.id!=='fr')return;e.preventDefault();const sc=ov._sc,g=k=>document.getElementById('r-'+k),o={};
+ for(const [k,,t] of sc.c){const el=g(k);o[k]=t==='chk'?el.checked:t==='eur'||t==='num'?(el.value===''?null:+el.value):el.value.trim()}
+ if(!o.k){const x=document.getElementById('f-err');x.textContent='Zadajte meno klienta.';x.hidden=false;return}
+ if(rEd.ri==null)RD[rEd.sid].push(o);else RD[rEd.sid][rEd.ri]=o;ov.hidden=true;render();
+});
+ov.addEventListener('click',e=>{const d=e.target.closest('[data-rdel]');if(d){if(d.dataset.sure){RD[rEd.sid].splice(rEd.ri,1);ov.hidden=true;render()}else{d.dataset.sure=1;d.textContent='Naozaj odstrániť?'}}});
+};
+const TODAY=new Date().toLocaleDateString('sv-SE');
+const PRS=[['v','Vysoká priorita'],['s','Stredná priorita'],['n','Nízka priorita']];
+const TYP=['Telefonát','Stretnutie','Dokumenty','Banka','Servis','Iné'];
+let tid=0;
+const SEED_T=()=>[
+ ['Roman Králik – ČSOB','v',TODAY,'Roman Králik','Banka','',[]],
+ ['Diana – zavolať si VÚB','v',TODAY,'Diana','Telefonát','',[]],
+ ['Analýza existujúcich zmlúv','s','','','Servis','',[]]
+].map((r,i)=>({id:i+1,t:r[0],pr:r[1],due:r[2],kl:r[3],typ:r[4],desc:r[5],sub:[],done:false,rep:'Neopakuje sa'}));
+let tf='all',tHide=false,tq='',dragId=null;
+const dd=d=>{if(!d)return null;return Math.round((new Date(d)-new Date(TODAY))/864e5)};
+function dueChip(t){const n=dd(t.due);if(n==null)return'';
+ const lbl=n===0?'dnes':n===1?'zajtra':n===-1?'včera':n<0?fdate(t.due).slice(0,-6):fdate(t.due).slice(0,-6);
+ return `<span class="tch ${!t.done&&n<0?'late':!t.done&&n===0?'today':''}">${n<0&&!t.done?'po termíne · ':''}${lbl}</span>`}
+const ICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>';
+function tvis(t){if(tHide&&t.done)return false;if(tq&&!(t.t+' '+t.kl).toLowerCase().includes(tq))return false;
+ const n=dd(t.due);if(tf==='dnes')return n!=null&&n<=0;if(tf==='tyz')return n!=null&&n<=6;return true}
+function sugg(){const out=[];
+ ['Peter Deďo','Tomáš Plavecký','Martin Zahradník','Romana Krochlaková'].forEach(k=>out.push({t:`${k} – ponúknuť poistenie nehnuteľnosti`,kl:k,why:'má hypotéku bez poistenia nehnuteľnosti',pr:'s'}));
+ RD.uvf.forEach(r=>out.push({t:`${r.k} – koniec fixácie ${fdate(r.fx)}`,kl:r.k,why:'blíži sa fixácia',pr:'v'}));
+ return out.filter(x=>!(data.sugX||[]).includes(x.t)&&!T.some(t=>t.t===x.t)).slice(0,3)}
+function hypo(){
+ const vis=T.filter(tvis),open=T.filter(t=>!t.done),late=open.filter(t=>dd(t.due)!=null&&dd(t.due)<0).length,today=open.filter(t=>dd(t.due)===0).length,done=T.filter(t=>t.done).length;
+ const sg=sugg();
+ return `<div class="mh"><h2>To do List</h2><small>${new Date().toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'})}</small></div>
+ <div class="tsum"><div><b>${open.length}</b><span>otvorených úloh</span></div><div><b>${today}</b><span>na dnes</span></div><div class="${late?'bad':''}"><b>${late}</b><span>po termíne</span></div><div class="${T.length&&done===T.length?'alld':''}"><b>${done}${T.length&&done===T.length?' ✓':''}</b><span>${T.length&&done===T.length?'všetko splnené, 100 %':`splnených (${T.length?Math.round(done/T.length*100):0} %)`}</span><i style="width:${T.length?done/T.length*100:0}%"></i></div></div>
+ <div class="tbar"><div class="seg">${[['all','Všetko'],['dnes','Dnes'],['tyz','Tento týždeň']].map(([k,l])=>`<button data-tf="${k}" aria-pressed="${tf===k}">${l}</button>`).join('')}</div>
+ <input type="search" id="tq" placeholder="Hľadať úlohu alebo klienta" value="${esc(tq)}" aria-label="Hľadať">
+ <label class="chk tsw"><input type="checkbox" id="thide"${tHide?' checked':''}> Skryť splnené</label></div>
+ ${sg.length?`<div class="sug"><b>Návrhy aplikácie</b>${sg.map(x=>`<div class="sgi"><span>${esc(x.t)}<em>${esc(x.why)}</em></span><button data-sga="${esc(x.t)}">+ Pridať</button><button class="sgx" data-sgx="${esc(x.t)}" aria-label="Skryť návrh">×</button></div>`).join('')}</div>`:''}
+ <div class="board">${PRS.map(([k,l])=>{const cs=vis.filter(t=>t.pr===k).sort((a,b)=>a.done-b.done);
+  return `<div class="tcol p-${k}"><div class="tch2"><span class="pd"></span><b>${l}</b><span class="cnt">${T.filter(t=>t.pr===k&&!t.done).length}</span></div>
+  <div class="tl" data-pr="${k}">${cs.map(t=>{const sd=t.sub.filter(x=>x.d).length;return `<div class="tc${t.done?' done':''}" draggable="true" data-tid="${t.id}">
+   <button class="tck" data-tck="${t.id}" aria-label="${t.done?'Označiť ako nesplnené':'Označiť ako splnené'}" aria-pressed="${t.done}">${ICK}</button>
+   <div class="tb"><div class="tt">${esc(t.t)}</div><div class="tm">${dueChip(t)}${t.typ?`<span class="tch">${t.typ}</span>`:''}${t.sub.length?`<span class="tch">☑ ${sd}/${t.sub.length}</span>`:''}${t.desc?'<span class="tch" title="Má popis">≡</span>':''}${t.rep!=='Neopakuje sa'?`<span class="tch">↻ ${t.rep.toLowerCase()}</span>`:''}</div></div></div>`}).join('')||'<div class="tempty">Sem presuňte úlohu</div>'}</div>
+  <form class="tadd" data-tadd="${k}"><input placeholder="+ Pridať úlohu" aria-label="Nová úloha: ${l}"></form></div>`}).join('')}</div>
+ <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Úlohy presúvate myšou medzi stĺpcami aj v rámci stĺpca. Kliknutím na krúžok úlohu splníte, kliknutím na kartu otvoríte detail. Na mobile zmeníte prioritu v detaile.</p>`;
+}
+let edT=null;
+const checkAll=()=>{if(T.length&&T.every(t=>t.done))celebrate()};
+function celebrate(){
+ document.querySelector('.cel')?.remove();
+ const w=document.createElement('div');w.className='cel';
+ w.innerHTML=`<canvas></canvas><div class="celc" role="status"><div class="celr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></div><b>Všetko splnené!</b><span>Dnešný zoznam je prázdny. Skvelá práca.</span><button type="button">Super</button></div>`;
+ document.body.appendChild(w);
+ const close=()=>{w.classList.add('out');setTimeout(()=>w.remove(),400)};
+ w.querySelector('button').onclick=close;w.addEventListener('click',e=>{if(e.target===w||e.target.tagName==='CANVAS')close()});
+ setTimeout(close,6000);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=w.querySelector('canvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
+ const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr;
+ const col=['#2b59ff','#22a55a','#f5a524','#ef4444','#ec6aa0','#20b2aa','#8b5cf6'];
+ const P=[];for(let k=0;k<220;k++){const fromL=k%2===0;P.push({x:fromL?0:W,y:H*0.75,vx:(fromL?1:-1)*(6+Math.random()*13)*dpr,vy:-(14+Math.random()*16)*dpr,s:(5+Math.random()*7)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,c:col[k%col.length],sh:k%3})}
+ let t0=performance.now();
+ (function f(now){const dt=Math.min((now-t0)/16.7,3);t0=now;x.clearRect(0,0,W,H);let alive=0;
+  for(const p of P){p.vy+=0.45*dpr*dt;p.vx*=Math.pow(.985,dt);p.vy*=Math.pow(.99,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+   if(p.y<H+40){alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+    if(p.sh===0)x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);else if(p.sh===1){x.beginPath();x.arc(0,0,p.s/3,0,6.28);x.fill()}else{x.scale(1,Math.cos(p.r*2));x.fillRect(-p.s/2,-p.s/2,p.s,p.s)}x.restore()}}
+  if(alive&&document.body.contains(c))requestAnimationFrame(f)})(t0);
+}
+function openTask(id){
+ const t=T.find(x=>x.id===id);edT={...t,sub:t.sub.map(x=>({...x}))};drawTask()}
+function drawTask(){const t=edT;
+ ov.innerHTML=`<form class="dlg tdlg" id="ft" role="dialog" aria-modal="true" aria-label="Detail úlohy" novalidate>
+ <div class="dh"><label class="tdone"><input type="checkbox" id="t-done"${t.done?' checked':''}> ${t.done?'Splnené':'Označiť ako splnené'}</label><button type="button" class="dx" data-cl aria-label="Zavrieť">×</button></div>
+ <label class="ff"><span>Úloha</span><input id="t-t" value="${esc(t.t)}"></label>
+ <div class="ff"><span>Priorita</span><div class="prsel">${PRS.map(([k,l])=>`<button type="button" class="p-${k}" data-tpr="${k}" aria-pressed="${t.pr===k}"><span class="pd"></span>${l.split(' ')[0]}</button>`).join('')}</div></div>
+ <div class="f2"><label class="ff"><span>Termín</span><input type="date" id="t-due" value="${t.due}"></label>
+ <label class="ff"><span>Klient</span><input id="t-kl" list="t-kll" value="${esc(t.kl)}" autocomplete="off"><datalist id="t-kll">${[...new Set(A.map(x=>x.k))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+ <label class="ff"><span>Typ</span><select id="t-typ">${TYP.map(x=>`<option${x===t.typ?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="ff"><span>Opakovanie</span><select id="t-rep">${['Neopakuje sa','Každý týždeň','Každý mesiac','Každý rok'].map(x=>`<option${x===t.rep?' selected':''}>${x}</option>`).join('')}</select></label></div>
+ <label class="ff"><span>Popis</span><textarea id="t-d" rows="3" placeholder="Detaily, čísla, kontakty…">${esc(t.desc)}</textarea></label>
+ <div class="ff"><span>Podúlohy ${t.sub.length?`(${t.sub.filter(x=>x.d).length}/${t.sub.length})`:''}</span>
+  <ul class="subl">${t.sub.map((x,i)=>`<li><label class="chk"><input type="checkbox" data-sub="${i}"${x.d?' checked':''}> <span class="${x.d?'sdone':''}">${esc(x.t)}</span></label><button type="button" class="sgx" data-subx="${i}" aria-label="Odstrániť podúlohu">×</button></li>`).join('')}</ul>
+  <div class="subadd"><input id="t-sub" placeholder="Pridať podúlohu a stlačiť Enter"><button type="button" class="btns" data-tpl>Šablóna: hypotéka</button></div></div>
+ ${t.kl&&A.some(a=>a.k===t.kl)?`<div class="kpan">${karta(t.kl)}</div>`:''}
+ <div class="fa"><button type="button" class="del" data-tdel>Odstrániť úlohu</button><span></span><button type="button" class="btns" data-cl>Zrušiť</button><button type="submit" class="btnp">Uložiť</button></div></form>`;
+ ov.hidden=false;
+}
+function grab(){const g=id=>document.getElementById(id);if(!g('t-t'))return;Object.assign(edT,{t:g('t-t').value,due:g('t-due').value,kl:g('t-kl').value.trim(),typ:g('t-typ').value,rep:g('t-rep').value,desc:g('t-d').value,done:g('t-done').checked})}
+const initTodo=()=>{
+ ov.addEventListener('click',e=>{if(!document.getElementById('ft'))return;
+  const pb=e.target.closest('[data-tpr]');if(pb){grab();edT.pr=pb.dataset.tpr;drawTask();return}
+  const sx=e.target.closest('[data-subx]');if(sx){grab();edT.sub.splice(+sx.dataset.subx,1);drawTask();return}
+  if(e.target.closest('[data-tpl]')){grab();['Analýza a protokol','Podklady od klienta','Znalecký posudok','Podanie žiadosti','Schválenie a podpis','Čerpanie'].forEach(x=>{if(!edT.sub.some(s=>s.t===x))edT.sub.push({t:x,d:false})});drawTask();return}
+  const d=e.target.closest('[data-tdel]');if(d){if(d.dataset.sure){T.splice(T.findIndex(x=>x.id===edT.id),1);ov.hidden=true;render()}else{d.dataset.sure=1;d.textContent='Naozaj odstrániť?'}}});
+ ov.addEventListener('change',e=>{if(!document.getElementById('ft'))return;const sb=e.target.closest('[data-sub]');if(sb){grab();edT.sub[+sb.dataset.sub].d=sb.checked;drawTask()}if(e.target.id==='t-done'){grab();drawTask()}});
+ ov.addEventListener('keydown',e=>{if(e.target.id==='t-sub'&&e.key==='Enter'){e.preventDefault();const v=e.target.value.trim();if(v){grab();edT.sub.push({t:v,d:false});drawTask();document.getElementById('t-sub').focus()}}});
+ ov.addEventListener('submit',e=>{if(e.target.id!=='ft')return;e.preventDefault();grab();if(!edT.t.trim())return;const i=T.findIndex(x=>x.id===edT.id),was=T[i].done;T[i]=edT;ov.hidden=true;render();if(edT.done&&!was)checkAll()});
+ main.addEventListener('dragstart',e=>{const c=e.target.closest('.tc');if(!c)return;dragId=+c.dataset.tid;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',c.dataset.tid)}catch(_){}});
+ main.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'));document.getElementById('ph')?.remove()});
+ main.addEventListener('dragover',e=>{const l=e.target.closest('.tl');if(!l||dragId==null)return;e.preventDefault();l.classList.add('over');
+  let ph=document.getElementById('ph');if(!ph){ph=document.createElement('div');ph.id='ph';ph.className='tph'}
+  const af=[...l.querySelectorAll('.tc:not(.drag)')].find(c=>{const r=c.getBoundingClientRect();return e.clientY<r.top+r.height/2});
+  af?l.insertBefore(ph,af):l.appendChild(ph)});
+ main.addEventListener('dragleave',e=>{const l=e.target.closest('.tl');if(l&&!l.contains(e.relatedTarget))l.classList.remove('over')});
+ main.addEventListener('drop',e=>{const l=e.target.closest('.tl');if(!l||dragId==null)return;e.preventDefault();
+  const ph=document.getElementById('ph'),nx=ph?.nextElementSibling?.closest?.('.tc');const t=T.splice(T.findIndex(x=>x.id===dragId),1)[0];t.pr=l.dataset.pr;
+  if(nx){T.splice(T.findIndex(x=>x.id===+nx.dataset.tid),0,t)}else{const lastI=T.map(x=>x.pr).lastIndexOf(t.pr);T.splice(lastI+1,0,t)}
+  dragId=null;render()});
+ main.addEventListener('submit',e=>{const f=e.target.closest('[data-tadd]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;T.push({id:++tid,t:v,pr:f.dataset.tadd,due:TODAY,kl:'',typ:'Iné',desc:'',sub:[],done:false,rep:'Neopakuje sa'});render();main.querySelector(`[data-tadd="${f.dataset.tadd}"] input`)?.focus()});
+ main.addEventListener('input',e=>{if(e.target.id==='tq'){tq=e.target.value.toLowerCase();const pos=e.target.selectionStart;render();const q=document.getElementById('tq');q.focus();q.setSelectionRange(pos,pos)}});
+ main.addEventListener('change',e=>{if(e.target.id==='thide'){tHide=e.target.checked;render()}});
+};
+function nast(){
+ const num=(id,v,u,st)=>`<span class="inp"><input type="number" id="${id}" data-set="${id}" value="${v}" min="0" step="${st||1}"><em>${u}</em></span>`;
+ return `<div class="mh"><h2>Nastavenia</h2><small>zmeny sa hneď prejavia v celej aplikácii</small></div>
+ <div class="sets">
+ <div class="box"><h3>EH a ciele</h3>
+  <label class="fld"><span>Hodnota 1 EH</span>${num('bod',S.bod,'€',0.5)}</label>
+  <label class="fld"><span>Mesačné minimum</span>${num('min',S.min,'EH',50)}</label>
+  <label class="fld"><span>Predvolený minimálny cieľ kvartálu</span>${num('cielDef',S.cielDef,'EH',100)}</label>
+ </div>
+ <div class="box"><h3>Ciele po kvartáloch</h3>
+  ${PER.map(pp=>`<label class="fld"><span>${pl(pp)}</span>${num('ciel:'+pl(pp),cielP(pp),'EH',100)}</label>`).join('')}
+  <button class="btn" data-addq>Pridať ďalší kvartál (${pl(nextQ())})</button>
+ </div>
+ <div class="box"><h3>Kategórie produktov</h3>
+  <ul class="klist">${KAT.map((k,i)=>`<li><s style="background:${k.c}"></s><input type="text" value="${esc(k.n)}" data-kn="${i}" aria-label="Názov kategórie"><label class="sw"><input type="checkbox" data-ko="${i}"${k.on?' checked':''}><span>zobraziť</span></label></li>`).join('')}</ul>
+ </div>
+ <div class="box"><h3>Synchronizácia cez OneDrive</h3>
+  <p class="small" style="margin:0 0 8px">${od.active?`Pripojené: <b>${esc(od.path())}</b>. Zmeny sa ukladajú automaticky a vidíte ich na všetkých zariadeniach.`:(od.available()?'OneDrive na tomto zariadení nie je pripojený. Dáta sú zatiaľ uložené len v tomto prehliadači.':'Aplikácia je otvorená zo súboru, OneDrive funguje len z webovej adresy.')}</p>
+  <label class="fld"><span>Client ID z Azure</span><input type="text" id="od-client" value="${esc(lsGet('vykony-od-client')||'')}" placeholder="${DEFAULT_CLIENT_ID?'(nastavené v aplikácii)':'xxxxxxxx-xxxx-…'}" autocomplete="off"></label>
+  <label class="fld"><span>Súbor na OneDrive</span><input type="text" id="od-path" value="${esc(od.path())}"></label>
+  <div class="acts">${od.active?'<button class="btns" data-act="od-reload">Načítať znova</button><button class="btns" data-act="od-upload">Prepísať OneDrive týmito dátami</button><button class="del" data-act="od-logout">Odpojiť</button>':(od.available()?'<button class="btnp" data-act="od-login">Prihlásiť Microsoft účtom</button>':'')}</div>
+ </div>
+ <div class="box"><h3>Záloha</h3>
+  <p class="small" style="margin:0 0 8px">Okrem OneDrive sa posledná verzia dát ukladá aj v tomto prehliadači. ${data.updatedAt?'Posledná zmena: '+new Date(data.updatedAt).toLocaleString('sk-SK')+'.':''}</p>
+  <div class="acts"><button class="btns" data-act="download">Stiahnuť zálohu (JSON)</button><button class="btns" data-act="restore">Obnoviť zo zálohy…</button></div>
+  <input type="file" id="restore" accept=".json,application/json" hidden>
+ </div>
+ <div class="box"><h3>Stavy klienta</h3>
+  <ul class="slist">${ST.map(([n,c])=>`<li><span class="stav ${c}" style="background-image:none;padding-right:12px">${n}</span><em>${n==='Produkcia'?'EH sa rátajú do realizovaných':n==='Kontakt'?'prvý kontakt s klientom':''}</em></li>`).join('')}</ul>
+  <h3 style="margin-top:16px">Presúvanie</h3>
+  <label class="chk"><input type="checkbox" data-set="ponuka"${S.ponuka?' checked':''}> Na konci mesiaca ponúknuť presun nedokončených aktivít do ďalšieho mesiaca</label>
+ </div>
+ </div>`;
+}
+const nextQ=()=>{const [y,q]=PER[PER.length-1];return q===4?[y+1,1]:[y,q+1]};
+function karta(k){
+ const ps=A.filter(a=>a.k===k);
+ const has=t=>ps.some(a=>a.p.toLowerCase().includes(t));
+ let tip='';
+ if(has('hypot')&&!has('poistenie domu')&&!has('poistenie byt')&&!has('nehnuteľ'))tip='Má hypotéku, ale nemá poistenie nehnuteľnosti. Ponúknuť poistenie domu alebo bytu.';
+ else if(has('hypot')&&!has('život'))tip='Má hypotéku bez životného poistenia. Ponúknuť krytie splátok.';
+ else if(!has('investí'))tip='Zatiaľ nemá investície. Vhodný kandidát na EIC alebo 3. pilier.';
+ if(!ps.length)return '';
+ return `<h3 style="font-size:15px;margin-bottom:6px">Obchody klienta</h3>
+ <div class="scroll"><table><tbody>${ps.map(a=>`<tr><td>${esc(a.p)}</td><td>${lab(a.mk)}</td><td class="n">${nf.format(a.re??a.pl)} EH</td></tr>`).join('')}</tbody></table></div>
+ ${tip?`<div class="tip"><b>Tip:</b> ${tip}</div>`:''}`;
+}
+const katIdx=a=>a.kat??KAT.findIndex(k=>k.rx&&new RegExp(k.rx,'i').test(a.p));
+const ov=document.createElement('div');ov.className='ov';ov.hidden=true;document.body.appendChild(ov);
+let edI=null;
+function openForm(i){
+ edI=i;const a=i==null?{k:'',p:'',kat:null,pl:'',st:'Kontakt',re:null,note:'',mk:qs(per)+mon}:A[i];
+ const ki=i==null?-1:katIdx(a),names=[...new Set(A.map(x=>x.k))].sort((x,y)=>x.localeCompare(y,'sk'));
+ const lo=qs(PER[0]),hi=qs(PER[PER.length-1])+2,ms=[];for(let m=lo;m<=hi;m++)ms.push(m);
+ ov.innerHTML=`<form class="dlg" id="fo" role="dialog" aria-modal="true" aria-labelledby="fh" novalidate>
+ <div class="dh"><h2 id="fh">${i==null?'Nový obchod':'Upraviť obchod'}</h2><button type="button" class="dx" data-cl aria-label="Zavrieť">×</button></div>
+ <label class="ff"><span>Meno klienta</span><input id="f-k" list="f-kl" value="${esc(a.k)}" placeholder="napr. Ján Novák alebo firma s.r.o." autocomplete="off"><datalist id="f-kl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+ <div class="f2"><label class="ff"><span>Typ produktu</span><select id="f-p"><option value="">Vyberte…</option>${KAT.map((k,j)=>`<option value="${j}"${j===ki?' selected':''}>${esc(k.n)}</option>`).join('')}</select></label>
+ <label class="ff"><span>Výška plánu</span><span class="inp"><input id="f-pl" type="number" min="0" step="0.5" value="${a.pl}" placeholder="0"><em>EH</em></span></label></div>
+ <div class="f2"><label class="ff"><span>Mesiac</span><select id="f-m">${ms.map(m=>`<option value="${m}"${m===a.mk?' selected':''}>${lab(m)}</option>`).join('')}</select></label>
+ <label class="ff"><span>Stav</span><select id="f-st">${ST.map(([n])=>`<option${n===a.st?' selected':''}>${n}</option>`).join('')}</select></label></div>
+ <label class="ff" id="f-rew"${a.st==='Produkcia'?'':' hidden'}><span>Realizované EH</span><span class="inp"><input id="f-re" type="number" min="0" step="0.5" value="${a.re??a.pl}"><em>EH</em></span></label>
+ <label class="ff"><span>Poznámky</span><textarea id="f-n" rows="3" placeholder="napr. čaká na znalecký posudok, volať po 15.">${esc(a.note||'')}</textarea></label>
+ <p class="ferr" id="f-err" hidden></p>
+ ${i==null?'':`<div class="kpan">${karta(a.k)}</div>`}
+ <div class="fa">${i==null?'':'<button type="button" class="del" data-del>Odstrániť obchod</button>'}<span></span><button type="button" class="btns" data-cl>Zrušiť</button><button type="submit" class="btnp">${i==null?'Pridať obchod':'Uložiť zmeny'}</button></div>
+ </form>`;
+ ov.hidden=false;document.getElementById('f-k').focus();
+}
+ov.addEventListener('input',()=>{const x=document.getElementById('f-err');if(x)x.hidden=true});
+ov.addEventListener('change',e=>{if(e.target.id==='f-st')document.getElementById('f-rew').hidden=e.target.value!=='Produkcia'});
+ov.addEventListener('click',e=>{
+ if(e.target===ov||e.target.closest('[data-cl]')){ov.hidden=true;return}
+ const d=e.target.closest('[data-del]');if(d){if(d.dataset.sure){A.splice(edI,1);last=null;ov.hidden=true;render()}else{d.dataset.sure=1;d.textContent='Naozaj odstrániť?'}}
+});
+ov.addEventListener('submit',e=>{
+ if(e.target.id!=='fo')return;e.preventDefault();const g=id=>document.getElementById(id),err=g('f-err');
+ const k=g('f-k').value.trim(),ki=g('f-p').value,pl=parseFloat(g('f-pl').value),mk=+g('f-m').value,st=g('f-st').value,note=g('f-n').value.trim();
+ const bad=!k?'Zadajte meno klienta.':ki===''?'Vyberte typ produktu.':!(pl>=0)?'Zadajte výšku plánu v EH.':'';
+ if(bad){err.textContent=bad;err.hidden=false;return}
+ let re=null;if(st==='Produkcia'){re=parseFloat(g('f-re').value);if(!(re>=0))re=pl}
+ if(edI==null){A.push({k,p:KAT[+ki].n.toLowerCase(),kat:+ki,pl,re,st,note,mk,from:null,n:0})}
+ else{const a=A[edI];if(+ki!==katIdx(a)){a.kat=+ki;a.p=KAT[+ki].n.toLowerCase()}Object.assign(a,{k,pl,re,st,note});if(mk!==a.mk){if(a.from==null)a.from=a.mk;a.n=(a.n||0)+1;a.mk=mk;if(a.from===mk){a.from=null;a.n=0}}}
+ if(!(mk>=qs(per)&&mk<qs(per)+3)){per=PER.find(pp=>mk>=qs(pp)&&mk<qs(pp)+3);fillPer()}
+ mon=mk-qs(per);last=null;ov.hidden=true;render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.hidden=true});
+function fillPer(){perSel.innerHTML=PER.map((pp,i)=>`<option value="${i}"${pp===per?' selected':''}>${pp[1]}. kvartál ${pp[0]}</option>`).join('')}
+
+/* ===== Ukladanie: localStorage + OneDrive (Microsoft Graph, OAuth2 PKCE) – rovnako ako BENCON ===== */
+const DEFAULT_CLIENT_ID='';
+const OD_SCOPES='Files.ReadWrite offline_access openid profile';
+const OD_AUTH='https://login.microsoftonline.com/common/oauth2/v2.0';
+const lsGet=(k,d=null)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const od={active:false,needLogin:false,etag:null,
+ clientId(){return(lsGet('vykony-od-client')||DEFAULT_CLIENT_ID).trim()},
+ path(){return(lsGet('vykony-od-path')||'Vykony/vykony-data.json').replace(/^\/+/,'')},
+ redirect(){return location.origin+location.pathname.replace(/index\.html$/,'')},
+ available(){return location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'},
+ tokens(){try{return JSON.parse(lsGet('vykony-od-tokens')||'null')}catch(e){return null}},
+ saveTokens(t){lsSet('vykony-od-tokens',t?JSON.stringify(t):null)}};
+let dirty=false,saving=false,saveTimer=null,lastJSON='';
+function seed(){const a=SEED_A.map(x=>({...x}));a.forEach(x=>{x.kat=KAT_TMP(x.p)});
+ return{version:1,settings:{...SEED_S,ciel:{}},periods:SEED_PER.map(p=>[...p]),kat:SEED_KAT.map(k=>({...k})),deals:a,dj:{...SEED_DJ},rozp:seedRD(a),todos:SEED_T(),sugX:[],updatedAt:null}}
+const KAT_TMP=p=>SEED_KAT.findIndex(k=>k.rx&&new RegExp(k.rx,'i').test(p));
+function migrate(o){const d=seed();if(!o||!o.deals)return d;
+ const m={...d,...o};m.settings={...d.settings,...(o.settings||{})};m.rozp={...d.rozp,...(o.rozp||{})};return m}
+function bind(){A=data.deals;DJ=data.dj;S=data.settings;PER=data.periods;KAT=data.kat;RD=data.rozp;T=data.todos;
+ tid=T.reduce((m,t)=>Math.max(m,t.id||0),0);
+ const keep=per&&PER.find(p=>p[0]===per[0]&&p[1]===per[1]);per=keep||PER.find(p=>inQ(curMk(),p))||PER[0];
+ if(!keep)mon=inQ(curMk(),per)?curMk()-qs(per):0;lastJSON=JSON.stringify(data)}
+const curMk=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()};
+const inQ=(mk,p)=>mk>=qs(p)&&mk<qs(p)+3;
+function backupLocal(){lsSet('vykony-data',JSON.stringify(data))}
+function persist(){const j=JSON.stringify(data);if(j===lastJSON)return;data.updatedAt=new Date().toISOString();lastJSON=JSON.stringify(data);backupLocal();
+ if(od.active){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(()=>odSave(),900)}setStatus()}
+function toast(t){const x=document.createElement('div');x.className='toastx';x.textContent=t;document.body.appendChild(x);setTimeout(()=>x.remove(),3200)}
+function setStatus(){const el=document.getElementById('sync');if(!el)return;
+ let cls='',txt='',btn='';
+ if(od.active){cls=saving?'busy':dirty?'busy':'ok';txt=saving?'Ukladám na OneDrive…':dirty?'Čaká na uloženie…':'Uložené na OneDrive'}
+ else if(od.needLogin){cls='warn';txt='OneDrive: treba sa prihlásiť';btn='<button data-act="od-login">Prihlásiť</button>'}
+ else{cls='';txt='Uložené len v tomto prehliadači';btn=od.available()?'<button data-act="go-set">Pripojiť OneDrive</button>':''}
+ el.className='sync '+cls;el.innerHTML=`<div class="row"><i></i><span>${txt}</span></div>${btn}`}
+const b64url=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function odLogin(){
+ if(!od.available()){alert('OneDrive funguje len keď je aplikácia otvorená z webovej adresy (https), napr. z GitHub Pages.');return}
+ if(!od.clientId()){alert('Najprv zadajte Client ID v Nastaveniach → Synchronizácia cez OneDrive.');view='nast';render();return}
+ const verifier=b64url(crypto.getRandomValues(new Uint8Array(32)));
+ const challenge=b64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+ const st=b64url(crypto.getRandomValues(new Uint8Array(16)));
+ lsSet('vykony-pkce',JSON.stringify({verifier,st}));
+ const q=new URLSearchParams({client_id:od.clientId(),response_type:'code',redirect_uri:od.redirect(),response_mode:'query',scope:OD_SCOPES,code_challenge:challenge,code_challenge_method:'S256',state:st});
+ location.assign(OD_AUTH+'/authorize?'+q)}
+async function odTokenRequest(params){
+ const r=await fetch(OD_AUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:od.clientId(),scope:OD_SCOPES,...params})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.error||('HTTP '+r.status));
+ const old=od.tokens()||{};const t={access:j.access_token,refresh:j.refresh_token||old.refresh,exp:Date.now()+((j.expires_in||3600)-120)*1000};od.saveTokens(t);return t}
+async function odHandleRedirect(){
+ const p=new URLSearchParams(location.search);if(!p.has('code')&&!p.has('error'))return false;
+ const saved=(()=>{try{return JSON.parse(lsGet('vykony-pkce')||'null')}catch(e){return null}})();lsSet('vykony-pkce',null);
+ history.replaceState(null,'',od.redirect());
+ if(p.has('error')){alert('Prihlásenie k OneDrive zlyhalo: '+(p.get('error_description')||p.get('error')));return false}
+ if(!saved||saved.st!==p.get('state')){alert('Prihlásenie zlyhalo (neplatný stav). Skúste to znova.');return false}
+ try{await odTokenRequest({grant_type:'authorization_code',code:p.get('code'),redirect_uri:od.redirect(),code_verifier:saved.verifier})}
+ catch(e){alert('Prihlásenie k OneDrive zlyhalo: '+e.message);return false}
+ lsSet('vykony-storage','onedrive');return true}
+async function odToken(){let t=od.tokens();if(!t)throw new Error('login');if(Date.now()<t.exp)return t.access;if(!t.refresh)throw new Error('login');
+ try{return(await odTokenRequest({grant_type:'refresh_token',refresh_token:t.refresh})).access}catch(e){od.saveTokens(null);throw new Error('login')}}
+async function graph(method,url,body,headers={}){const tok=await odToken();return fetch('https://graph.microsoft.com/v1.0'+url,{method,headers:{Authorization:'Bearer '+tok,...headers},body})}
+const odItemUrl=()=>'/me/drive/root:/'+od.path().split('/').map(encodeURIComponent).join('/');
+function odLoginNeeded(){od.active=false;od.needLogin=true;setStatus();render()}
+async function odLoad(silent){
+ try{const r=await graph('GET',odItemUrl());
+  if(r.status===404){if(confirm(`Súbor ${od.path()} na OneDrive zatiaľ neexistuje. Vytvoriť ho z aktuálnych dát (${A.length} obchodov, ${T.length} úloh)?`)){od.active=true;od.etag=null;await odSave(true);render()}return false}
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const meta=await r.json();const f=await fetch(meta['@microsoft.graph.downloadUrl']);if(!f.ok)throw new Error('stiahnutie HTTP '+f.status);
+  const txt=await f.text();data=migrate(txt.trim()?JSON.parse(txt):null);bind();
+  od.active=true;od.needLogin=false;od.etag=meta.eTag;dirty=false;lsSet('vykony-storage','onedrive');backupLocal();fillPer();render();setStatus();
+  if(!silent)toast('Načítané z OneDrive');return true}
+ catch(e){if(e.message==='login'){odLoginNeeded();return false}console.error(e);toast('OneDrive: '+e.message);return false}}
+async function odSave(force){clearTimeout(saveTimer);
+ try{saving=true;setStatus();const h={'Content-Type':'application/json'};if(!force&&od.etag)h['If-Match']=od.etag;
+  let r=await graph('PUT',odItemUrl()+':/content',JSON.stringify(data,null,1),h);
+  if(r.status===412){saving=false;setStatus();
+   if(confirm('Dáta na OneDrive medzitým zmenilo iné zariadenie.\n\nOK = načítať verziu z OneDrive (vaše posledné zmeny sa stratia)\nZrušiť = prepísať OneDrive vašimi zmenami')){await odLoad();return}
+   saving=true;setStatus();r=await graph('PUT',odItemUrl()+':/content',JSON.stringify(data,null,1),{'Content-Type':'application/json'})}
+  if(!r.ok)throw new Error('HTTP '+r.status);const meta=await r.json();od.etag=meta.eTag;dirty=false}
+ catch(e){if(e.message==='login'){saving=false;odLoginNeeded();return}console.error(e);toast('Uloženie na OneDrive zlyhalo: '+e.message+'. Skúsim znova pri ďalšej zmene.')}
+ saving=false;setStatus()}
+function odDisconnect(){if(!confirm('Odpojiť OneDrive na tomto zariadení? Dáta na OneDrive ostanú, len sa odhlásite.'))return;
+ od.active=false;od.needLogin=false;od.etag=null;od.saveTokens(null);lsSet('vykony-storage','local');setStatus();render()}
+async function checkRemote(){if(!od.active||saving)return;
+ try{const r=await graph('GET',odItemUrl());if(!r.ok)return;const m=await r.json();if(od.etag&&m.eTag!==od.etag){
+  if(!dirty){await odLoad(true);toast('Načítaná novšia verzia z iného zariadenia')}
+  else if(confirm('Dáta na OneDrive zmenilo iné zariadenie a vy máte neuložené zmeny.\nOK = načítať verziu z OneDrive\nZrušiť = ponechať vaše zmeny'))await odLoad()}}catch(e){}}
+addEventListener('focus',checkRemote);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRemote()});
+addEventListener('beforeunload',e=>{if(od.active&&(dirty||saving)){e.preventDefault();e.returnValue=''}});
+function download(){const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download='vykony-zaloha-'+TODAY+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function render(){
+ tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
+ main.innerHTML=({prehlad,plan,klienti,hypo,nast})[view]();
+ persist();
+}
+function act(a){
+ if(a==='od-login')odLogin();else if(a==='od-reload')odLoad();else if(a==='od-upload'){if(confirm('Prepísať súbor na OneDrive dátami z tohto zariadenia?'))odSave(true)}
+ else if(a==='od-logout')odDisconnect();else if(a==='download')download();else if(a==='restore')document.getElementById('restore').click();
+ else if(a==='go-set'){view='nast';render()}}
+document.getElementById('sync').addEventListener('click',e=>{const ac=e.target.closest('[data-act]');if(ac)act(ac.dataset.act)});
+main.addEventListener('change',e=>{
+ if(e.target.id==='od-client'){lsSet('vykony-od-client',e.target.value.trim()||null);toast('Client ID uložené na tomto zariadení')}
+ if(e.target.id==='od-path'){lsSet('vykony-od-path',e.target.value.trim()||null);if(od.active)odLoad()}
+ if(e.target.id==='restore'&&e.target.files[0]){const f=e.target.files[0];f.text().then(t=>{try{const o=JSON.parse(t);if(!o.deals)throw new Error('súbor neobsahuje dáta aplikácie Výkony');if(!confirm('Nahradiť aktuálne dáta zálohou zo súboru '+f.name+'?'))return;data=migrate(o);bind();fillPer();render();toast('Záloha obnovená')}catch(err){alert('Zálohu sa nepodarilo načítať: '+err.message)}});e.target.value=''}
+});
+perSel.addEventListener('change',()=>{per=PER[+perSel.value];last=null;render()});
+tabs.forEach(t=>t.addEventListener('click',()=>{view=t.dataset.v;last=null;render()}));
+main.addEventListener('change',e=>{
+ const dji=e.target.closest('[data-dj]');if(dji){const mk=qs(per)+mon,v=dji.value===''?null:+dji.value,c=[...dj(mk)];c[+dji.dataset.dj]=dji.dataset.dj==='0'?(v||0):v;DJ[mk]=c;render();return}
+ const x=e.target.closest('[data-st]');
+ if(x){const a=A[+x.dataset.st];a.st=x.value;if(a.st==='Produkcia'){if(a.re==null)a.re=a.pl}else a.re=null;render();return}
+ const st=e.target.closest('[data-set]');
+ if(st){const k=st.dataset.set;if(k==='ponuka')S.ponuka=st.checked;else{const v=+st.value;if(!(v>=0))return;if(k.startsWith('ciel:'))S.ciel[k.slice(5)]=v;else S[k]=v}fillPer();render();return}
+ const kn=e.target.closest('[data-kn]');if(kn){KAT[+kn.dataset.kn].n=kn.value.trim()||KAT[+kn.dataset.kn].n;persist();return}
+ const ko=e.target.closest('[data-ko]');if(ko){KAT[+ko.dataset.ko].on=ko.checked;persist();return}
+});
+main.addEventListener('click',e=>{
+ const ac=e.target.closest('[data-act]');if(ac){act(ac.dataset.act);return}
+ const q=e.target.closest('[data-pie]');if(q){pie=q.dataset.pie;render();return}
+ const mb=e.target.closest('[data-mvb]');if(mb){if(!pop.hidden&&pop.dataset.i===mb.dataset.mvb){pop.hidden=true;return}pop.dataset.i=mb.dataset.mvb;openPop(+mb.dataset.mvb,mb);return}
+ const m=e.target.closest('[data-m]');if(m){mon=+m.dataset.m;last=null;render();return}
+ if(e.target.closest('[data-undo]')&&last){const a=A[last.i];a.mk=last.prev;a.from=last.pf;a.n=last.pn;last=null;render();return}
+ const g=e.target.closest('[data-go]');if(g){const mk=+g.dataset.go;per=PER.find(pp=>mk>=qs(pp)&&mk<qs(pp)+3);mon=mk-qs(per);last=null;fillPer();render();return}
+ if(e.target.closest('[data-addq]')){PER.push(nextQ());fillPer();render();return}
+ const cy=e.target.closest('[data-carry]');if(cy){const mk=+cy.dataset.carry;A.filter(a=>a.mk===mk-1&&a.st!=='Produkcia').forEach(a=>{if(a.from==null)a.from=a.mk;a.n=(a.n||0)+1;a.mk=mk});last=null;render();toast('Nedokončené obchody presunuté');return}
+ const ed=e.target.closest('[data-e]');if(ed){openForm(+ed.dataset.e);return}
+ if(e.target.closest('[data-new]')){openForm(null);return}
+ const ck=e.target.closest('[data-tck]');if(ck){const t=T.find(x=>x.id===+ck.dataset.tck);t.done=!t.done;render();if(t.done)checkAll();return}
+ const tfb=e.target.closest('[data-tf]');if(tfb){tf=tfb.dataset.tf;render();return}
+ const sga=e.target.closest('[data-sga]');if(sga){const x=sugg().find(y=>y.t===sga.dataset.sga);if(x)T.unshift({id:++tid,t:x.t,pr:x.pr,due:TODAY,kl:x.kl,typ:'Telefonát',desc:'Návrh aplikácie: '+x.why+'.',sub:[],done:false,rep:'Neopakuje sa'});render();return}
+ const sgx=e.target.closest('[data-sgx]');if(sgx){(data.sugX=data.sugX||[]).push(sgx.dataset.sgx);render();return}
+ const tc=e.target.closest('.tc');if(tc){openTask(+tc.dataset.tid);return}
+ const rt=e.target.closest('[data-rt]');if(rt){rtab=rt.dataset.rt;render();return}
+ const ra=e.target.closest('[data-radd]');if(ra){openRow(ra.dataset.radd,null);return}
+ const re_=e.target.closest('[data-red]');if(re_){const [sid,ri]=re_.dataset.red.split(':');openRow(sid,+ri);return}
+});
+initRows();initTodo();
+(async function init(){
+ let o=null;try{o=JSON.parse(lsGet('vykony-data')||'null')}catch(e){}
+ data=migrate(o);bind();fillPer();render();setStatus();
+ const just=od.available()?await odHandleRedirect():false;
+ if(od.available()&&(just||lsGet('vykony-storage')==='onedrive')){if(od.tokens())await odLoad(!just);else{od.needLogin=true;setStatus()}}
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
