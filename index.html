@@ -53,7 +53,7 @@ h1,h2,h3{font-family:var(--ff),sans-serif;font-weight:var(--hw);letter-spacing:-
 .kpi span{font-size:13px;color:var(--mut)}
 .gbar{height:6px;border-radius:99px;background:#dfe5ff;margin-top:10px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--g);border-radius:99px}
 .kpi span{display:block}
-.kpi.hi{background:var(--g);color:var(--on)}.kpi.hi span{color:var(--on);opacity:.8}
+.kpi.hi{background:var(--g);color:var(--on)}.kpi.hi span{color:var(--on);opacity:.8}.kpi.money{position:relative;background:linear-gradient(135deg,#3d4660,#5a6582);color:#fff;overflow:hidden}.kpi.money span{color:#fff;opacity:.72}.kpi.money b{padding-right:48px}.coin{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#15171c;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 60%,#d9a514);box-shadow:0 0 0 4px rgba(245,197,66,.18)}.kpi.money .mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.kpi.money .mm>div{display:flex;flex-direction:column;gap:3px;min-width:0}.kpi.money .mm em{font-style:normal;font-size:11px;opacity:.6}.kpi.money .mm i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.kpi.money .mm u{display:block;height:100%;width:var(--w);background:#f5c542;border-radius:3px}.kpi.money .mm small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}}
 .grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
 .box{border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:18px 20px}
 .box h3{font-size:16px;margin-bottom:10px}
@@ -296,7 +296,7 @@ html,body{min-height:100%}
 .app{min-height:100vh;min-height:100dvh}
 .app .win{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100dvh}
 .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding-top:calc(22px + env(safe-area-inset-top,0px))}
-.main{padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));max-width:1300px}
+.main{padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .sync{margin-top:auto;padding:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:grid;gap:6px}
 .sync .row{display:flex;align-items:center;gap:7px}
 .sync i{width:8px;height:8px;border-radius:50%;background:#c3c9d4;flex:none}
@@ -387,7 +387,7 @@ function prehlad(){
  const cur=inQ(curMk(),per);
  return `<div class="mh"><h2>Prehľad ${per[1]}. kvartálu ${per[0]}</h2><small>${cur?'stav k '+new Date().toLocaleDateString('sk-SK'):'plán kvartálu'}</small></div>
  <div class="kpis"><div class="kpi hi"><b>${nf.format(R)} EH</b><span>realizované z ${nf.format(P)} plánovaných${P?` (${Math.round(R/P*100)} %)`:''}</span></div>
- <div class="kpi"><b>${eur(R*S.bod)}</b><span>príjem z ${eur(P*S.bod)} plánovaných</span></div>
+ <div class="kpi money"><div class="coin" aria-hidden="true">€</div><b>${eur(R*S.bod)}</b><span>príjem z ${eur(P*S.bod)} plánovaných</span><div class="mm">${t.map((x,i)=>`<div><em>${MN[ks[i]%12].slice(0,3)}</em><i><u style="--w:${Math.max(x.r,x.p)?Math.round(x.r/Math.max(...t.map(y=>Math.max(y.r,y.p)))*100):0}%"></u></i><small>${eur(x.r*S.bod)}</small></div>`).join('')}</div></div>
  <div class="kpi goal"><b>${nf.format(R/CI*100)} %</b><span>plnenie minimálneho cieľa ${nf.format(CI)} EH, chýba ${nf.format(Math.max(CI-R,0))} EH</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div></div></div>
  <div class="grid2"><div class="box"><h3>Aktuálne, plánované a minimum po mesiacoch</h3>
  <div class="legend" style="margin-bottom:6px"><span><s style="background:var(--g)"></s>aktuálne EH</span><span><s style="background:var(--plan)"></s>plánované EH</span><span><s style="background:var(--min)"></s>minimum ${nf.format(S.min)} EH</span></div>
