@@ -355,6 +355,21 @@ html,body{min-height:100%}
 .tb .s3{background:#fff1ef!important}.tb .s3 .ic{background:#ffdcd6;color:#d6412a}.tb .s3 b{color:#d6412a}
 .tb .s3.z{background:var(--card)!important}.tb .s3.z .ic{background:#eceef3;color:var(--mut)}.tb .s3.z b{color:inherit}
 @media(max-width:700px){.tb{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px;justify-items:center}.tb>div:first-child{width:100%}.tb .ring{order:-1}.tb .st>div{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.tb .ic{width:32px;height:32px;border-radius:9px}.tb svg{width:18px;height:18px}.tb .st b{font-size:24px}.tb .st span{font-size:12px}}
+/* nastavenia – rozbaľovacie sekcie */
+.sets{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+.acc{padding:0!important;overflow:hidden;transition:box-shadow .2s}
+.acc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{background:var(--card)}
+.acc summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radius:inherit}
+.acc .aic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.acc .att{flex:1;min-width:0}.acc .att b{display:block;font-size:16px;font-weight:700}.acc .att small{font-size:13px;color:var(--mut)}
+.acc .chv{flex:none;color:var(--mut);transition:transform .2s}
+.acc[open]{box-shadow:0 8px 24px rgba(20,30,60,.08)}.acc[open] .chv{transform:rotate(180deg)}
+.acc[open] .aic{background:var(--c);color:#fff}
+.acc[open] summary{border-bottom:1px solid var(--line)}
+.acc .acb{padding:16px 20px 20px}
 </style>
 
 </head>
@@ -522,7 +537,7 @@ const seedRD=A=>({
  nzr:A.filter(a=>/domu|byt|chat|auta|PZP/.test(a.p)).map(a=>({k:a.k,ty:/domu/.test(a.p)?'Dom':/byt/.test(a.p)?'Byt':/chat/.test(a.p)?'Chata':'Auto, PZP',po:'',pr:null,eh:a.re??a.pl,st:a.st})),
  dor:[{k:'Pali Fillo',pi:'2. pilier',sp:'',pm:null,eh:10,st:'Produkcia'},{k:'Marek Berta',pi:'2. pilier',sp:'',pm:null,eh:10,st:'Produkcia'},{k:'Lenka Sporerová',pi:'3. pilier',sp:'',pm:null,eh:5,st:'Produkcia'}]
 });
-let rtab='uv';
+let rtab='uv';const nOpen=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.acc)d.open?nOpen.add(d.dataset.acc):nOpen.delete(d.dataset.acc)},true);
 const fdate=v=>v?v.split('-').reverse().join('. '):'–';
 function cell(c,v){const t=c[2];
  if(t==='chk')return v?'<span class="ok">✓</span>':'<span class="mu">–</span>';
@@ -705,34 +720,34 @@ function nast(){
  const num=(id,v,u,st)=>`<span class="inp"><input type="number" id="${id}" data-set="${id}" value="${v}" min="0" step="${st||1}"><em>${u}</em></span>`;
  return `<div class="mh"><h2>Nastavenia</h2><small>zmeny sa hneď prejavia v celej aplikácii</small></div>
  <div class="sets">
- <div class="box"><h3>EH a ciele</h3>
+ <details class="box acc" data-acc="n0" style="--c:#2b59ff"${nOpen.has('n0')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="att"><b>EH a ciele</b><small>hodnota EH, mesačné minimum, cieľ kvartálu</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <label class="fld"><span>Hodnota 1 EH</span>${num('bod',S.bod,'€',0.5)}</label>
   <label class="fld"><span>Mesačné minimum</span>${num('min',S.min,'EH',50)}</label>
   <label class="fld"><span>Predvolený minimálny cieľ kvartálu</span>${num('cielDef',S.cielDef,'EH',100)}</label>
- </div>
- <div class="box"><h3>Ciele po kvartáloch</h3>
+ </div></details>
+ <details class="box acc" data-acc="n1" style="--c:#7c4dff"${nOpen.has('n1')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="att"><b>Ciele po kvartáloch</b><small>vlastný cieľ pre každý kvartál</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   ${PER.map(pp=>`<label class="fld"><span>${pl(pp)}</span>${num('ciel:'+pl(pp),cielP(pp),'EH',100)}</label>`).join('')}
   <button class="btn" data-addq>Pridať ďalší kvartál (${pl(nextQ())})</button>
- </div>
- <div class="box"><h3>Kategórie produktov</h3>
+ </div></details>
+ <details class="box acc" data-acc="n2" style="--c:#0891b2"${nOpen.has('n2')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="att"><b>Kategórie produktov</b><small>názvy a zobrazenie kategórií</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <ul class="klist">${KAT.map((k,i)=>`<li><s style="background:${k.c}"></s><input type="text" value="${esc(k.n)}" data-kn="${i}" aria-label="Názov kategórie"><label class="sw"><input type="checkbox" data-ko="${i}"${k.on?' checked':''}><span>zobraziť</span></label></li>`).join('')}</ul>
- </div>
- <div class="box"><h3>Synchronizácia cez OneDrive</h3>
+ </div></details>
+ <details class="box acc" data-acc="n3" style="--c:#2b59ff"${nOpen.has('n3')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span><span class="att"><b>Synchronizácia cez OneDrive</b><small>prepojenie s OneDrive na všetkých zariadeniach</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <p class="small" style="margin:0 0 8px">${od.active?`Pripojené: <b>${esc(od.path())}</b>. Zmeny sa ukladajú automaticky a vidíte ich na všetkých zariadeniach.`:(od.available()?'OneDrive na tomto zariadení nie je pripojený. Dáta sú zatiaľ uložené len v tomto prehliadači.':'Aplikácia je otvorená zo súboru, OneDrive funguje len z webovej adresy.')}</p>
   <label class="fld"><span>Client ID z Azure</span><input type="text" id="od-client" value="${esc(lsGet('vykony-od-client')||'')}" placeholder="${DEFAULT_CLIENT_ID?'(nastavené v aplikácii)':'xxxxxxxx-xxxx-…'}" autocomplete="off"></label>
   <label class="fld"><span>Súbor na OneDrive</span><input type="text" id="od-path" value="${esc(od.path())}"></label>
   <div class="acts">${od.active?'<button class="btns" data-act="od-reload">Načítať znova</button><button class="btns" data-act="od-upload">Prepísať OneDrive týmito dátami</button><button class="del" data-act="od-logout">Odpojiť</button>':(od.available()?'<button class="btnp" data-act="od-login">Prihlásiť Microsoft účtom</button>':'')}</div>
- </div>
- <div class="box"><h3>Záloha</h3>
+ </div></details>
+ <details class="box acc" data-acc="n4" style="--c:#e08a00"${nOpen.has('n4')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="att"><b>Záloha</b><small>stiahnutie a obnovenie dát</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <p class="small" style="margin:0 0 8px">Okrem OneDrive sa posledná verzia dát ukladá aj v tomto prehliadači. ${data.updatedAt?'Posledná zmena: '+new Date(data.updatedAt).toLocaleString('sk-SK')+'.':''}</p>
   <div class="acts"><button class="btns" data-act="download">Stiahnuť zálohu (JSON)</button><button class="btns" data-act="restore">Obnoviť zo zálohy…</button></div>
   <input type="file" id="restore" accept=".json,application/json" hidden>
- </div>
- <div class="box"><h3>Stavy klienta</h3>
+ </div></details>
+ <details class="box acc" data-acc="n5" style="--c:#e11d48"${nOpen.has('n5')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/></svg></span><span class="att"><b>Stavy klienta a presúvanie</b><small>stavy obchodu a presúvanie aktivít</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <ul class="slist">${ST.map(([n,c])=>`<li><span class="stav ${c}" style="background-image:none;padding-right:12px">${n}</span><em>${n==='Produkcia'?'EH sa rátajú do realizovaných':n==='Kontakt'?'prvý kontakt s klientom':''}</em></li>`).join('')}</ul>
   <h3 style="margin-top:16px">Presúvanie</h3>
   <label class="chk"><input type="checkbox" data-set="ponuka"${S.ponuka?' checked':''}> Na konci mesiaca ponúknuť presun nedokončených aktivít do ďalšieho mesiaca</label>
- </div>
+ </div></details>
  </div>`;
 }
 const nextQ=()=>{const [y,q]=PER[PER.length-1];return q===4?[y+1,1]:[y,q+1]};
