@@ -324,6 +324,22 @@ html,body{min-height:100%}
 .k3s{border-left:6px solid var(--c)!important}.k3s .rsh h3{color:var(--c)}
 .k3{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--c)}
 .k3 svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* plán mesiaca – pruh plnenia B */
+.pb{background:var(--win);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,30,60,.06);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.pb .row{display:flex;gap:36px;align-items:flex-end;flex-wrap:wrap}.pb .row span{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.pb .row b{font-size:36px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}.pb .row .r b{color:#2b59ff}
+.pb .pc{margin-left:auto;font-size:15px;font-weight:700;color:#2b59ff;background:#eef2ff;padding:6px 14px;border-radius:99px}
+.pb .trk{position:relative;height:16px;border-radius:9px;background:#eef2ff;margin-top:28px}
+.pb .trk u{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#2b59ff,#5b7fff)}
+.pb .trk .mn,.pb .trk .pm{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:#15171c;border-radius:2px}
+.pb .trk .pm{background:#9aa6c4;width:2px}
+.pb .trk .mn:after{content:attr(data-l);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;white-space:nowrap;color:#15171c;font-weight:600}.pb .trk i{font-style:normal}
+.pb .trk .pm:after{content:attr(data-l);position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--mut);font-weight:600}.pb .trk .re:after{left:auto;right:-2px;transform:none}.pb .trk{margin-bottom:22px}
+.pb .op{border-left:1px solid var(--line);padding-left:28px;display:flex;gap:14px;align-items:center}
+.pb .op .ic{width:52px;height:52px;border-radius:14px;background:#fff6e5;color:#e08a00;display:grid;place-items:center;flex:none}
+.pb .op svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pb .op b{font-size:36px;font-weight:700;display:block;line-height:1}.pb .op span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.pb{grid-template-columns:minmax(0,1fr);padding:18px}.pb .row{gap:20px}.pb .row b,.pb .op b{font-size:28px}.pb .pc{margin-left:0}.pb .op{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
 </style>
 
 </head>
@@ -459,7 +475,9 @@ function plan(){
  const st=(a,i)=>`<select class="stav ${ST.find(x=>x[0]===a.st)[1]}" data-st="${i}" aria-label="Stav: ${esc(a.k)}">${ST.map(([n])=>`<option${n===a.st?' selected':''}>${n}</option>`).join('')}</select>`;
  return `<div class="mh"><h2>Plán mesiaca</h2><div class="mhr"><button class="btnp" data-new>+ Nový obchod</button><div class="sw sw3" style="--k:${mon}" role="group" aria-label="Mesiac"><i></i>${[0,1,2].map(i=>`<button data-m="${i}" aria-pressed="${i===mon}">${MN[(qs(per)+i)%12].slice(0,3)}</button>`).join('')}</div></div></div>
  ${carry(mk)}${last?`<div class="toast"><span>${esc(last.k)} (${esc(last.p)}) presunutý do <b>${MG[last.to%12]} ${Math.floor(last.to/12)}</b>.</span><button data-go="${last.to}">Prejsť na ${MN[last.to%12].toLowerCase()}</button><button data-undo>Späť</button></div>`:''}
- <div class="kpis"><div class="kpi"><b>${nf.format(t.p)} EH</b><span>plán ${MN[mk%12].toLowerCase()} ${Math.floor(mk/12)}</span></div><div class="kpi hi"><b>${nf.format(t.r)} EH</b><span>realizované, ${eur(t.r*S.bod)}</span></div><div class="kpi"><b>${rows.filter(x=>x.a.st!=='Produkcia').length}</b><span>aktivít ešte nie je v produkcii</span></div></div>
+ ${(()=>{const mn=S.min||800,mx=Math.max(t.p,t.r,mn)*1.05,op=rows.filter(x=>x.a.st!=='Produkcia').length;return `<div class="pb"><div><div class="row"><div><span>Plán ${MN[mk%12].toLowerCase()} ${Math.floor(mk/12)}</span><b>${nf.format(t.p)} EH</b></div><div class="r"><span>Realizované · ${eur(t.r*S.bod)}</span><b>${nf.format(t.r)} EH</b></div><div class="pc">${t.p?Math.round(t.r/t.p*100):0} % plánu</div></div>
+ <div class="trk"><u style="width:${Math.min(100,t.r/mx*100)}%"></u>${t.p?`<i class="pm${t.p/mx>.8?' re':''}" style="left:${t.p/mx*100}%" data-l="plán ${nf.format(t.p)}"></i>`:''}<i class="mn${mn/mx>.8?' re':''}" style="left:${mn/mx*100}%" data-l="minimum ${nf.format(mn)}"></i></div></div>
+ <div class="op"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>${op}</b><span>${op===1?'aktivita ešte nie je':op>1&&op<5?'aktivity ešte nie sú':'aktivít ešte nie je'}<br>v produkcii</span></div></div></div>`})()}
  <div class="scroll"><table class="plt"><thead><tr><th style="width:22%">Klient</th><th class="hide-s" style="width:19%">Produkt</th><th class="n" style="width:9%">Plán</th><th class="n" style="width:10%">Realita</th><th style="padding-left:24px">Stav</th><th>Presun</th></tr></thead><tbody>
  ${rows.length?rows.map(({a,i})=>`<tr><td><button class="cl" data-e="${i}">${esc(a.k)}</button>${a.note?`<span class="nt" title="${esc(a.note)}">poznámka</span>`:''}${a.from!=null?`<div class="moved">presunuté z ${MG[a.from%12]}${a.n>1?` · ${a.n}×`:''}</div>`:''}</td><td class="hide-s"><span class="prod">${pIco(a)}${esc(a.p)}</span></td><td class="n">${nf.format(a.pl)} EH</td><td class="n">${a.re==null?'–':nf.format(a.re)+' EH'}</td><td style="padding-left:24px">${st(a,i)}</td><td>${moveSel(a,i)}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">V tomto mesiaci zatiaľ nie je nič naplánované. Aktivitu sem presuniete z iného mesiaca cez stĺpec Presun.</td></tr>`}
  <tr><td>Dojednotkovanie</td><td class="hide-s"></td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="0" value="${dj(mk)[0]||''}" placeholder="0" aria-label="Plánované dojednotkovanie"> EH</td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="1" value="${dj(mk)[1]??''}" placeholder="–" aria-label="Realizované dojednotkovanie"> EH</td><td></td><td></td></tr>
