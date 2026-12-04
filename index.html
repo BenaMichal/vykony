@@ -943,6 +943,8 @@ function rok(){
   <tr class="sum"><td>Spolu</td>${Q.map(x=>`<td class="n">${x.on?nf.format(x.R):'–'}</td>`).join('')}<td class="n">${nf.format(YR)} EH</td><td></td></tr></tbody></table></div></div></div>`;
 }
 function render(){
+ if(!render.ok){render.ok=1;const v=lsGet('vykony-view'),r=lsGet('vykony-rtab');if(v&&/^(prehlad|plan|klienti|rok|hypo|nast)$/.test(v))view=v;if(r&&RS[r])rtab=r}
+ lsSet('vykony-view',view);lsSet('vykony-rtab',rtab);
  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
  main.innerHTML=({prehlad,plan,klienti,rok,hypo,nast})[view]();
  {const h=main.querySelector('.mh h2'),ic=document.querySelector(`.tab[data-v="${view}"] svg`);if(h&&ic)h.insertAdjacentHTML('afterbegin','<span class="hi2" aria-hidden="true">'+ic.outerHTML+'</span>')}
