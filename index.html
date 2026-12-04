@@ -370,6 +370,7 @@ html,body{min-height:100%}
 .acc[open] .aic{background:var(--c);color:#fff}
 .acc[open] summary{border-bottom:1px solid var(--line)}
 .acc .acb{padding:16px 20px 20px}
+.pop button.cur{background:var(--g)!important;color:#fff!important;opacity:1!important}
 </style>
 
 </head>
@@ -475,15 +476,15 @@ function moveSel(a,i){
 const pop=document.createElement('div');pop.className='pop';pop.hidden=true;document.body.appendChild(pop);
 function openPop(i,btn){
  const a=A[i],hi=qs(PER[PER.length-1])+2;
- const qq=PER.filter(pp=>qs(pp)+2>a.mk);
+ const qq=PER;
  pop.innerHTML=`<div class="poph"><b>Presunúť do mesiaca</b><span>${esc(a.k)}, ${esc(a.p)} · teraz ${MN[a.mk%12].toLowerCase()} ${Math.floor(a.mk/12)}</span></div>
- ${qq.map(pp=>`<div class="popq"><em>${pl(pp)}</em><div>${[0,1,2].map(k=>qs(pp)+k).map(mk=>`<button data-to="${mk}" data-i="${i}"${mk<=a.mk||mk>hi?' disabled':''}>${MN[mk%12].slice(0,3)}</button>`).join('')}</div></div>`).join('')}
+ ${qq.map(pp=>`<div class="popq"><em>${pl(pp)}</em><div>${[0,1,2].map(k=>qs(pp)+k).map(mk=>`<button data-to="${mk}" data-i="${i}"${mk===a.mk?' disabled aria-current="true" class="cur"':''}>${MN[mk%12].slice(0,3)}</button>`).join('')}</div></div>`).join('')}
  <button class="popx" data-close>Zrušiť</button>`;
  pop.hidden=false;
  const Z=ZM(),r0=btn.getBoundingClientRect(),r={right:r0.right/Z,bottom:r0.bottom/Z,top:r0.top/Z},W=pop.offsetWidth,H=pop.offsetHeight,IW=innerWidth/Z,IH=innerHeight/Z;
  let x=Math.min(r.right-W,IW-W-12),y=r.bottom+6;if(y+H>IH-8)y=Math.max(8,r.top-H-6);
  pop.style.left=Math.max(12,x)+'px';pop.style.top=y+'px';
- pop.querySelector('button:not([disabled])')?.focus();
+ (pop.querySelector(`[data-to="${a.mk+1}"]`)||pop.querySelector('[data-to]:not([disabled])'))?.focus();
 }
 function doMove(i,to){const a=A[i];last={i,k:a.k,p:a.p,to,prev:a.mk,pf:a.from,pn:a.n};if(a.from==null)a.from=a.mk;a.n=(a.n||0)+1;a.mk=to;if(a.from===to){a.from=null;a.n=0}pop.hidden=true;render()}
 pop.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b&&!b.disabled){doMove(+b.dataset.i,+b.dataset.to);return}if(e.target.closest('[data-close]'))pop.hidden=true});
