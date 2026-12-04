@@ -371,6 +371,13 @@ html,body{min-height:100%}
 .acc[open] summary{border-bottom:1px solid var(--line)}
 .acc .acb{padding:16px 20px 20px}
 .pop button.cur{background:var(--g)!important;color:#fff!important;opacity:1!important}
+/* poradie – ťahanie */
+.grip{display:inline-grid;place-items:center;width:20px;height:24px;margin:0 6px 0 -6px;vertical-align:middle;color:#b4bccb;cursor:grab;border-radius:6px;touch-action:none}
+.grip svg{width:16px;height:16px;fill:currentColor}
+.grip:hover{color:var(--g);background:var(--soft)}
+.plt tr.drg{opacity:.45;background:var(--soft)}
+.plt tr.ins-b td{box-shadow:inset 0 3px 0 var(--g)}.plt tr.ins-a td{box-shadow:inset 0 -3px 0 var(--g)}
+body.rdrag,body.rdrag *{cursor:grabbing!important;user-select:none}
 </style>
 
 </head>
@@ -510,10 +517,10 @@ function plan(){
  <div class="trk"><u style="width:${Math.min(100,t.r/mx*100)}%"></u>${t.p?`<i class="pm${t.p/mx>.8?' re':''}" style="left:${t.p/mx*100}%" data-l="plán ${nf.format(t.p)}"></i>`:''}<i class="mn${mn/mx>.8?' re':''}" style="left:${mn/mx*100}%" data-l="minimum ${nf.format(mn)}"></i></div></div>
  <div class="op"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>${op}</b><span>${op===1?'aktivita ešte nie je':op>1&&op<5?'aktivity ešte nie sú':'aktivít ešte nie je'}<br>v produkcii</span></div></div></div>`})()}
  <div class="scroll"><table class="plt"><thead><tr><th style="width:22%">Klient</th><th class="hide-s" style="width:19%">Produkt</th><th class="n" style="width:9%">Plán</th><th class="n" style="width:10%">Realita</th><th style="padding-left:24px">Stav</th><th>Presun</th></tr></thead><tbody>
- ${rows.length?rows.map(({a,i})=>`<tr><td><button class="cl" data-e="${i}">${esc(a.k)}</button>${a.note?`<span class="nt" title="${esc(a.note)}">poznámka</span>`:''}${a.from!=null?`<div class="moved">presunuté z ${MG[a.from%12]}${a.n>1?` · ${a.n}×`:''}</div>`:''}</td><td class="hide-s"><span class="prod">${pIco(a)}${esc(a.p)}</span></td><td class="n">${nf.format(a.pl)} EH</td><td class="n">${a.re==null?'–':nf.format(a.re)+' EH'}</td><td style="padding-left:24px">${st(a,i)}</td><td>${moveSel(a,i)}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">V tomto mesiaci zatiaľ nie je nič naplánované. Aktivitu sem presuniete z iného mesiaca cez stĺpec Presun.</td></tr>`}
+ ${rows.length?rows.map(({a,i})=>`<tr data-ai="${i}"><td><span class="grip" data-grip="${i}" title="Potiahnutím zmeníte poradie" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><button class="cl" data-e="${i}">${esc(a.k)}</button>${a.note?`<span class="nt" title="${esc(a.note)}">poznámka</span>`:''}${a.from!=null?`<div class="moved">presunuté z ${MG[a.from%12]}${a.n>1?` · ${a.n}×`:''}</div>`:''}</td><td class="hide-s"><span class="prod">${pIco(a)}${esc(a.p)}</span></td><td class="n">${nf.format(a.pl)} EH</td><td class="n">${a.re==null?'–':nf.format(a.re)+' EH'}</td><td style="padding-left:24px">${st(a,i)}</td><td>${moveSel(a,i)}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">V tomto mesiaci zatiaľ nie je nič naplánované. Aktivitu sem presuniete z iného mesiaca cez stĺpec Presun.</td></tr>`}
  <tr><td>Dojednotkovanie</td><td class="hide-s"></td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="0" value="${dj(mk)[0]||''}" placeholder="0" aria-label="Plánované dojednotkovanie"> EH</td><td class="n"><input class="djin" type="number" min="0" step="0.5" data-dj="1" value="${dj(mk)[1]??''}" placeholder="–" aria-label="Realizované dojednotkovanie"> EH</td><td></td><td></td></tr>
  <tr class="sum"><td>Spolu</td><td class="hide-s"></td><td class="n">${nf.format(t.p)} EH</td><td class="n">${nf.format(t.r)} EH</td><td></td><td></td></tr>
- </tbody></table></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Stav vyberiete z ponuky; pri Produkcii sa EH započítajú do realizovaných. Ikonou v stĺpci Presun posuniete aktivitu na neskorší mesiac, aj do ďalšieho kvartálu. Kliknutím na meno klienta otvoríte jeho údaje a môžete ich upraviť.</p>`;
+ </tbody></table></div><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Stav vyberiete z ponuky; pri Produkcii sa EH započítajú do realizovaných. Ikonou v stĺpci Presun posuniete aktivitu do iného mesiaca. Poradie klientov zmeníte potiahnutím za bodky pred menom. Kliknutím na meno klienta otvoríte jeho údaje a môžete ich upraviť.</p>`;
 }
 const RS={
  uv:{n:'Úvery',sec:[
@@ -942,6 +949,15 @@ function rok(){
   ${rows.map(r=>`<tr${r.t?'':' class="z"'}><td><span class="ydot" style="background:${r.c}"></span>${esc(r.n)}</td>${r.v.map(v=>v==null?'<td class="n na">–</td>':`<td class="n"><span class="hc" style="--a:${v?(.12+.6*v/mx).toFixed(2):0}">${v?nf.format(v):'·'}</span></td>`).join('')}<td class="n"><b>${nf.format(r.t)}</b></td><td class="n">${RT?nf.format(r.t/RT*100):0} %</td></tr>`).join('')}
   <tr class="sum"><td>Spolu</td>${Q.map(x=>`<td class="n">${x.on?nf.format(x.R):'–'}</td>`).join('')}<td class="n">${nf.format(YR)} EH</td><td></td></tr></tbody></table></div></div></div>`;
 }
+
+/* poradie v pláne mesiaca – ťahanie */
+{let dr=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();const tr=g.closest('tr');dr={i:+g.dataset.grip,tr,to:null,af:false};tr.classList.add('drg');document.body.classList.add('rdrag');try{g.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!dr)return;const el=document.elementFromPoint(e.clientX,e.clientY),tr=el&&el.closest('.plt tr[data-ai]');document.querySelectorAll('.plt tr.ins-b,.plt tr.ins-a').forEach(x=>x.classList.remove('ins-b','ins-a'));
+ if(!tr||tr===dr.tr){dr.to=null;return}const rs=[...document.querySelectorAll('.plt tr[data-ai]')],af=rs.indexOf(tr)>rs.indexOf(dr.tr);dr.to=+tr.dataset.ai;dr.af=af;tr.classList.add(af?'ins-a':'ins-b')});
+const end=()=>{if(!dr)return;const d=dr;dr=null;document.body.classList.remove('rdrag');d.tr.classList.remove('drg');document.querySelectorAll('.plt tr.ins-b,.plt tr.ins-a').forEach(x=>x.classList.remove('ins-b','ins-a'));
+ if(d.to==null||d.to===d.i)return;const a=A[d.i],t=A[d.to];A.splice(d.i,1);let j=A.indexOf(t);if(d.af)j++;A.splice(j,0,a);last=null;render()};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);}
 function render(){
  if(!render.ok){render.ok=1;const v=lsGet('vykony-view'),r=lsGet('vykony-rtab');if(v&&/^(prehlad|plan|klienti|rok|hypo|nast)$/.test(v))view=v;if(r&&RS[r])rtab=r}
  lsSet('vykony-view',view);lsSet('vykony-rtab',rtab);
