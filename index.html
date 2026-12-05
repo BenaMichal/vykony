@@ -378,6 +378,9 @@ html,body{min-height:100%}
 .plt tr.drg{opacity:.45;background:var(--soft)}
 .plt tr.ins-b td{box-shadow:inset 0 3px 0 var(--g)}.plt tr.ins-a td{box-shadow:inset 0 -3px 0 var(--g)}
 body.rdrag,body.rdrag *{cursor:grabbing!important;user-select:none}
+/* pozadie Prehľadu */
+#main{position:relative;isolation:isolate}
+.bgfx{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
 </style>
 
 </head>
@@ -958,12 +961,27 @@ document.addEventListener('pointermove',e=>{if(!dr)return;const el=document.elem
 const end=()=>{if(!dr)return;const d=dr;dr=null;document.body.classList.remove('rdrag');d.tr.classList.remove('drg');document.querySelectorAll('.plt tr.ins-b,.plt tr.ins-a').forEach(x=>x.classList.remove('ins-b','ins-a'));
  if(d.to==null||d.to===d.i)return;const a=A[d.i],t=A[d.to];A.splice(d.i,1);let j=A.indexOf(t);if(d.af)j++;A.splice(j,0,a);last=null;render()};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);}
+
+/* pozadie Prehľadu – pohyblivá sieť bodov (variant B) */
+const BG=(()=>{const c=document.createElement('canvas');c.className='bgfx';c.setAttribute('aria-hidden','true');const x=c.getContext('2d');
+ let W=0,H=0,Q=[],raf=0,on=false;const RM=matchMedia('(prefers-reduced-motion: reduce)');
+ function size(){const m=document.getElementById('main'),d=Math.min(2,devicePixelRatio||1);W=m.clientWidth;H=m.scrollHeight;c.width=W*d;c.height=H*d;c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(110,Math.max(28,W*H/16000)));while(Q.length<n)Q.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});Q.length=n;Q.forEach(q=>{if(q.x>W)q.x=Math.random()*W;if(q.y>H)q.y=Math.random()*H})}
+ function draw(mv){x.clearRect(0,0,W,H);if(mv)for(const q of Q){q.x+=q.vx;q.y+=q.vy;if(q.x<0||q.x>W)q.vx*=-1;if(q.y<0||q.y>H)q.vy*=-1}
+  for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const dx=Q[i].x-Q[j].x,dy=Q[i].y-Q[j].y;if(Math.abs(dx)>160||Math.abs(dy)>160)continue;const d=Math.hypot(dx,dy);if(d<160){x.strokeStyle='rgba(43,89,255,'+(.22*(1-d/160))+')';x.lineWidth=1;x.beginPath();x.moveTo(Q[i].x,Q[i].y);x.lineTo(Q[j].x,Q[j].y);x.stroke()}}
+  x.fillStyle='rgba(43,89,255,.35)';for(const q of Q){x.beginPath();x.arc(q.x,q.y,2.2,0,7);x.fill()}}
+ function loop(){if(!on||document.hidden){raf=0;return}draw(true);raf=requestAnimationFrame(loop)}
+ function start(){on=true;size();if(RM.matches){draw(false);return}if(!raf)raf=requestAnimationFrame(loop)}
+ document.addEventListener('visibilitychange',()=>{if(on&&!document.hidden&&!raf&&!RM.matches)raf=requestAnimationFrame(loop)});
+ addEventListener('resize',()=>{if(on)size()});
+ return{attach(m){m.prepend(c);start()},stop(){on=false;if(raf)cancelAnimationFrame(raf);raf=0}}})();
 function render(){
  if(!render.ok){render.ok=1;const v=lsGet('vykony-view'),r=lsGet('vykony-rtab');if(v&&/^(prehlad|plan|klienti|rok|hypo|nast)$/.test(v))view=v;if(r&&RS[r])rtab=r}
  lsSet('vykony-view',view);lsSet('vykony-rtab',rtab);
  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
  main.innerHTML=({prehlad,plan,klienti,rok,hypo,nast})[view]();
  {const h=main.querySelector('.mh h2'),ic=document.querySelector(`.tab[data-v="${view}"] svg`);if(h&&ic)h.insertAdjacentHTML('afterbegin','<span class="hi2" aria-hidden="true">'+ic.outerHTML+'</span>')}
+ if(view==='prehlad')BG.attach(main);else BG.stop();
  persist();
 }
 function act(a){
