@@ -382,6 +382,12 @@ html,body{min-height:100%}
 .pb .trk u:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:tshim 4.4s ease-in-out infinite}
 @keyframes tshim{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
 @media(prefers-reduced-motion:reduce){.coin,.coin:after,.kpi.hi,.pb .trk u:after{animation:none}}
+/* priorita v rozpracovanosti */
+.prp{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:99px;white-space:nowrap}
+.prp i{width:8px;height:8px;border-radius:50%;flex:none}
+.prp.pv{background:#ffe9e7;color:#b42318}.prp.pv i{background:#ef4444}
+.prp.ps{background:#fff4e0;color:#a15c00}.prp.ps i{background:#f5a524}
+.prp.pn{background:#f0f2f6;color:#5b6170}.prp.pn i{background:#94a3b8}
 </style>
 
 </head>
@@ -528,17 +534,17 @@ function plan(){
 }
 const RS={
  uv:{n:'Úvery',sec:[
-  {id:'uvr',t:'Rozriešené hypotéky a úvery',sum:'vy',c:[['k','Klient'],['ty','Typ'],['pr','Protokol','chk'],['zi','Žiadosť','chk'],['da','Dátum','date'],['vy','Výška','eur']]},
-  {id:'uvf',t:'Hypotéky, na ktoré nemožno zabudnúť',sum:'vy',empty:'Zatiaľ žiadne. Pridajte hypotéku, ktorej sa blíži koniec fixácie.',c:[['k','Klient'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]},
-  {id:'uvp',t:'Potenciálne hypotéky a úvery',sum:'vy',c:[['k','Klient'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]}]},
+  {id:'uvr',t:'Rozriešené hypotéky a úvery',sum:'vy',c:[['k','Klient'],['pri','Priorita','pri'],['ty','Typ'],['pr','Protokol','chk'],['zi','Žiadosť','chk'],['da','Dátum','date'],['vy','Výška','eur']]},
+  {id:'uvf',t:'Hypotéky, na ktoré nemožno zabudnúť',sum:'vy',empty:'Zatiaľ žiadne. Pridajte hypotéku, ktorej sa blíži koniec fixácie.',c:[['k','Klient'],['pri','Priorita','pri'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]},
+  {id:'uvp',t:'Potenciálne hypotéky a úvery',sum:'vy',c:[['k','Klient'],['pri','Priorita','pri'],['ty','Typ'],['fx','Dátum fixácie','date'],['vy','Výška','eur']]}]},
  inv:{n:'Investície',sec:[
-  {id:'inr',t:'Rozriešené investície',sum:'uv',c:[['k','Klient'],['ty','Typ'],['sp','Spoločnosť'],['uv','Úvodný vklad','eur'],['mv','Mesačný vklad','eur']]}]},
+  {id:'inr',t:'Rozriešené investície',sum:'uv',c:[['k','Klient'],['pri','Priorita','pri'],['ty','Typ'],['sp','Spoločnosť'],['uv','Úvodný vklad','eur'],['mv','Mesačný vklad','eur']]}]},
  zp:{n:'Životné poistenie',sec:[
-  {id:'zpr',t:'Rozpracované životné poistenie',sum:'eh',c:[['k','Klient'],['po','Poisťovňa'],['pm','Mesačné poistné','eur'],['eh','EH','num'],['st','Stav','st'],['no','Poznámka']]}]},
+  {id:'zpr',t:'Rozpracované životné poistenie',sum:'eh',c:[['k','Klient'],['pri','Priorita','pri'],['po','Poisťovňa'],['pm','Mesačné poistné','eur'],['eh','EH','num'],['st','Stav','st'],['no','Poznámka']]}]},
  nz:{n:'Neživotné poistenie',sec:[
-  {id:'nzr',t:'Rozpracované neživotné poistenie',sum:'eh',c:[['k','Klient'],['ty','Typ','sel',['Dom','Byt','Chata','Auto, PZP','Havarijné','Podnikateľ','Iné']],['po','Poisťovňa'],['pr','Ročné poistné','eur'],['eh','EH','num'],['st','Stav','st']]}]},
+  {id:'nzr',t:'Rozpracované neživotné poistenie',sum:'eh',c:[['k','Klient'],['pri','Priorita','pri'],['ty','Typ','sel',['Dom','Byt','Chata','Auto, PZP','Havarijné','Podnikateľ','Iné']],['po','Poisťovňa'],['pr','Ročné poistné','eur'],['eh','EH','num'],['st','Stav','st']]}]},
  do:{n:'Dôchodky',sec:[
-  {id:'dor',t:'Dôchodkové sporenie',sum:'eh',c:[['k','Klient'],['pi','Pilier','sel',['2. pilier','3. pilier']],['sp','Spoločnosť'],['pm','Mesačný príspevok','eur'],['eh','EH','num'],['st','Stav','st']]}]}
+  {id:'dor',t:'Dôchodkové sporenie',sum:'eh',c:[['k','Klient'],['pri','Priorita','pri'],['pi','Pilier','sel',['2. pilier','3. pilier']],['sp','Spoločnosť'],['pm','Mesačný príspevok','eur'],['eh','EH','num'],['st','Stav','st']]}]}
 };
 const seedRD=A=>({
  uvr:HY.map(h=>({k:h[0],ty:h[1],pr:!!h[3],zi:!!h[4],da:'',vy:h[2]})),
@@ -551,7 +557,9 @@ const seedRD=A=>({
 });
 let rtab='uv';const nOpen=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.acc)d.open?nOpen.add(d.dataset.acc):nOpen.delete(d.dataset.acc)},true);
 const fdate=v=>v?v.split('-').reverse().join('. '):'–';
+const PRI=[['Vysoká','pv'],['Stredná','ps'],['Nízka','pn']],priN=r=>{const i=PRI.findIndex(x=>x[0]===(r.pri||'Stredná'));return i<0?1:i};
 function cell(c,v){const t=c[2];
+ if(t==='pri'){const q=PRI.find(x=>x[0]===(v||'Stredná'));return `<span class="prp ${q[1]}"><i></i>${q[0]}</span>`}
  if(t==='chk')return v?'<span class="ok">✓</span>':'<span class="mu">–</span>';
  if(t==='eur')return v==null||v===''?'<span class="mu">–</span>':eur(v);
  if(t==='num')return v==null||v===''?'<span class="mu">–</span>':nf.format(v);
@@ -573,7 +581,7 @@ function klienti(){
  const k3=K3[sc.id];
  return `<div class="box rsec${k3?' k3s '+k3[0]:''}"><div class="rsh"><div class="rshl">${k3?`<span class="k3">${k3[1]}</span>`:''}<div><h3>${sc.t}</h3><small>${rows.length} ${rows.length===1?'klient':rows.length>1&&rows.length<5?'klienti':'klientov'} · spolu ${sc2[2]==='eur'?eur(sm):nf.format(sm)+' EH'}</small></div></div><button class="btnp sm" data-radd="${sc.id}">+ Pridať</button></div>
  <div class="scroll"><table class="rt"><thead><tr>${sc.c.map((c,ci)=>`<th class="${/eur|num/.test(c[2])?'n':''}${ci>1&&c[2]!=='st'&&!/eur|num/.test(c[2])?' hide-s':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>
- ${rows.length?rows.map((r,ri)=>`<tr data-red="${sc.id}:${ri}">${sc.c.map((c,ci)=>`<td class="${/eur|num/.test(c[2])?'n':''}${ci>1&&c[2]!=='st'&&!/eur|num/.test(c[2])?' hide-s':''}">${ci===0?`<b>${esc(r.k)}</b>`:cell(c,r[c[0]])}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${sc.c.length}" class="empty">${sc.empty||'Zatiaľ žiadni klienti.'}</td></tr>`}
+ ${rows.length?rows.map((r,ri)=>({r,ri})).sort((x,y)=>priN(x.r)-priN(y.r)||x.ri-y.ri).map(({r,ri})=>`<tr data-red="${sc.id}:${ri}">${sc.c.map((c,ci)=>`<td class="${/eur|num/.test(c[2])?'n':''}${ci>1&&c[2]!=='st'&&!/eur|num/.test(c[2])?' hide-s':''}">${ci===0?`<b>${esc(r.k)}</b>`:cell(c,r[c[0]])}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${sc.c.length}" class="empty">${sc.empty||'Zatiaľ žiadni klienti.'}</td></tr>`}
  </tbody></table></div></div>`}).join('')}
  <p style="font-size:13px;color:var(--mut);margin:4px 0 0">Kliknutím na riadok údaje upravíte. Prázdne polia (poisťovňa, poistné) v tabuľke zatiaľ nie sú, v aplikácii ich doplníte.</p>`;
 }
@@ -583,7 +591,7 @@ function openRow(sid,ri){
  const r=ri==null?{}:RD[sid][ri];
  const fld=c=>{const [k,l,t,o]=c,v=r[k];
   if(t==='chk')return `<label class="chk ff2"><input type="checkbox" id="r-${k}"${v?' checked':''}> ${l}</label>`;
-  if(t==='sel'||t==='st'){const op=t==='st'?ST.map(x=>x[0]):o;return `<label class="ff"><span>${l}</span><select id="r-${k}">${op.map(x=>`<option${x===(v||(t==='st'?'Kontakt':''))?' selected':''}>${x}</option>`).join('')}</select></label>`}
+  if(t==='sel'||t==='st'||t==='pri'){const op=t==='st'?ST.map(x=>x[0]):t==='pri'?PRI.map(x=>x[0]):o;return `<label class="ff"><span>${l}</span><select id="r-${k}">${op.map(x=>`<option${x===(v||(t==='st'?'Kontakt':t==='pri'?'Stredná':''))?' selected':''}>${x}</option>`).join('')}</select></label>`}
   if(t==='eur'||t==='num')return `<label class="ff"><span>${l}</span><span class="inp"><input id="r-${k}" type="number" min="0" step="any" value="${v??''}"><em>${t==='eur'?'€':'EH'}</em></span></label>`;
   if(t==='date')return `<label class="ff"><span>${l}</span><input id="r-${k}" type="date" value="${v||''}"></label>`;
   return `<label class="ff"><span>${l}</span><input id="r-${k}" value="${esc(v||'')}"${k==='k'?' list="f-kl" autocomplete="off"':''}></label>`};
