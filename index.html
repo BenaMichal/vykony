@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Výkony – evidencia produkcie a rozpracovanosti klientov. Jeden súbor, dáta v JSON na OneDrive.
    IDEA hotová aplikácia, ktorá sa dá preklikať
@@ -389,7 +389,328 @@ html,body{min-height:100%}
 .prp.ps{background:#fff4e0;color:#a15c00}.prp.ps i{background:#f5a524}
 .prp.pn{background:#f0f2f6;color:#5b6170}.prp.pn i{background:#94a3b8}
 </style>
-
+<style id="dgcss">
+/* ===== DIGITÁLNY VIZUÁL „Kokpit“ (html.dg) – tmavý prístrojový panel: kobalt, signálna azúrová, zlato. Bez zelenej. ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+html.dg{color-scheme:dark;--bg:#050915;--ink:#e9eeff;--mut:#8a96bd;--line:rgba(125,150,255,.13);--card:rgba(120,145,255,.055);--win:#0b1230;--g:#4673ff;--on:#fff;--soft:rgba(70,115,255,.16);--coral:#ff5c7a;--cy:#41e2ff;--gold:#f5c542;--plan:#3a4f9e;--min:#ff5c7a;--ff:"Plus Jakarta Sans";--fd:"Chakra Petch";--panel:linear-gradient(180deg,rgba(22,34,78,.62),rgba(10,17,42,.62));--glow:0 0 0 1px rgba(70,115,255,.35),0 0 24px rgba(70,115,255,.35)}
+html.dg body{background:#050915;color:var(--ink)}
+html.dg body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(1100px 600px at 78% -8%,rgba(70,115,255,.22),transparent 60%),
+  radial-gradient(800px 520px at -5% 105%,rgba(65,226,255,.10),transparent 60%),
+  linear-gradient(rgba(125,150,255,.045) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(125,150,255,.045) 1px,transparent 1px) 0 0/44px 44px,
+  #050915;
+ -webkit-mask:radial-gradient(140% 100% at 60% 0%,#000 40%,rgba(0,0,0,.55));mask:radial-gradient(140% 100% at 60% 0%,#000 40%,rgba(0,0,0,.55))}
+html.dg .win,html.dg .app .win{background:transparent}
+html.dg h1,html.dg h2,html.dg h3{font-family:var(--fd),var(--ff),sans-serif;letter-spacing:0}
+html.dg ::selection{background:rgba(65,226,255,.35)}
+html.dg :focus-visible{outline-color:var(--cy)!important}
+/* ľavé menu */
+html.dg .side{background:linear-gradient(180deg,rgba(9,14,34,.92),rgba(7,11,28,.92));border-right:1px solid var(--line);position:sticky;box-shadow:inset -1px 0 0 rgba(70,115,255,.08)}
+html.dg .side:after{content:"";position:absolute;top:0;right:-1px;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(65,226,255,.55) 30%,rgba(70,115,255,.4) 70%,transparent)}
+html.dg .brand{font-family:var(--fd);font-size:18px;font-weight:600;letter-spacing:.01em}
+html.dg .bl{background:radial-gradient(circle at 30% 25%,#6e92ff,#2846d6);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 0 22px rgba(70,115,255,.65)}
+html.dg .bl rect{transform-origin:50% 100%;transform-box:fill-box;animation:dgEq 2.8s ease-in-out infinite}
+html.dg .bl rect:nth-child(2){animation-delay:-.9s}html.dg .bl rect:nth-child(3){animation-delay:-1.8s}
+@keyframes dgEq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+html.dg .tab{position:relative;z-index:1;color:#9aa6cc;transition:color .25s}
+html.dg .tab:hover{background:rgba(120,145,255,.07);color:#fff}
+html.dg .tab[aria-selected=true]{background:transparent;box-shadow:none;color:#fff}
+html.dg .tab[aria-selected=true] svg{color:var(--cy);filter:drop-shadow(0 0 6px rgba(65,226,255,.8))}
+html.dg .dg-ind{position:absolute;left:0;top:0;z-index:0;border-radius:11px;pointer-events:none;
+ background:linear-gradient(90deg,rgba(70,115,255,.55),rgba(70,115,255,.18));box-shadow:inset 0 0 0 1px rgba(125,160,255,.45),0 8px 26px rgba(46,90,255,.35);
+ transition:transform .45s cubic-bezier(.2,.9,.25,1.15),width .45s,height .45s}
+html.dg .dg-ind:before{content:"";position:absolute;left:-12px;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--cy);box-shadow:0 0 10px var(--cy),0 0 20px var(--cy)}
+html.dg .perw span{color:#7f8bb3}
+html.dg .perw select{background-color:rgba(120,145,255,.08);border-color:rgba(125,150,255,.22);font-family:var(--fd);font-weight:600;font-size:15px}
+html.dg .sync{border-top-color:var(--line)}
+html.dg .sync.ok i{background:var(--cy);box-shadow:0 0 8px var(--cy);animation:dgPing 2.4s ease-out infinite}
+html.dg .sync.ok{color:#bdefff}
+@keyframes dgPing{0%{box-shadow:0 0 0 0 rgba(65,226,255,.7)}70%,100%{box-shadow:0 0 0 7px rgba(65,226,255,0)}}
+/* nadpisy */
+html.dg .mh h2{font-family:var(--fd);font-size:34px;font-weight:700;letter-spacing:0;text-shadow:0 0 28px rgba(70,115,255,.45)}
+html.dg .hi2{background:rgba(70,115,255,.14);border:1px solid rgba(125,160,255,.45);box-shadow:0 0 22px rgba(70,115,255,.45),inset 0 0 14px rgba(70,115,255,.35);position:relative;overflow:hidden}
+html.dg .hi2 svg{stroke:var(--cy);filter:drop-shadow(0 0 4px rgba(65,226,255,.9))}
+html.dg .hi2:after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(180deg,transparent,rgba(65,226,255,.35),transparent);animation:dgScanY 3.6s ease-in-out infinite}
+@keyframes dgScanY{0%,55%{top:-40%}90%,100%{top:110%}}
+html.dg .mh small{font-family:var(--fd);color:var(--mut);font-size:14px}
+/* panely */
+html.dg .box,html.dg .kpi,html.dg .pb,html.dg .tsb,html.dg .yqc,html.dg .tcol,html.dg .acc,html.dg .tsum div{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 50px rgba(0,0,0,.35)}
+html.dg .box:before,html.dg .kpi:before,html.dg .pb:before,html.dg .tsb:before,html.dg .yqc:before,html.dg .tcol:before,html.dg .acc:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(65,226,255,.75),rgba(70,115,255,.25) 40%,transparent 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+html.dg .box:hover:before,html.dg .kpi:hover:before,html.dg .pb:hover:before,html.dg .tsb:hover:before,html.dg .yqc:hover:before,html.dg .tcol:hover:before,html.dg .acc:hover:before{opacity:1}
+html.dg .box h3{font-size:17px;font-weight:600}
+/* KPI */
+html.dg .kpis{gap:14px}
+html.dg .kpi{padding:20px 22px;overflow:hidden}
+html.dg .kpi b{font-family:var(--fd);font-weight:700;font-size:clamp(26px,2.6vw,40px);letter-spacing:0;font-variant-numeric:tabular-nums}
+html.dg .kpi span{color:var(--mut)}
+html.dg .kpi.hi{background:radial-gradient(120% 140% at 0% 0%,rgba(90,130,255,.55),rgba(40,70,214,.35) 45%,rgba(14,22,60,.85)) padding-box,linear-gradient(#0c1436,#0c1436) padding-box,conic-gradient(from var(--ang),rgba(65,226,255,.0) 0deg,rgba(65,226,255,.95) 60deg,rgba(70,115,255,.2) 120deg,rgba(70,115,255,.15) 240deg,rgba(65,226,255,0) 360deg) border-box;border:1px solid transparent;background-size:auto;animation:dgSpin 6s linear infinite;box-shadow:0 0 40px rgba(70,115,255,.35),0 18px 50px rgba(0,0,0,.4)}
+@keyframes dgSpin{to{--ang:360deg}}
+html.dg .kpi.hi b{color:#fff;text-shadow:0 0 18px rgba(140,175,255,.9),0 0 2px #fff}
+html.dg .kpi.hi span{color:#c9d5ff;opacity:1}
+html.dg .kpi.hi:after,html.dg .kpi.money:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+html.dg .kpi.money{background:radial-gradient(120% 140% at 100% 0%,rgba(245,197,66,.22),rgba(18,24,52,.85) 55%) ,var(--panel);border-color:rgba(245,197,66,.28)}
+html.dg .kpi.money b{padding-right:58px;color:#ffe6a3;text-shadow:0 0 18px rgba(245,197,66,.45)}
+html.dg .coin{box-shadow:0 0 0 4px rgba(245,197,66,.16),0 0 26px rgba(245,197,66,.65)}
+html.dg .kpi.hi .mm u{background:linear-gradient(90deg,#41e2ff,#fff);box-shadow:0 0 10px rgba(65,226,255,.9)}
+html.dg .kpi.money .mm u{background:linear-gradient(90deg,#f5c542,#fff3c9);box-shadow:0 0 10px rgba(245,197,66,.8)}
+html.dg .kpi.hi .mm i,html.dg .kpi.money .mm i{background:rgba(255,255,255,.1)}
+html.dg .kpi.hi .mm small,html.dg .kpi.money .mm small{font-family:var(--fd);font-weight:500}
+html.dg .gbar{background:rgba(120,145,255,.12);height:7px}
+html.dg .gbar i{background:linear-gradient(90deg,var(--g),var(--cy));box-shadow:0 0 12px rgba(65,226,255,.7)}
+html.dg .grid2{align-items:start;gap:18px}
+/* budík plnenia */
+.dgg{display:none}
+html.dg .kpi.goal:has(.dgg){padding-right:170px;min-height:150px}
+html.dg .kpi.goal .gbar{display:none}
+html.dg .kpi.goal b{color:var(--cy);text-shadow:0 0 18px rgba(65,226,255,.55)}
+html.dg .kpi.goal.met b{color:#fff}
+html.dg .dgg{display:block;position:absolute;right:12px;top:50%;width:156px;height:auto;transform:translateY(-50%);overflow:visible}
+html.dg .dgg .tk{stroke:rgba(150,170,255,.35);stroke-width:1.2}
+html.dg .dgg .tk.on{stroke:var(--cy);filter:drop-shadow(0 0 2px var(--cy))}
+html.dg .dgg .tr{fill:none;stroke:rgba(120,145,255,.14);stroke-width:7;stroke-linecap:round}
+html.dg .dgg .ar{fill:none;stroke:url(#dggr);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(65,226,255,.85))}
+html.dg .dgg .nd{transform-origin:60px 60px;transform-box:view-box}
+html.dg .dgg .nd line{stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 4px #41e2ff)}
+html.dg .dgg .hub{fill:#0b1230;stroke:var(--cy);stroke-width:2}
+html.dg .dgg text{font-family:var(--fd);font-size:8.5px;fill:var(--mut)}
+html.dg .main.dg-in .dgg .tk.on{animation:dgTk .35s both;animation-delay:calc(var(--k)*55ms + .2s)}
+@keyframes dgTk{from{stroke:rgba(150,170,255,.35);filter:none}}
+@media(max-width:600px){html.dg .kpi.goal:has(.dgg){padding-right:150px}html.dg .dgg{width:130px;right:8px}}
+/* grafy prehľadu */
+html.dg .legend{color:var(--mut)}
+html.dg .legend s{border-radius:50%;box-shadow:0 0 8px currentColor}
+html.dg .brow>span:first-child{color:var(--mut)}
+html.dg .brow .n,html.dg .axis em{font-family:var(--fd);font-variant-numeric:tabular-nums}
+html.dg .bt{height:14px;background:rgba(120,145,255,.07);border-radius:0 99px 99px 0}
+html.dg .bt i{box-shadow:0 0 14px color-mix(in srgb,var(--bc,#4673ff) 70%,transparent)}
+html.dg .bt i:after{content:"";position:absolute;right:0;top:-2px;bottom:-2px;width:3px;border-radius:3px;background:#fff;box-shadow:0 0 8px #fff,0 0 16px var(--cy)}
+html.dg .axis{border-top-color:var(--line)}
+html.dg .mname{font-family:var(--fd);font-size:15px;color:#c9d5ff}
+html.dg .pie svg{max-width:230px;overflow:visible}
+html.dg .pie circle[stroke-dasharray]{filter:drop-shadow(0 0 6px rgba(70,115,255,.45))}
+html.dg .pt{font-family:var(--fd);font-weight:700;fill:#fff;font-size:30px}
+html.dg .dgring{fill:none;stroke:rgba(125,160,255,.35);stroke-width:1;stroke-dasharray:1 5.2}
+html.dg .dgring2{fill:none;stroke:rgba(65,226,255,.6);stroke-width:1.4;stroke-dasharray:22 420;transform-origin:100px 100px;animation:dgRot 9s linear infinite}
+@keyframes dgRot{to{transform:rotate(360deg)}}
+html.dg .pl li{border-bottom-color:var(--line)}
+html.dg .pl s{box-shadow:0 0 8px currentColor;border-radius:50%}
+html.dg .pl b{font-family:var(--fd)}
+/* prepínače */
+html.dg .sw{background:rgba(120,145,255,.08);border-color:var(--line)}
+html.dg .sw i{background:linear-gradient(90deg,#3b62ff,#5a84ff);box-shadow:0 0 18px rgba(70,115,255,.7),inset 0 0 0 1px rgba(255,255,255,.15);transition:transform .4s cubic-bezier(.2,.9,.25,1.2)}
+html.dg .sw button{font-family:var(--fd);font-size:15px}
+html.dg .seg{background:rgba(120,145,255,.08)}
+html.dg .seg button[aria-pressed=true]{background:rgba(70,115,255,.35);box-shadow:inset 0 0 0 1px rgba(125,160,255,.5),0 0 14px rgba(70,115,255,.4);color:#fff}
+/* tlačidlá */
+html.dg .btnp{background:linear-gradient(180deg,#5a84ff,#2f55f0);box-shadow:0 0 0 1px rgba(160,185,255,.35) inset,0 6px 22px rgba(46,90,255,.55);position:relative;overflow:hidden;transition:box-shadow .2s,transform .15s}
+html.dg .btnp:hover{filter:none;box-shadow:0 0 0 1px rgba(200,215,255,.6) inset,0 0 28px rgba(70,115,255,.85);transform:translateY(-1px)}
+html.dg .btnp:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s}
+html.dg .btnp:hover:after{left:130%}
+html.dg .btns:hover{background:rgba(120,145,255,.1)}
+html.dg .btn{border-color:rgba(125,160,255,.5);color:#9db4ff}
+html.dg .toast button,html.dg .btn{color:#9db4ff}
+html.dg .toast button:hover,html.dg .btn:hover{background:rgba(120,145,255,.12)}
+html.dg .toast{background:rgba(70,115,255,.14);border:1px solid rgba(125,160,255,.3)}
+html.dg .banner{background:rgba(245,165,36,.12);color:#ffd99a;border:1px solid rgba(245,165,36,.3)}
+html.dg .banner button{color:#ffc35c}html.dg .banner button:hover{background:rgba(245,165,36,.15)}
+html.dg .del{color:#ff8a9e}html.dg .del:hover{background:rgba(255,92,122,.14)}
+html.dg .ferr{background:rgba(255,92,122,.14);color:#ffb3c0}
+/* tabuľky */
+html.dg th{color:#7f8bb3;font-weight:600;font-size:12.5px;border-bottom-color:rgba(125,150,255,.2)}
+html.dg td{border-bottom-color:var(--line)}
+html.dg td.n{font-family:var(--fd);font-weight:500;font-size:15px}
+html.dg .sum td{font-family:var(--fd);color:#fff}
+html.dg .plt tbody tr,html.dg .rt tbody tr{transition:background .2s}
+html.dg .plt tbody tr:hover td,html.dg .rt tbody tr:hover td{background:rgba(70,115,255,.09)}
+html.dg .plt tbody tr:hover td:first-child,html.dg .rt tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--cy)}
+html.dg .cl{border-bottom-color:rgba(138,150,189,.6)}
+html.dg .cl:hover{color:#fff;border-bottom-color:var(--cy)}
+html.dg .nt{background:rgba(120,145,255,.12)}
+html.dg .moved{color:#ffc35c}
+html.dg .pi{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 0 12px color-mix(in srgb,var(--c) 30%,transparent)}
+html.dg .djin{background:rgba(120,145,255,.07);font-family:var(--fd)}
+html.dg .mvb{border-color:var(--line)}html.dg .mvb:hover{color:var(--cy);border-color:var(--cy);background:rgba(65,226,255,.08);box-shadow:0 0 14px rgba(65,226,255,.35)}
+/* stavy (Produkcia = signálna azúrová, nie zelená) */
+html.dg .stav{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.5' opacity='.7'/%3E%3C/svg%3E")}
+html.dg .s-k{background-color:rgba(255,92,122,.16);color:#ff9cb0;box-shadow:inset 0 0 0 1px rgba(255,92,122,.35)}
+html.dg .s-a{background-color:rgba(245,165,36,.15);color:#ffc35c;box-shadow:inset 0 0 0 1px rgba(245,165,36,.35)}
+html.dg .s-p{background-color:rgba(70,115,255,.2);color:#a9bcff;box-shadow:inset 0 0 0 1px rgba(70,115,255,.45)}
+html.dg .s-s{background-color:rgba(160,110,255,.18);color:#cdb4ff;box-shadow:inset 0 0 0 1px rgba(160,110,255,.4)}
+html.dg .s-d{background-color:rgba(65,226,255,.16);color:#8ff0ff;box-shadow:inset 0 0 0 1px rgba(65,226,255,.5),0 0 14px rgba(65,226,255,.25)}
+html.dg .stav option{background:#0b1230;color:#e9eeff}
+html.dg .ok{color:var(--cy);text-shadow:0 0 8px rgba(65,226,255,.7)}
+html.dg .prp.pv{background:rgba(255,92,122,.15);color:#ff9cb0}html.dg .prp.pv i{background:#ff5c7a;box-shadow:0 0 8px #ff5c7a}
+html.dg .prp.ps{background:rgba(245,165,36,.13);color:#ffc35c}html.dg .prp.ps i{background:#f5a524;box-shadow:0 0 8px #f5a524}
+html.dg .prp.pn{background:rgba(138,150,189,.13);color:#aab4d6}
+/* plán mesiaca – pruh */
+html.dg .pb{padding:24px 26px}
+html.dg .pb .row b,html.dg .pb .op b{font-family:var(--fd);font-size:40px;color:#fff}
+html.dg .pb .row .r b{color:var(--cy);text-shadow:0 0 20px rgba(65,226,255,.55)}
+html.dg .pb .pc{font-family:var(--fd);background:rgba(70,115,255,.2);color:#bfd0ff;box-shadow:inset 0 0 0 1px rgba(125,160,255,.45)}
+html.dg .pb .trk{background:rgba(120,145,255,.1);height:14px;box-shadow:inset 0 0 0 1px var(--line)}
+html.dg .pb .trk u{background:linear-gradient(90deg,#2f55f0,#4673ff 55%,#41e2ff);box-shadow:0 0 18px rgba(65,226,255,.6)}
+html.dg .pb .trk .mn{background:var(--min);box-shadow:0 0 8px var(--min)}
+html.dg .pb .trk .mn:after{color:#ff9cb0}
+html.dg .pb .trk .pm{background:#c9d5ff}
+html.dg .pb .op{border-left-color:var(--line)}
+html.dg .pb .op .ic{background:rgba(245,165,36,.14);color:#ffc35c;box-shadow:0 0 18px rgba(245,165,36,.25)}
+/* to do */
+html.dg .tsb .ring{background:conic-gradient(#2f55f0,#41e2ff calc(var(--p)*1%),rgba(120,145,255,.12) 0);filter:drop-shadow(0 0 14px rgba(65,226,255,.35))}
+html.dg .tsb .ring:before{background:#0a1130;box-shadow:inset 0 0 20px rgba(70,115,255,.35)}
+html.dg .tsb .ring b{font-family:var(--fd);color:#fff}
+html.dg .tsb .st>div{background:rgba(120,145,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+html.dg .tsb .st b{font-family:var(--fd)}
+html.dg .tsb .s1 .ic{background:rgba(70,115,255,.2);color:#9db4ff}
+html.dg .tsb .s2 .ic{background:rgba(245,165,36,.15);color:#ffc35c}
+html.dg .tsb .s3{background:rgba(255,92,122,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,92,122,.35)!important}
+html.dg .tsb .s3 .ic{background:rgba(255,92,122,.2);color:#ff8a9e}html.dg .tsb .s3 b{color:#ff8a9e}
+html.dg .tsb .s3.z{background:rgba(120,145,255,.06)!important;box-shadow:inset 0 0 0 1px var(--line)!important}html.dg .tsb .s3.z .ic{background:rgba(120,145,255,.1);color:var(--mut)}html.dg .tsb .s3.z b{color:#fff}
+html.dg .tcol{padding:12px 10px 10px}
+html.dg .tch2{font-family:var(--fd);font-size:16px}
+html.dg .tch2 .cnt{background:rgba(120,145,255,.12);color:#c9d5ff}
+html.dg .p-v .pd{box-shadow:0 0 8px #ef4444}html.dg .p-s .pd{box-shadow:0 0 8px #f5a524}
+html.dg .tc{background:rgba(14,22,52,.9);border-color:var(--line);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+html.dg .tc:hover{box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 1px rgba(125,160,255,.35)}
+html.dg .tck{border-color:#4d5a85}
+html.dg .tck:hover{border-color:var(--cy)}html.dg .tck:hover svg{stroke:var(--cy)}
+html.dg .tc.done .tck{background:var(--cy);border-color:var(--cy);box-shadow:0 0 12px rgba(65,226,255,.7)}html.dg .tc.done .tck svg{stroke:#04121a}
+html.dg .tc.done{background:transparent;box-shadow:none}
+html.dg .tc.done .tt{text-decoration-color:#4d5a85}
+html.dg .tch{background:rgba(120,145,255,.1);color:#aab4d6}
+html.dg .tch.late{background:rgba(255,92,122,.18);color:#ff9cb0}html.dg .tch.today{background:rgba(70,115,255,.25);color:#c9d5ff}
+html.dg .tl.over{background:rgba(70,115,255,.12)}
+html.dg .tph{border-color:var(--cy);background:rgba(65,226,255,.07)}
+html.dg .tempty{border-color:rgba(125,150,255,.2)}
+html.dg .tadd input:focus{background:rgba(14,22,52,.9);box-shadow:0 0 0 1px var(--cy)}
+html.dg .tbar input[type=search]{background:rgba(120,145,255,.06)}
+html.dg .tbar input[type=search]:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(65,226,255,.15)}
+html.dg .tsum .alld{background:linear-gradient(135deg,#2f55f0,#41e2ff)}
+html.dg .subl .chk input,html.dg .tdone input{accent-color:var(--cy)}
+html.dg .chk input,html.dg .sw input{accent-color:var(--g)}
+html.dg #trash{background:#0b1230;border-color:#3a4675}
+html.dg #trash.ok{border-color:#ff5c7a;color:#ff8a9e}html.dg #trash.ok.hot{background:#ff5c7a;color:#fff}
+/* rozpracovanosť */
+html.dg .rtabs button{border-color:var(--line);background:rgba(120,145,255,.04);font-family:var(--fd);font-size:15px;transition:all .25s}
+html.dg .rtabs button span{background:rgba(120,145,255,.12);color:#aab4d6}
+html.dg .rtabs button[aria-pressed=true]{background:linear-gradient(180deg,#5a84ff,#2f55f0);border-color:transparent;box-shadow:0 0 22px rgba(70,115,255,.55)}
+html.dg .k3s{border-left:1px solid var(--line)!important;overflow:hidden}
+html.dg .k3s:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 14px var(--c),0 0 4px var(--c)}
+html.dg .k3s .rsh h3{color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+html.dg .k3{background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
+html.dg .k3 svg{stroke:color-mix(in srgb,var(--c) 45%,#fff)}
+html.dg .k3s.s3{--c:#22c3e6}
+/* ročný prehľad */
+html.dg .yqc{padding:16px 18px}
+html.dg .yqc.off{background:rgba(120,145,255,.03);border-style:dashed}
+html.dg .yqc.met{border-color:rgba(65,226,255,.55);box-shadow:0 0 28px rgba(65,226,255,.18),inset 0 0 30px rgba(65,226,255,.08)}
+html.dg .yqh b{font-family:var(--fd);font-size:17px}
+html.dg .yqh em.ok{color:var(--cy)}
+html.dg .yqv{font-family:var(--fd);font-weight:700;font-size:30px}
+html.dg .ych .ax{fill:#7f8bb3;font-family:var(--fd)}
+html.dg .ych line{stroke:rgba(125,150,255,.12)}
+html.dg .ych rect[fill="var(--g)"]{fill:url(#dgbar);filter:drop-shadow(0 0 6px rgba(65,226,255,.55))}
+html.dg .ych rect[fill="var(--plan)"]{fill:#33478f}
+html.dg .ych line[stroke="var(--min)"]{stroke:var(--min);filter:drop-shadow(0 0 4px var(--min))}
+html.dg .yh .hc{background:rgba(65,170,255,calc(var(--a)*1.1));color:#fff;font-family:var(--fd);box-shadow:0 0 calc(var(--a)*26px) rgba(65,226,255,calc(var(--a)*.9))}
+html.dg .yh td.na{color:#3a4675}
+html.dg .yh .ydot{border-radius:50%;box-shadow:0 0 8px currentColor}
+/* nastavenia */
+html.dg .acc .aic{background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 55%,#fff)}
+html.dg .acc[open] .aic{background:var(--c);color:#fff;box-shadow:0 0 18px var(--c)}
+html.dg .acc summary:hover{background:rgba(120,145,255,.06)}
+html.dg .acc[open]{box-shadow:0 0 0 1px rgba(125,160,255,.25),0 18px 50px rgba(0,0,0,.35)}
+html.dg .acc .att b{font-family:var(--fd);font-size:17px}
+html.dg .fld{border-bottom-color:var(--line)}
+html.dg .inp,html.dg .fld input[type=text]{background:rgba(120,145,255,.06);border-color:rgba(125,150,255,.2);color:var(--ink)}
+html.dg .inp input{color:var(--ink);font-family:var(--fd)}
+html.dg .klist input[type=text]{color:var(--ink)}
+/* formuláre a dialógy */
+html.dg .ov{background:rgba(3,6,16,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.dg .ov:not([hidden]) .dlg{animation:dgDlg .35s cubic-bezier(.2,.9,.25,1.1)}
+@keyframes dgDlg{from{opacity:0;transform:translateY(14px) scale(.97)}}
+html.dg .dlg{background:linear-gradient(180deg,#121b42,#0b1230);border:1px solid rgba(125,160,255,.3);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(70,115,255,.22)}
+html.dg .ff>input,html.dg .ff>select,html.dg .ff>textarea,html.dg .subadd input{background:rgba(120,145,255,.06);border-color:rgba(125,150,255,.2);color:var(--ink)}
+html.dg .ff>select{background-position:right 12px center;background-size:11px}
+html.dg .ff>select,html.dg .perw select,html.dg .mv{background-repeat:no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.5' opacity='.7'/%3E%3C/svg%3E")}
+html.dg .ff>select option,html.dg select option{background:#0b1230;color:#e9eeff}
+html.dg .ff>input:focus,html.dg .ff>select:focus,html.dg .ff>textarea:focus,html.dg .subadd input:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(65,226,255,.15)}
+html.dg .dx:hover{background:rgba(120,145,255,.12)}
+html.dg .tpb{background:rgba(120,145,255,.06);border-color:rgba(125,150,255,.2)}
+html.dg .tpl,html.dg .pop{background:#0f1738;border-color:rgba(125,160,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(70,115,255,.2)}
+html.dg .popq button{background:rgba(120,145,255,.08);font-family:var(--fd)}
+html.dg .prsel button{border-color:rgba(125,150,255,.25)}html.dg .prsel button[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 12px rgba(65,226,255,.3)}
+html.dg .tip{background:rgba(70,115,255,.14);border:1px solid rgba(125,160,255,.25)}
+html.dg .kpan{border-top-color:var(--line)}
+html.dg .toastx,html.dg #utoast{background:#121b42;border:1px solid rgba(125,160,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 24px rgba(70,115,255,.3)}
+html.dg #utoast button{background:var(--cy);color:#04121a}
+/* oslava */
+html.dg .cel{background:rgba(3,6,16,.55)}
+html.dg .celc{background:linear-gradient(180deg,#121b42,#0b1230);border:1px solid rgba(65,226,255,.45);box-shadow:0 0 80px rgba(65,226,255,.3),0 30px 90px rgba(0,0,0,.6)}
+html.dg .celc b{font-family:var(--fd);font-size:28px}
+html.dg .celr{background:radial-gradient(circle at 35% 30%,#7ff0ff,#1aa7d6);box-shadow:0 0 0 0 rgba(65,226,255,.6);animation:dgPulse 1.6s ease-out infinite}
+html.dg .celr svg{stroke:#04121a}
+@keyframes dgPulse{0%{box-shadow:0 0 0 0 rgba(65,226,255,.65),0 0 30px rgba(65,226,255,.8)}100%{box-shadow:0 0 0 26px rgba(65,226,255,0),0 0 30px rgba(65,226,255,.8)}}
+/* vstup záložky: skenovacia čiara + postupné objavenie */
+html.dg .main{position:relative}
+html.dg .main.dg-in:after{content:"";position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:3;background:linear-gradient(180deg,transparent,rgba(65,226,255,.12) 70%,rgba(65,226,255,.7) 99%,transparent);animation:dgSweep .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes dgSweep{from{transform:translateY(-120px);opacity:1}85%{opacity:1}to{transform:translateY(calc(100vh / var(--z,1)));opacity:0}}
+html.dg .main.dg-in>*{animation:dgRise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+html.dg .main.dg-in .kpis>*,html.dg .main.dg-in .yq>*,html.dg .main.dg-in .board>*,html.dg .main.dg-in .grid2>*,html.dg .main.dg-in .sets>*{animation:dgRise .7s cubic-bezier(.2,.8,.2,1) both}
+html.dg .main.dg-in :is(.kpis,.yq,.board,.grid2,.sets)>:nth-child(2){animation-delay:.09s}
+html.dg .main.dg-in :is(.kpis,.yq,.board,.grid2,.sets)>:nth-child(3){animation-delay:.18s}
+html.dg .main.dg-in :is(.kpis,.yq,.board,.grid2,.sets)>:nth-child(4){animation-delay:.27s}
+html.dg .main.dg-in :is(.kpis,.yq,.board,.grid2,.sets)>:nth-child(n+5){animation-delay:.36s}
+@keyframes dgRise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+html.dg .main.dg-in .ych rect{transform-box:fill-box;transform-origin:50% 100%;animation:dgBar .9s cubic-bezier(.2,.8,.2,1) both}
+html.dg .main.dg-in .ych g:nth-of-type(n) rect{animation-delay:calc(var(--bi,0)*45ms + .25s)}
+@keyframes dgBar{from{transform:scaleY(0)}}
+html.dg .main.dg-in .tsb .ring{animation:dgP 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dgP{from{--p:0}}
+html.dg .main.dg-in .yh .hc{animation:dgCell .6s both}
+@keyframes dgCell{from{opacity:0;transform:scale(.6)}}
+/* úvodná obrazovka */
+.dgboot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(800px 500px at 50% 45%,rgba(70,115,255,.25),transparent 70%),#050915;cursor:pointer;transition:opacity .5s,visibility .5s}
+.dgboot.out{opacity:0;visibility:hidden}
+.dgboot .bx{display:grid;justify-items:center;gap:18px;text-align:center}
+.dgboot .lg{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.dgboot .lg svg.r{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dgboot .lg svg.r circle{fill:none;stroke-linecap:round}
+.dgboot .r1{stroke:rgba(125,160,255,.25);stroke-width:1;stroke-dasharray:1 6}
+.dgboot .r2{stroke:#41e2ff;stroke-width:2.5;stroke-dasharray:330;stroke-dashoffset:330;filter:drop-shadow(0 0 6px #41e2ff);animation:dgDraw 1.3s .1s cubic-bezier(.6,0,.2,1) forwards;transform-origin:50% 50%;transform:rotate(-90deg)}
+@keyframes dgDraw{to{stroke-dashoffset:0}}
+.dgboot .core{width:64px;height:64px;border-radius:18px;background:radial-gradient(circle at 30% 25%,#6e92ff,#2846d6);display:grid;place-items:center;box-shadow:0 0 40px rgba(70,115,255,.8);animation:dgCore .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes dgCore{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+.dgboot .core svg{width:36px;height:36px;fill:#fff}
+.dgboot .core rect{transform-origin:50% 100%;transform-box:fill-box;animation:dgBar .6s cubic-bezier(.2,1.3,.4,1) both}
+.dgboot .core rect:nth-child(1){animation-delay:.35s}.dgboot .core rect:nth-child(2){animation-delay:.48s}.dgboot .core rect:nth-child(3){animation-delay:.61s}
+.dgboot b{font:700 30px "Chakra Petch",sans-serif;color:#fff;letter-spacing:.02em;text-shadow:0 0 24px rgba(70,115,255,.8);animation:dgRise .7s .35s both}
+.dgboot small{font:500 14px "Chakra Petch",sans-serif;color:#8a96bd;animation:dgRise .7s .5s both;min-height:1.4em}
+.dgboot .ln{width:220px;height:2px;background:rgba(125,150,255,.18);border-radius:2px;overflow:hidden}
+.dgboot .ln i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2f55f0,#41e2ff);box-shadow:0 0 10px #41e2ff;transform-origin:0 50%;animation:dgLoad 1.4s .2s cubic-bezier(.6,0,.2,1) both}
+@keyframes dgLoad{from{transform:scaleX(0)}}
+/* mobil */
+@media(max-width:860px){
+ html.dg .brand{display:none}
+ html.dg .side{position:sticky;top:0;z-index:15;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px 12px;align-items:center;background:rgba(7,11,28,.94);border-right:0;border-bottom:1px solid var(--line)}
+ html.dg .side::-webkit-scrollbar{display:none}
+ html.dg .side:after{top:auto;bottom:-1px;right:0;left:0;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(65,226,255,.6),transparent)}
+ html.dg .perw{flex:none;width:auto;order:-1;padding:0;margin:0}
+ html.dg .perw span{display:none}
+ html.dg .perw select{width:auto;padding:8px 28px 8px 12px;font-size:14px}
+ html.dg .tab{flex:none;white-space:nowrap;padding:8px 12px}
+ html.dg .dg-ind:before{display:none}
+ html.dg .sync{flex:none;width:auto;border:0;padding:0 4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+ html.dg .mh h2{font-size:26px}
+ html.dg .kpi b{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){html.dg *,html.dg *:before,html.dg *:after,.dgboot *{animation:none!important;transition:none!important}.dgboot .r2{stroke-dashoffset:0}}
+.dgring,.dgring2{display:none}html.dg .dgring,html.dg .dgring2{display:inline}
+</style>
 </head>
 <body>
 <div class="app">
@@ -409,6 +730,9 @@ html,body{min-height:100%}
   </div>
 </div>
 <script>
+/* vzhľad: digitálny (predvolený) alebo klasický */
+const DGON=(()=>{try{return localStorage.getItem('vykony-theme')!=='classic'}catch(e){return true}})();
+if(DGON){document.documentElement.classList.add('dg');document.querySelector('meta[name=theme-color]').content='#050915'}
 function fitZoom(){const z=Math.min(1.6,Math.max(1,innerWidth/1440));const d=document.documentElement;d.style.zoom=z;d.style.setProperty('--z',z)}
 function ZM(){return parseFloat(document.documentElement.style.zoom)||1}
 fitZoom();addEventListener('resize',fitZoom);
@@ -447,14 +771,20 @@ const nf=new Intl.NumberFormat('sk-SK',{maximumFractionDigits:1});
 const eur=v=>new Intl.NumberFormat('sk-SK',{maximumFractionDigits:0}).format(v)+' €';
 const inPer=a=>a.mk>=qs(per)&&a.mk<qs(per)+3;
 const tot=mk=>{let p=dj(mk)[0],r=dj(mk)[1]||0;A.filter(a=>a.mk===mk).forEach(a=>{p+=a.pl;r+=a.re||0});return{p,r}};
+/* digitálny vizuál: budík plnenia, mapovanie farieb bez zelenej */
+const KCM={'#20b2aa':'#ff5470','#84cc16':'#cdd8ff'};
+const kc=c=>(DGON&&c&&KCM[String(c).toLowerCase()])||c;
+function gauge(p){const R0=46,C=2*Math.PI*R0,L=C*2/3,f=Math.max(0,Math.min(1,p||0)),rad=a=>a*Math.PI/180;
+ let tk='';for(let k=0;k<=24;k++){const a=rad(150+10*k),r1=52,r2=k%6===0?59:56;tk+=`<line class="tk${k/24<=f+1e-9&&f>0?' on':''}" style="--k:${k}" x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60+r1*Math.sin(a)).toFixed(1)}" x2="${(60+r2*Math.cos(a)).toFixed(1)}" y2="${(60+r2*Math.sin(a)).toFixed(1)}"/>`}
+ const e=rad(150);return `<svg class="dgg" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="dggr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#41e2ff"/><stop offset=".45" stop-color="#4673ff"/><stop offset="1" stop-color="#2f55f0"/></linearGradient></defs>${tk}<circle class="tr" cx="60" cy="60" r="${R0}" stroke-dasharray="${L} ${C}" transform="rotate(150 60 60)"/>${f>0?`<circle class="ar" cx="60" cy="60" r="${R0}" stroke-dasharray="${(L*f).toFixed(2)} ${C}" transform="rotate(150 60 60)"/>`:''}<g class="nd" style="transform:rotate(${(240*f).toFixed(1)}deg)"><line x1="60" y1="60" x2="${(60+38*Math.cos(e)).toFixed(1)}" y2="${(60+38*Math.sin(e)).toFixed(1)}"/></g><circle class="hub" cx="60" cy="60" r="4.5"/><text x="20" y="97" text-anchor="middle">0</text><text x="100" y="97" text-anchor="middle">100 %</text></svg>`}
 function kolac(ks){
  const L=A.filter(a=>ks.includes(a.mk));
- const v=KAT.map((k,ki)=>({...k,ki})).filter(k=>k.on).map(({n,c,ki})=>({n,c,e:L.filter(a=>katIdx(a)===ki).reduce((s,a)=>s+(pie==='r'?(a.re||0):a.pl),0)}));
+ const v=KAT.map((k,ki)=>({...k,ki})).filter(k=>k.on).map(({n,c,ki})=>({n,c:kc(c),e:L.filter(a=>katIdx(a)===ki).reduce((s,a)=>s+(pie==='r'?(a.re||0):a.pl),0)}));
  v.push({n:'Dojednotkovanie',c:'#b4bcc8',e:ks.reduce((s,mk)=>s+(pie==='r'?(dj(mk)[1]||0):dj(mk)[0]),0)});
  const vv=v.filter(x=>x.e>0);
  const T=v.reduce((s,x)=>s+x.e,0),R=70,C=2*Math.PI*R;let off=0;
  const arcs=T?v.filter(x=>x.e>0).map(x=>{const d=x.e/T*C,el=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.c}" stroke-width="30" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=d;return el}).join(''):`<circle r="${R}" cx="100" cy="100" fill="none" stroke="var(--line)" stroke-width="30"/>`;
- return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Koláčový graf portfólia">${arcs}<text x="100" y="98" text-anchor="middle" class="pt">${nf.format(T)}</text><text x="100" y="120" text-anchor="middle" class="ps">EH ${pie==='r'?'aktuálne':'plánované'}</text></svg>
+ return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Koláčový graf portfólia"><circle class="dgring" r="93" cx="100" cy="100"/><circle class="dgring2" r="93" cx="100" cy="100"/>${arcs}<text x="100" y="98" text-anchor="middle" class="pt">${nf.format(T)}</text><text x="100" y="120" text-anchor="middle" class="ps">EH ${pie==='r'?'aktuálne':'plánované'}</text></svg>
  <ul class="pl">${vv.length?'':'<li class="pe">Zatiaľ bez produkcie v tomto období.</li>'}${vv.map(x=>`<li><s style="background:${x.c}"></s><span>${esc(x.n)}</span><b>${nf.format(x.e)}</b><em>${T?nf.format(x.e/T*100):0} %</em></li>`).join('')}</ul></div>`;
 }
 const HY=[['Peter Deďo','kúpa RD',215000,'',''],['Roman Králik','refinanc',260000,'X','X'],['Filip Vadovič','refinanc',100000,'','']];
@@ -476,10 +806,10 @@ function prehlad(){
  <small>${cur?'stav k '+new Date().toLocaleDateString('sk-SK'):'plán kvartálu'}</small></div>
  <div class="kpis"><div class="kpi hi"><b>${nf.format(R)} EH</b><span>realizované z ${nf.format(P)} plánovaných${P&&!isM?` (${Math.round(R/P*100)} %)`:''}</span>${miniEH}</div>
  <div class="kpi money"><div class="coin" aria-hidden="true">€</div><b>${eur(R*S.bod)}</b><span>príjem z ${eur(P*S.bod)} plánovaných</span>${mini}</div>
- <div class="kpi goal"><b>${nf.format(R/CI*100)} %</b><span>plnenie ${isM?'mesačného minima':'minimálneho cieľa'} ${nf.format(CI)} EH, ${R>=CI?'splnené':'chýba '+nf.format(Math.max(CI-R,0))+' EH'}</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div></div></div>
+ <div class="kpi goal${CI&&R>=CI?' met':''}"><b>${nf.format(R/CI*100)} %</b><span>plnenie ${isM?'mesačného minima':'minimálneho cieľa'} ${nf.format(CI)} EH, ${R>=CI?'splnené':'chýba '+nf.format(Math.max(CI-R,0))+' EH'}</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div>${gauge(CI?R/CI:0)}</div></div>
  <div class="grid2"><div class="box"><h3>${isM?`Aktuálne, plánované a minimum – ${MN[mm%12].toLowerCase()}`:'Aktuálne, plánované a minimum po mesiacoch'}</h3>
  <div class="legend" style="margin-bottom:6px"><span><s style="background:var(--g)"></s>aktuálne EH</span><span><s style="background:var(--plan)"></s>plánované EH</span><span><s style="background:var(--min)"></s>minimum ${nf.format(S.min)} EH</span></div>
- ${t.map((x,i)=>`<div class="mon">${isM?'':`<div class="mname">${MN[ks[i]%12]}</div>`}${[['Aktuálne',x.r,'var(--g)'],['Plánované',x.p,'var(--plan)'],['Minimum',S.min,'var(--min)']].map(([l,v,c])=>`<div class="brow"><span>${l}</span><div class="bt"><i style="width:${v/sc*100}%;background:${c}"></i></div><span class="n">${nf.format(v)}</span></div>`).join('')}</div>`).join('')}
+ ${t.map((x,i)=>`<div class="mon">${isM?'':`<div class="mname">${MN[ks[i]%12]}</div>`}${[['Aktuálne',x.r,'var(--g)'],['Plánované',x.p,'var(--plan)'],['Minimum',S.min,'var(--min)']].map(([l,v,c])=>`<div class="brow"><span>${l}</span><div class="bt"><i style="width:${v/sc*100}%;background:${c};--bc:${c}"></i></div><span class="n">${nf.format(v)}</span></div>`).join('')}</div>`).join('')}
  <div class="axis"><span></span><div>${[0,1,2,3,4].map(k=>`<em style="left:${k*25}%">${nf.format(sc*k/4)}</em>`).join('')}</div><span></span></div>
  </div>
  <div class="box"><div class="mh" style="margin-bottom:6px"><h3 style="margin:0">Portfólio podľa produktov</h3><div class="seg">${[['r','Aktuálne'],['p','Plánované']].map(([k,l])=>`<button data-pie="${k}" aria-pressed="${pie===k}">${l}</button>`).join('')}</div></div>
@@ -670,7 +1000,7 @@ function celebrate(tt,tx){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const c=w.querySelector('canvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
  const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr;
- const col=['#2b59ff','#22a55a','#f5a524','#ef4444','#ec6aa0','#20b2aa','#8b5cf6'];
+ const col=DGON?['#4673ff','#41e2ff','#f5c542','#ffffff','#ff5c7a','#a78bfa','#7ff0ff']:['#2b59ff','#22a55a','#f5a524','#ef4444','#ec6aa0','#20b2aa','#8b5cf6'];
  const P=[];for(let k=0;k<220;k++){const fromL=k%2===0;P.push({x:fromL?0:W,y:H*0.75,vx:(fromL?1:-1)*(6+Math.random()*13)*dpr,vy:-(14+Math.random()*16)*dpr,s:(5+Math.random()*7)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,c:col[k%col.length],sh:k%3})}
  let t0=performance.now();
  (function f(now){const dt=Math.min((now-t0)/16.7,3);t0=now;x.clearRect(0,0,W,H);let alive=0;
@@ -740,6 +1070,10 @@ function nast(){
  const num=(id,v,u,st)=>`<span class="inp"><input type="number" id="${id}" data-set="${id}" value="${v}" min="0" step="${st||1}"><em>${u}</em></span>`;
  return `<div class="mh"><h2>Nastavenia</h2><small>zmeny sa hneď prejavia v celej aplikácii</small></div>
  <div class="sets">
+ <details class="box acc" data-acc="n6" style="--c:#7c8cff"${nOpen.has('n6')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="att"><b>Vzhľad</b><small>digitálny tmavý alebo klasický svetlý</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
+  <div class="seg" role="group" aria-label="Vzhľad aplikácie">${[['dg','Digitálny'],['classic','Klasický']].map(([k,l])=>`<button data-theme="${k}" aria-pressed="${(k==='dg')===DGON}">${l}</button>`).join('')}</div>
+  <p class="small">Vzhľad sa uloží v tomto zariadení. Po zmene sa aplikácia znova načíta, dáta ostanú.</p>
+ </div></details>
  <details class="box acc" data-acc="n0" style="--c:#2b59ff"${nOpen.has('n0')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="att"><b>EH a ciele</b><small>hodnota EH, mesačné minimum, cieľ kvartálu</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <label class="fld"><span>Hodnota 1 EH</span>${num('bod',S.bod,'€',0.5)}</label>
   <label class="fld"><span>Mesačné minimum</span>${num('min',S.min,'EH',50)}</label>
@@ -750,7 +1084,7 @@ function nast(){
   <button class="btn" data-addq>Pridať ďalší kvartál (${pl(nextQ())})</button>
  </div></details>
  <details class="box acc" data-acc="n2" style="--c:#0891b2"${nOpen.has('n2')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="att"><b>Kategórie produktov</b><small>názvy a zobrazenie kategórií</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
-  <ul class="klist">${KAT.map((k,i)=>`<li><s style="background:${k.c}"></s><input type="text" value="${esc(k.n)}" data-kn="${i}" aria-label="Názov kategórie"><label class="sw"><input type="checkbox" data-ko="${i}"${k.on?' checked':''}><span>zobraziť</span></label></li>`).join('')}</ul>
+  <ul class="klist">${KAT.map((k,i)=>`<li><s style="background:${kc(k.c)}"></s><input type="text" value="${esc(k.n)}" data-kn="${i}" aria-label="Názov kategórie"><label class="sw"><input type="checkbox" data-ko="${i}"${k.on?' checked':''}><span>zobraziť</span></label></li>`).join('')}</ul>
  </div></details>
  <details class="box acc" data-acc="n3" style="--c:#2b59ff"${nOpen.has('n3')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span><span class="att"><b>Synchronizácia cez OneDrive</b><small>prepojenie s OneDrive na všetkých zariadeniach</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
   <p class="small" style="margin:0 0 8px">${od.active?`Pripojené: <b>${esc(od.path())}</b>. Zmeny sa ukladajú automaticky a vidíte ich na všetkých zariadeniach.`:(od.available()?'OneDrive na tomto zariadení nie je pripojený. Dáta sú zatiaľ uložené len v tomto prehliadači.':'Aplikácia je otvorená zo súboru, OneDrive funguje len z webovej adresy.')}</p>
@@ -798,7 +1132,7 @@ piggy:'<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4
 tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>'};
 function pIco(a){const i=katIdx(a),k=KAT[i],n=(k?k.n:'').toLowerCase();
  const t=/hypot/.test(n)?'key':/invest/.test(n)?'trend':/život/.test(n)?'heart':/vozid|auto/.test(n)?'car':/nehnut|domu|majet/.test(n)?'house':/poisten.*podnik/.test(n)?'brief':/spotreb/.test(n)?'card':/podnik|biznis/.test(n)?'bldg':/^2\./.test(n)?'bank':/^3\./.test(n)?'piggy':'tag';
- return `<span class="pi" style="--c:${k?k.c:'#94a3b8'}" title="${esc(k?k.n:'Iný produkt')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICO[t]}</svg></span>`}
+ return `<span class="pi" style="--c:${k?kc(k.c):'#94a3b8'}" title="${esc(k?k.n:'Iný produkt')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICO[t]}</svg></span>`}
 const ov=document.createElement('div');ov.className='ov';ov.hidden=true;document.body.appendChild(ov);
 let edI=null;
 function openForm(i){
@@ -940,10 +1274,10 @@ function rok(){
  // monthly chart
  const sc=Math.ceil(Math.max(S.min,...M.map(m=>Math.max(m.p,m.r)))*1.1/200)*200||1000,W=1100,H=250,pl0=44,pb=28,cw=(W-pl0-8)/12,y=v=>H-pb-(v/sc)*(H-pb-12);
  const grid=[0,1,2,3,4].map(k=>{const v=sc*k/4;return`<line x1="${pl0}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl0-8}" y="${y(v)+4}" text-anchor="end" class="ax">${nf.format(v)}</text>`}).join('');
- const bars=M.map((m,i)=>{const x=pl0+i*cw,bw=Math.min(16,cw*.3);return`<g${m.on?'':' opacity=".35"'}><title>${MN[i]}: realita ${nf.format(m.r)} EH, plán ${nf.format(m.p)} EH</title>${m.on?`<rect x="${x+cw/2-bw-2}" y="${y(m.p)}" width="${bw}" height="${H-pb-y(m.p)}" rx="4" fill="var(--plan)"/><rect x="${x+cw/2+2}" y="${y(m.r)}" width="${bw}" height="${H-pb-y(m.r)}" rx="4" fill="var(--g)"/>`:''}<text x="${x+cw/2}" y="${H-8}" text-anchor="middle" class="ax">${MN[i].slice(0,3)}</text></g>`}).join('');
+ const bars=M.map((m,i)=>{const x=pl0+i*cw,bw=Math.min(16,cw*.3);return`<g style="--bi:${i}"${m.on?'':' opacity=".35"'}><title>${MN[i]}: realita ${nf.format(m.r)} EH, plán ${nf.format(m.p)} EH</title>${m.on?`<rect x="${x+cw/2-bw-2}" y="${y(m.p)}" width="${bw}" height="${H-pb-y(m.p)}" rx="4" fill="var(--plan)"/><rect x="${x+cw/2+2}" y="${y(m.r)}" width="${bw}" height="${H-pb-y(m.r)}" rx="4" fill="var(--g)"/>`:''}<text x="${x+cw/2}" y="${H-8}" text-anchor="middle" class="ax">${MN[i].slice(0,3)}</text></g>`}).join('');
  const minL=`<line x1="${pl0}" x2="${W-8}" y1="${y(S.min)}" y2="${y(S.min)}" stroke="var(--min)" stroke-width="2" stroke-dasharray="6 5"/>`;
  // product heatmap
- const rows=KAT.map((k,ki)=>({n:k.n,c:k.c,v:Q.map(x=>x.on?A.filter(a=>x.ks.includes(a.mk)&&katIdx(a)===ki).reduce((s,a)=>s+(a.re||0),0):null)})).filter((r,ki)=>KAT[ki].on);
+ const rows=KAT.map((k,ki)=>({n:k.n,c:kc(k.c),v:Q.map(x=>x.on?A.filter(a=>x.ks.includes(a.mk)&&katIdx(a)===ki).reduce((s,a)=>s+(a.re||0),0):null)})).filter((r,ki)=>KAT[ki].on);
  rows.push({n:'Dojednotkovanie',c:'#b4bcc8',v:Q.map(x=>x.on?x.ks.reduce((s,mk)=>s+(dj(mk)[1]||0),0):null)});
  rows.forEach(r=>r.t=r.v.reduce((s,x)=>s+(x||0),0));rows.sort((a,b)=>b.t-a.t);
  const mx=Math.max(1,...rows.flatMap(r=>r.v.map(x=>x||0))),RT=rows.reduce((s,r)=>s+r.t,0);
@@ -955,7 +1289,7 @@ function rok(){
  <div class="yq">${Q.map(x=>{const pc=x.C?x.R/x.C*100:0;return`<div class="yqc${x.on?'':' off'}${x.on&&x.R>=x.C?' met':''}"><div class="yqh"><b>Q${x.q}</b>${x.on?(x.R>=x.C?'<em class="ok">minimum splnené</em>':'<em>'+nf.format(Math.max(x.C-x.R,0))+' EH do minima</em>'):'<em>nesledované</em>'}</div>
   ${x.on?`<div class="yqv">${nf.format(x.R)} <small>EH</small></div><div class="yqs">plán ${nf.format(x.P)} EH · ${eur(x.R*S.bod)}</div><div class="gbar"><i style="width:${Math.min(pc,100)}%"></i></div><div class="yqs">${nf.format(pc)} % z minima ${nf.format(x.C)} EH</div>`:`<div class="yqs" style="margin-top:8px">Tento kvartál nie je v aplikácii. Pridáte ho v Nastaveniach.</div>`}</div>`}).join('')}</div>
  <div class="ystack"><div class="box"><h3>Mesiace v roku</h3><div class="legend" style="margin-bottom:8px"><span><s style="background:var(--plan)"></s>plánované EH</span><span><s style="background:var(--g)"></s>realita EH</span><span><s style="background:var(--min)"></s>minimum ${nf.format(S.min)} EH</span></div>
-  <div class="ycw"><svg class="ych" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf EH po mesiacoch">${grid}${minL}${bars}</svg></div></div>
+  <div class="ycw"><svg class="ych" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf EH po mesiacoch"><defs><linearGradient id="dgbar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f55f0"/><stop offset="1" stop-color="#41e2ff"/></linearGradient></defs>${grid}${minL}${bars}</svg></div></div>
  <div class="box"><h3>Produkty podľa kvartálov</h3><p class="yhn">Realizované EH. Čím tmavšie políčko, tým silnejší kvartál pre daný produkt.</p>
   <div class="scroll"><table class="yh"><thead><tr><th>Produkt</th>${Q.map(x=>`<th class="n">Q${x.q}</th>`).join('')}<th class="n">Rok</th><th class="n">Podiel</th></tr></thead><tbody>
   ${rows.map(r=>`<tr${r.t?'':' class="z"'}><td><span class="ydot" style="background:${r.c}"></span>${esc(r.n)}</td>${r.v.map(v=>v==null?'<td class="n na">–</td>':`<td class="n"><span class="hc" style="--a:${v?(.12+.6*v/mx).toFixed(2):0}">${v?nf.format(v):'·'}</span></td>`).join('')}<td class="n"><b>${nf.format(r.t)}</b></td><td class="n">${RT?nf.format(r.t/RT*100):0} %</td></tr>`).join('')}
@@ -971,18 +1305,43 @@ function countUp(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
 function grow(){
  main.querySelectorAll('[style*="width:"]:not(th):not(td):not(input),.mm u,.trk u').forEach(el=>{const o=el.style.width;el.style.transition='none';el.style.width='0';el.offsetWidth;el.style.transition='width 1.125s cubic-bezier(.2,.8,.2,1)';el.style.width=o;setTimeout(()=>{el.style.transition=''},1250)});
  main.querySelectorAll('.pie circle[stroke-dasharray]').forEach(c=>{const d=c.getAttribute('stroke-dasharray'),C=d.split(' ').reduce((a,b)=>a+ +b,0);c.style.transition='none';c.style.strokeDasharray='0 '+C;c.getBoundingClientRect();c.style.transition='stroke-dasharray 1.125s cubic-bezier(.2,.8,.2,1)';c.style.strokeDasharray=d.split(' ').join('px ')+'px'});
- main.querySelectorAll('.kpi b,.pie .pt,.pb .row b,.pb .pc,.pb .op b').forEach(countUp)}
+ main.querySelectorAll('.dgg .ar').forEach(c=>{const [a,b]=c.getAttribute('stroke-dasharray').split(' ');c.style.transition='none';c.style.strokeDasharray='0 '+b;c.getBoundingClientRect();c.style.transition='stroke-dasharray 1.5s cubic-bezier(.2,.8,.2,1) .15s';c.style.strokeDasharray=a+'px '+b+'px'});
+ main.querySelectorAll('.dgg .nd').forEach(g=>{const t=g.style.transform;g.style.transition='none';g.style.transform='rotate(0deg)';g.getBoundingClientRect();g.style.transition='transform 1.6s cubic-bezier(.3,1.3,.45,1) .15s';g.style.transform=t});
+ main.querySelectorAll('.kpi b,.pie .pt,.pb .row b,.pb .pc,.pb .op b,.tsb b,.yqv').forEach(countUp)}
 function goalCheck(){const cm=curMk(),r=tot(cm).r,pp=PER.find(x=>inQ(cm,x));
  if(r>=S.min&&!lsGet('vykony-cel-m-'+cm)){lsSet('vykony-cel-m-'+cm,'1');setTimeout(()=>celebrate('Mesačné minimum splnené!',`Tento mesiac máte ${nf.format(r)} EH realizovaných. Gratulujem!`),RMQ.matches?0:1000);return}
  if(pp){const q=[0,1,2].reduce((a,k)=>a+tot(qs(pp)+k).r,0),c=cielP(pp);if(c&&q>=c&&!lsGet('vykony-cel-q-'+pl(pp))){lsSet('vykony-cel-q-'+pl(pp),'1');setTimeout(()=>celebrate('Kvartálny cieľ splnený!',`${pl(pp)}: ${nf.format(q)} EH z cieľa ${nf.format(c)} EH. Výborná práca!`),RMQ.matches?0:1000)}}}
-function fx(){if(view!=='prehlad'&&view!=='plan'){fxKey='';return}const k=[view,pl(per),mon,ovm].join('|');if(k!==fxKey&&!RMQ.matches)grow();fxKey=k;goalCheck()}
+function fx(){if(!/^(prehlad|plan|rok|hypo)$/.test(view)){fxKey='';return}const k=[view,pl(per),mon,ovm,yr].join('|');if(k!==fxKey&&!RMQ.matches)grow();fxKey=k;if(view==='prehlad'||view==='plan')goalCheck()}
+/* digitálny vizuál: posuvný ukazovateľ v menu, vstup záložky, svetlo pod kurzorom, úvodná obrazovka */
+let dgKey='',dgT=0;
+const dgInd=document.createElement('i');dgInd.className='dg-ind';dgInd.setAttribute('aria-hidden','true');
+if(DGON)document.querySelector('.side').prepend(dgInd);
+function moveInd(jump){if(!DGON)return;const t=tabs.find(x=>x.dataset.v===view);if(!t)return;
+ if(jump)dgInd.style.transition='none';
+ dgInd.style.width=t.offsetWidth+'px';dgInd.style.height=t.offsetHeight+'px';dgInd.style.transform=`translate(${t.offsetLeft}px,${t.offsetTop}px)`;
+ if(jump){dgInd.offsetWidth;dgInd.style.transition=''}}
+function dgAfter(){if(!DGON)return;const k=[view,rtab,per&&pl(per),mon,ovm,yr].join('|'),first=!dgKey;moveInd(first);if(k===dgKey)return;
+ const vc=!first&&dgKey.split('|')[0]!==view;dgKey=k;
+ if(vc||first){const t=tabs.find(x=>x.dataset.v===view),sd=t&&t.parentElement;if(sd&&sd.scrollWidth>sd.clientWidth+4)sd.scrollTo({left:t.offsetLeft-sd.clientWidth/2+t.offsetWidth/2,behavior:first?'auto':'smooth'})}
+ if(RMQ.matches)return;
+ [...main.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));
+ main.classList.remove('dg-in');void main.offsetWidth;main.classList.add('dg-in');clearTimeout(dgT);dgT=setTimeout(()=>main.classList.remove('dg-in'),1600)}
+if(DGON){
+ addEventListener('resize',()=>moveInd(true));document.fonts&&document.fonts.ready.then(()=>moveInd(true));
+ main.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const c=e.target.closest('.box,.kpi,.pb,.tsb,.yqc,.tcol');if(!c)return;const r=c.getBoundingClientRect();if(!r.width)return;
+  c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+ let seen=null;try{seen=sessionStorage.getItem('dg-boot');sessionStorage.setItem('dg-boot','1')}catch(e){}
+ if(!seen&&!RMQ.matches){const b=document.createElement('div');b.className='dgboot';b.setAttribute('role','presentation');
+  const d=new Date(),dn=d.toLocaleDateString('sk-SK',{weekday:'long'});
+  b.innerHTML=`<div class="bx"><div class="lg"><svg class="r" viewBox="0 0 118 118"><circle class="r1" cx="59" cy="59" r="56"/><circle class="r2" cx="59" cy="59" r="52"/></svg><div class="core"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="3.6" height="8" rx="1.2" opacity=".6"/><rect x="10.2" y="8" width="3.6" height="12" rx="1.2" opacity=".8"/><rect x="16.4" y="4" width="3.6" height="16" rx="1.2"/></svg></div></div><b>Sledovanie výkonov</b><small>${dn[0].toUpperCase()+dn.slice(1)}, ${d.getDate()}. ${MG[d.getMonth()]} ${d.getFullYear()}</small><div class="ln"><i></i></div></div>`;
+  document.body.appendChild(b);const close=()=>{if(b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),600)};b.addEventListener('click',close);setTimeout(close,1900)}}
 function render(){
  if(!render.ok){render.ok=1;const v=lsGet('vykony-view'),r=lsGet('vykony-rtab');if(v&&/^(prehlad|plan|klienti|rok|hypo|nast)$/.test(v))view=v;if(r&&RS[r])rtab=r}
  lsSet('vykony-view',view);lsSet('vykony-rtab',rtab);
  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
  main.innerHTML=({prehlad,plan,klienti,rok,hypo,nast})[view]();
  {const h=main.querySelector('.mh h2'),ic=document.querySelector(`.tab[data-v="${view}"] svg`);if(h&&ic)h.insertAdjacentHTML('afterbegin','<span class="hi2" aria-hidden="true">'+ic.outerHTML+'</span>')}
- fx();
+ fx();dgAfter();
  persist();
 }
 function act(a){
@@ -1009,6 +1368,7 @@ main.addEventListener('change',e=>{
 });
 main.addEventListener('click',e=>{
  const ac=e.target.closest('[data-act]');if(ac){act(ac.dataset.act);return}
+ const th=e.target.closest('[data-theme]');if(th){if((th.dataset.theme==='dg')!==DGON){lsSet('vykony-theme',th.dataset.theme==='dg'?null:'classic');location.reload()}return}
  const ov2=e.target.closest('[data-ovm]');if(ov2){ovm=ov2.dataset.ovm;render();return}const q=e.target.closest('[data-pie]');if(q){pie=q.dataset.pie;render();return}
  const mb=e.target.closest('[data-mvb]');if(mb){if(!pop.hidden&&pop.dataset.i===mb.dataset.mvb){pop.hidden=true;return}pop.dataset.i=mb.dataset.mvb;openPop(+mb.dataset.mvb,mb);return}
  const m=e.target.closest('[data-m]');if(m){mon=+m.dataset.m;last=null;render();return}
