@@ -710,6 +710,197 @@ html.dg .main.dg-in .yh .hc{animation:dgCell .6s both}
 }
 @media(prefers-reduced-motion:reduce){html.dg *,html.dg *:before,html.dg *:after,.dgboot *{animation:none!important;transition:none!important}.dgboot .r2{stroke-dashoffset:0}}
 .dgring,.dgring2{display:none}html.dg .dgring,html.dg .dgring2{display:inline}
+/* ===== SVETLÝ DIGITÁLNY (html.dg.dl) – kompromis: biele karty, tmavé menu, jemné žiary, animácie ostávajú ===== */
+html.dl{color-scheme:light;--bg:#f3f6fc;--ink:#15171c;--mut:#667089;--line:#e3e8f4;--card:#f4f6fb;--win:#ffffff;--g:#2b59ff;--soft:#eef2ff;--cy:#12b5d9;--plan:#b8c7ff;--min:#f2828f;--panel:#ffffff}
+html.dl body{background:var(--bg);color:var(--ink)}
+html.dl body:before{background:
+  radial-gradient(1000px 520px at 80% -10%,rgba(43,89,255,.10),transparent 60%),
+  radial-gradient(700px 480px at 0% 105%,rgba(18,181,217,.07),transparent 60%),
+  linear-gradient(rgba(43,89,255,.035) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(43,89,255,.035) 1px,transparent 1px) 0 0/44px 44px,
+  #f3f6fc}
+html.dl h1,html.dl h2,html.dl h3,html.dl .brand,html.dl .mh h2,html.dl .box h3,html.dl .acc .att b,html.dl .tch2,html.dl .yqh b,html.dl .rtabs button,html.dl .sw button,html.dl .mname,html.dl .perw select,html.dl .mh small{font-family:var(--ff),sans-serif;letter-spacing:-.02em}
+html.dl ::selection{background:rgba(43,89,255,.2)}
+html.dl :focus-visible{outline-color:var(--g)!important}
+/* menu ostáva tmavé */
+html.dl .side{background:linear-gradient(180deg,#1b1e27,#262b3a)}
+html.dl .side:after{background:linear-gradient(180deg,transparent,rgba(65,226,255,.45) 30%,rgba(70,115,255,.35) 70%,transparent)}
+html.dl .tab{font-family:var(--ff)}
+html.dl .tab[aria-selected=true] svg{color:#fff;filter:none}
+html.dl .dg-ind{background:#2b59ff;box-shadow:0 6px 18px rgba(43,89,255,.4)}
+html.dl .dg-ind:before{background:#41e2ff;box-shadow:0 0 8px #41e2ff}
+html.dl .sync.ok i{background:#41e2ff}
+/* nadpisy */
+html.dl .mh h2{font-weight:700;letter-spacing:-.03em;text-shadow:none;color:var(--ink)}
+html.dl .hi2{background:#2b59ff;border:0;box-shadow:0 8px 20px rgba(43,89,255,.3)}
+html.dl .hi2 svg{stroke:#fff;filter:none}
+html.dl .hi2:after{background:linear-gradient(180deg,transparent,rgba(255,255,255,.35),transparent)}
+/* panely */
+html.dl .box,html.dl .kpi,html.dl .pb,html.dl .tsb,html.dl .yqc,html.dl .tcol,html.dl .acc,html.dl .tsum div{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(30,50,120,.07)}
+html.dl .box:before,html.dl .kpi:before,html.dl .pb:before,html.dl .tsb:before,html.dl .yqc:before,html.dl .tcol:before,html.dl .acc:before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(43,89,255,.7),rgba(18,181,217,.25) 45%,transparent 70%)}
+html.dl .tcol{background:#f8f9fd}
+/* KPI */
+html.dl .kpi b{color:var(--ink);text-shadow:none}
+html.dl .kpi.hi{background:linear-gradient(125deg,#2b59ff 0%,#4a74ff 55%,#3b4fe0 100%) padding-box,conic-gradient(from var(--ang),rgba(255,255,255,0) 0deg,rgba(255,255,255,.95) 60deg,rgba(120,220,255,.5) 120deg,rgba(43,89,255,.4) 240deg,rgba(255,255,255,0) 360deg) border-box;box-shadow:0 14px 36px rgba(43,89,255,.35)}
+html.dl .kpi.hi b{color:#fff;text-shadow:0 0 16px rgba(255,255,255,.35)}
+html.dl .kpi.hi span{color:#e3eaff}
+html.dl .kpi.hi:after,html.dl .kpi.money:after{display:none}
+html.dl .kpi.money{background:linear-gradient(135deg,#3d4660,#5a6582);border-color:transparent;color:#fff}
+html.dl .kpi.money b{color:#fff;text-shadow:0 0 16px rgba(245,197,66,.35)}
+html.dl .kpi.money span{color:#fff;opacity:.75}
+html.dl .kpi.hi .mm u{background:linear-gradient(90deg,#9ff0ff,#fff);box-shadow:0 0 8px rgba(255,255,255,.7)}
+html.dl .kpi.hi .mm i,html.dl .kpi.money .mm i{background:rgba(255,255,255,.22)}
+html.dl .gbar{background:#e6ebfb}
+html.dl .gbar i{background:linear-gradient(90deg,#2b59ff,#12b5d9);box-shadow:0 0 8px rgba(43,89,255,.35)}
+html.dl .kpi.goal b{color:#2b59ff;text-shadow:none}
+html.dl .kpi.goal.met b{color:#2b59ff}
+/* budík */
+html.dl .dgg .tk{stroke:#c9d1e6}
+html.dl .dgg .tk.on{stroke:#2b59ff;filter:none}
+html.dl .dgg .tr{stroke:#e8ecf8}
+html.dl .dgg .ar{filter:drop-shadow(0 2px 4px rgba(43,89,255,.35))}
+html.dl .dgg .nd line{stroke:#15171c;filter:none}
+html.dl .dgg .hub{fill:#fff;stroke:#2b59ff}
+html.dl .main.dg-in .dgg .tk.on{animation-name:dgTkL}
+@keyframes dgTkL{from{stroke:#c9d1e6}}
+/* grafy */
+html.dl .legend s{box-shadow:none;border-radius:3px}
+html.dl .bt{background:#f1f4fb}
+html.dl .bt i{box-shadow:0 2px 8px color-mix(in srgb,var(--bc,#2b59ff) 35%,transparent)}
+html.dl .bt i:after{box-shadow:0 0 6px rgba(255,255,255,.9)}
+html.dl .mname{color:var(--ink)}
+html.dl .pie circle[stroke-dasharray]{filter:none}
+html.dl .pt{fill:var(--ink)}
+html.dl .dgring{stroke:#c9d1e6}
+html.dl .dgring2{stroke:rgba(43,89,255,.55)}
+html.dl .pl s{box-shadow:none;border-radius:3px}
+/* prepínače a tlačidlá */
+html.dl .sw{background:#fff;border-color:var(--line)}
+html.dl .sw i{background:#2b59ff;box-shadow:0 2px 10px rgba(43,89,255,.35)}
+html.dl .seg{background:#eef1f8}
+html.dl .seg button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(16,24,40,.06);color:var(--ink)}
+html.dl .btnp{background:linear-gradient(180deg,#3f6bff,#2b59ff);box-shadow:0 6px 18px rgba(43,89,255,.35)}
+html.dl .btnp:hover{box-shadow:0 8px 24px rgba(43,89,255,.5)}
+html.dl .btns:hover{background:var(--card)}
+html.dl .btn,html.dl .toast button{color:#2b59ff}html.dl .btn{border-color:#2b59ff}
+html.dl .toast button:hover,html.dl .btn:hover{background:#fff}
+html.dl .toast{background:var(--soft);border-color:#d6defc}
+html.dl .banner{background:#fff1d9;color:#5c3d00;border-color:#f6dcae}
+html.dl .banner button{color:#8a5a00}html.dl .banner button:hover{background:#fff}
+html.dl .del{color:#a8321f}html.dl .del:hover{background:#ffe4e0}
+html.dl .ferr{background:#ffe4e0;color:#a8321f}
+/* tabuľky */
+html.dl th{color:var(--mut);border-bottom-color:var(--line)}
+html.dl td.n{font-family:var(--ff);font-weight:500;font-size:14px}
+html.dl .sum td{font-family:var(--ff);color:var(--ink)}
+html.dl .plt tbody tr:hover td,html.dl .rt tbody tr:hover td{background:#f5f7fe}
+html.dl .plt tbody tr:hover td:first-child,html.dl .rt tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 #2b59ff}
+html.dl .cl:hover{color:#2b59ff;border-bottom-color:#2b59ff}
+html.dl .nt{background:var(--card)}
+html.dl .moved{color:#8a5a00}
+html.dl .pi{background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:none}
+html.dl .djin{background:#fff;font-family:var(--ff)}
+html.dl .mvb:hover{color:#2b59ff;border-color:#2b59ff;background:var(--soft);box-shadow:none}
+/* stavy */
+html.dl .stav{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E")}
+html.dl .s-k{background-color:#ffe4e0;color:#a8321f;box-shadow:none}
+html.dl .s-a{background-color:#fff1d9;color:#8a5a00;box-shadow:none}
+html.dl .s-p{background-color:#e8eeff;color:#1f45d6;box-shadow:none}
+html.dl .s-s{background-color:#f0eaff;color:#6236c9;box-shadow:none}
+html.dl .s-d{background-color:#d9f3fb;color:#0b6f8c;box-shadow:inset 0 0 0 1px #a8e4f4}
+html.dl .stav option,html.dl select option,html.dl .ff>select option{background:#fff;color:#15171c}
+html.dl .ok{color:#0b8fb3;text-shadow:none}
+html.dl .prp.pv{background:#ffe9e7;color:#b42318}html.dl .prp.pv i{box-shadow:none}
+html.dl .prp.ps{background:#fff4e0;color:#a15c00}html.dl .prp.ps i{box-shadow:none}
+html.dl .prp.pn{background:#f0f2f6;color:#5b6170}
+/* plán mesiaca */
+html.dl .pb .row b,html.dl .pb .op b{color:var(--ink)}
+html.dl .pb .row .r b{color:#2b59ff;text-shadow:none}
+html.dl .pb .pc{background:#eef2ff;color:#2b59ff;box-shadow:none}
+html.dl .pb .trk{background:#eef2ff;box-shadow:none}
+html.dl .pb .trk u{background:linear-gradient(90deg,#2b59ff,#5b7fff 60%,#12b5d9);box-shadow:0 4px 12px rgba(43,89,255,.35)}
+html.dl .pb .trk .mn{background:#15171c;box-shadow:none}html.dl .pb .trk .mn:after{color:#15171c}
+html.dl .pb .trk .pm{background:#9aa6c4}
+html.dl .pb .op .ic{background:#fff6e5;color:#e08a00;box-shadow:none}
+/* to do */
+html.dl .tsb .ring{background:conic-gradient(#2b59ff,#12b5d9 calc(var(--p)*1%),#eef2ff 0);filter:none}
+html.dl .tsb .ring:before{background:#fff;box-shadow:none}
+html.dl .tsb .ring b{color:var(--ink)}
+html.dl .tsb .st>div{background:var(--card);box-shadow:none}
+html.dl .tsb .s1 .ic{background:#eef2ff;color:#2b59ff}
+html.dl .tsb .s2 .ic{background:#fff6e5;color:#e08a00}
+html.dl .tsb .s3{background:#fff1ef!important;box-shadow:none!important}
+html.dl .tsb .s3 .ic{background:#ffdcd6;color:#d6412a}html.dl .tsb .s3 b{color:#d6412a}
+html.dl .tsb .s3.z{background:var(--card)!important}html.dl .tsb .s3.z .ic{background:#eceef3;color:var(--mut)}html.dl .tsb .s3.z b{color:var(--ink)}
+html.dl .tch2 .cnt{background:#fff;color:var(--mut)}
+html.dl .tc{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+html.dl .tc:hover{box-shadow:0 8px 20px rgba(30,50,120,.1),0 0 0 1px #c7d3ff}
+html.dl .tck{border-color:#c3c9d4}
+html.dl .tc.done .tck{background:#12b5d9;border-color:#12b5d9;box-shadow:none}html.dl .tc.done .tck svg{stroke:#fff}
+html.dl .tc.done{background:transparent}
+html.dl .tch{background:var(--card);color:var(--mut)}
+html.dl .tch.late{background:#ffe4e0;color:#a8321f}html.dl .tch.today{background:#e8eeff;color:#1f45d6}
+html.dl .tl.over{background:var(--soft)}
+html.dl .tempty{border-color:var(--line)}
+html.dl .tadd input:focus{background:#fff;box-shadow:0 0 0 1px #2b59ff}
+html.dl .tbar input[type=search]{background:#fff}
+html.dl #trash{background:#fff;border-color:#cbd2e0}
+/* rozpracovanosť */
+html.dl .rtabs button{background:#fff;border-color:var(--line)}
+html.dl .rtabs button span{background:var(--card);color:var(--mut)}
+html.dl .rtabs button[aria-pressed=true]{background:#2b59ff;color:#fff;box-shadow:0 6px 16px rgba(43,89,255,.3)}
+html.dl .rtabs button[aria-pressed=true] span{background:rgba(255,255,255,.22);color:#fff}
+html.dl .k3s:after{box-shadow:none}
+html.dl .k3s .rsh h3{color:var(--c);text-shadow:none}
+html.dl .k3{background:var(--c);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+html.dl .k3 svg{stroke:#fff}
+/* ročný prehľad */
+html.dl .yqc.off{background:transparent}
+html.dl .yqc.met{border-color:#9fdcf0;box-shadow:0 10px 30px rgba(18,181,217,.12)}
+html.dl .yqh em.ok{color:#0b8fb3}
+html.dl .ych .ax{fill:var(--mut)}
+html.dl .ych line{stroke:var(--line)}
+html.dl .ych rect[fill="var(--g)"]{filter:none}
+html.dl .ych rect[fill="var(--plan)"]{fill:#c4d0ff}
+html.dl .ych line[stroke="var(--min)"]{filter:none}
+html.dl .yh .hc{background:rgba(43,89,255,var(--a));color:var(--ink);box-shadow:none}
+html.dl .yh td.na{color:#c3c8d2}
+html.dl .yh .ydot{box-shadow:none;border-radius:3px}
+/* nastavenia */
+html.dl .acc .aic{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+html.dl .acc[open] .aic{box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+html.dl .acc summary:hover{background:var(--card)}
+html.dl .acc[open]{box-shadow:0 0 0 1px #d6defc,0 12px 30px rgba(30,50,120,.08)}
+html.dl .inp,html.dl .fld input[type=text]{background:#fff;border-color:var(--line)}
+/* formuláre */
+html.dl .ov{background:rgba(15,20,35,.32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html.dl .dlg{background:#fff;border-color:var(--line);box-shadow:0 30px 80px rgba(16,24,40,.25)}
+html.dl .ff>input,html.dl .ff>select,html.dl .ff>textarea,html.dl .subadd input{background-color:#fff;border-color:var(--line)}
+html.dl .ff>select,html.dl .mv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E")}
+html.dl .ff>input:focus,html.dl .ff>select:focus,html.dl .ff>textarea:focus,html.dl .subadd input:focus{border-color:#2b59ff;box-shadow:0 0 0 3px rgba(43,89,255,.12)}
+html.dl .dx:hover{background:var(--card)}
+html.dl .tpb{background:#fff;border-color:var(--line)}
+html.dl .tpl,html.dl .pop{background:#fff;border-color:var(--line);box-shadow:0 18px 50px rgba(16,24,40,.16)}
+html.dl .popq button{background:var(--card);font-family:var(--ff)}
+html.dl .prsel button{border-color:var(--line)}html.dl .prsel button[aria-pressed=true]{border-color:var(--ink);box-shadow:none}
+html.dl .tip{background:var(--soft);border-color:#d6defc}
+html.dl .toastx,html.dl #utoast{background:#15171c;border-color:transparent}
+/* oslava a úvod */
+html.dl .cel{background:rgba(15,20,35,.18)}
+html.dl .celc{background:#fff;border-color:#c7d3ff;box-shadow:0 30px 80px rgba(16,24,40,.25)}
+html.dl .celr{background:radial-gradient(circle at 35% 30%,#6e92ff,#2b59ff)}
+html.dl .celr svg{stroke:#fff}
+html.dl .celc b{font-family:var(--ff)}
+@keyframes dgPulseL{0%{box-shadow:0 0 0 0 rgba(43,89,255,.45)}100%{box-shadow:0 0 0 24px rgba(43,89,255,0)}}
+html.dl .celr{animation-name:dgPulseL}
+html.dl .main.dg-in:after{background:linear-gradient(180deg,transparent,rgba(43,89,255,.06) 70%,rgba(43,89,255,.45) 99%,transparent)}
+html.dl .dgboot{background:radial-gradient(800px 500px at 50% 45%,rgba(43,89,255,.12),transparent 70%),#f3f6fc}
+html.dl .dgboot b{color:#15171c;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;text-shadow:none}
+html.dl .dgboot small{color:#667089;font-family:"Plus Jakarta Sans",sans-serif}
+html.dl .dgboot .r1{stroke:rgba(43,89,255,.3)}
+html.dl .dgboot .r2{stroke:#2b59ff;filter:none}
+html.dl .dgboot .ln{background:#e3e8f4}
+@media(max-width:860px){html.dl .side{background:#1b1e27}}
 </style>
 </head>
 <body>
@@ -731,8 +922,8 @@ html.dg .main.dg-in .yh .hc{animation:dgCell .6s both}
 </div>
 <script>
 /* vzhľad: digitálny (predvolený) alebo klasický */
-const DGON=(()=>{try{return localStorage.getItem('vykony-theme')!=='classic'}catch(e){return true}})();
-if(DGON){document.documentElement.classList.add('dg');document.querySelector('meta[name=theme-color]').content='#050915'}
+const THEME=(()=>{try{return localStorage.getItem('vykony-theme')||'light'}catch(e){return 'light'}})(),DGON=THEME!=='classic',DLON=THEME==='light';
+if(DGON){document.documentElement.classList.add('dg');if(DLON)document.documentElement.classList.add('dl');document.querySelector('meta[name=theme-color]').content=DLON?'#2b59ff':'#050915'}
 function fitZoom(){const z=Math.min(1.6,Math.max(1,innerWidth/1440));const d=document.documentElement;d.style.zoom=z;d.style.setProperty('--z',z)}
 function ZM(){return parseFloat(document.documentElement.style.zoom)||1}
 fitZoom();addEventListener('resize',fitZoom);
@@ -1000,7 +1191,7 @@ function celebrate(tt,tx){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const c=w.querySelector('canvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
  const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr;
- const col=DGON?['#4673ff','#41e2ff','#f5c542','#ffffff','#ff5c7a','#a78bfa','#7ff0ff']:['#2b59ff','#22a55a','#f5a524','#ef4444','#ec6aa0','#20b2aa','#8b5cf6'];
+ const col=DLON?['#2b59ff','#12b5d9','#f5a524','#ef4444','#ec6aa0','#8b5cf6','#5b7fff']:DGON?['#4673ff','#41e2ff','#f5c542','#ffffff','#ff5c7a','#a78bfa','#7ff0ff']:['#2b59ff','#22a55a','#f5a524','#ef4444','#ec6aa0','#20b2aa','#8b5cf6'];
  const P=[];for(let k=0;k<220;k++){const fromL=k%2===0;P.push({x:fromL?0:W,y:H*0.75,vx:(fromL?1:-1)*(6+Math.random()*13)*dpr,vy:-(14+Math.random()*16)*dpr,s:(5+Math.random()*7)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,c:col[k%col.length],sh:k%3})}
  let t0=performance.now();
  (function f(now){const dt=Math.min((now-t0)/16.7,3);t0=now;x.clearRect(0,0,W,H);let alive=0;
@@ -1070,8 +1261,8 @@ function nast(){
  const num=(id,v,u,st)=>`<span class="inp"><input type="number" id="${id}" data-set="${id}" value="${v}" min="0" step="${st||1}"><em>${u}</em></span>`;
  return `<div class="mh"><h2>Nastavenia</h2><small>zmeny sa hneď prejavia v celej aplikácii</small></div>
  <div class="sets">
- <details class="box acc" data-acc="n6" style="--c:#7c8cff"${nOpen.has('n6')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="att"><b>Vzhľad</b><small>digitálny tmavý alebo klasický svetlý</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
-  <div class="seg" role="group" aria-label="Vzhľad aplikácie">${[['dg','Digitálny'],['classic','Klasický']].map(([k,l])=>`<button data-theme="${k}" aria-pressed="${(k==='dg')===DGON}">${l}</button>`).join('')}</div>
+ <details class="box acc" data-acc="n6" style="--c:#7c8cff"${nOpen.has('n6')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="att"><b>Vzhľad</b><small>svetlý, tmavý alebo klasický</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
+  <div class="seg" role="group" aria-label="Vzhľad aplikácie">${[['light','Svetlý'],['dark','Tmavý'],['classic','Klasický']].map(([k,l])=>`<button data-theme="${k}" aria-pressed="${k===THEME}">${l}</button>`).join('')}</div>
   <p class="small">Vzhľad sa uloží v tomto zariadení. Po zmene sa aplikácia znova načíta, dáta ostanú.</p>
  </div></details>
  <details class="box acc" data-acc="n0" style="--c:#2b59ff"${nOpen.has('n0')?' open':''}><summary><span class="aic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="att"><b>EH a ciele</b><small>hodnota EH, mesačné minimum, cieľ kvartálu</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="acb">
@@ -1368,7 +1559,7 @@ main.addEventListener('change',e=>{
 });
 main.addEventListener('click',e=>{
  const ac=e.target.closest('[data-act]');if(ac){act(ac.dataset.act);return}
- const th=e.target.closest('[data-theme]');if(th){if((th.dataset.theme==='dg')!==DGON){lsSet('vykony-theme',th.dataset.theme==='dg'?null:'classic');location.reload()}return}
+ const th=e.target.closest('[data-theme]');if(th){if(th.dataset.theme!==THEME){lsSet('vykony-theme',th.dataset.theme==='light'?null:th.dataset.theme);location.reload()}return}
  const ov2=e.target.closest('[data-ovm]');if(ov2){ovm=ov2.dataset.ovm;render();return}const q=e.target.closest('[data-pie]');if(q){pie=q.dataset.pie;render();return}
  const mb=e.target.closest('[data-mvb]');if(mb){if(!pop.hidden&&pop.dataset.i===mb.dataset.mvb){pop.hidden=true;return}pop.dataset.i=mb.dataset.mvb;openPop(+mb.dataset.mvb,mb);return}
  const m=e.target.closest('[data-m]');if(m){mon=+m.dataset.m;last=null;render();return}
