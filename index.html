@@ -238,6 +238,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .subadd{display:flex;gap:8px;flex-wrap:wrap}
 .subadd input{flex:1 1 200px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:15px var(--ff),sans-serif}
 .subadd input:focus{outline:none;border-color:var(--g)}
+.subg{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px 12px;margin-top:12px}
+.sgh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sgh input{flex:1;min-width:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:600 15px var(--ff),sans-serif;padding:5px 7px;margin-left:-7px}
+.sgh input:hover{border-color:var(--line)}
+.sgh input:focus{outline:none;border-color:var(--g);background:var(--win)}
+.sgh .cnt{flex:none;font-size:12.5px;color:var(--mut)}
+.sgh .sgx.sure{font-size:13px;color:#b42318}
+.subl .chk{min-width:0;overflow-wrap:anywhere}
+.subnew{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:14px;font-weight:500;color:var(--g)}
+.subnew:hover{border-color:var(--g)}
+.subnew:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 @media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.tsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .demo{all:unset;cursor:pointer;color:var(--g);font-weight:600;margin-left:4px}
 .demo:hover{text-decoration:underline}
@@ -1201,7 +1212,24 @@ function celebrate(tt,tx){
   if(alive&&document.body.contains(c))requestAnimationFrame(f)})(t0);
 }
 function openTask(id){
- const t=T.find(x=>x.id===id);edT={...t,sub:t.sub.map(x=>({...x}))};drawTask()}
+ const t=T.find(x=>x.id===id);edT={...t,sub:t.sub.map(x=>({...x})),grp:(t.grp||[]).map(x=>({...x}))};ov.innerHTML='';drawTask()}
+/* Podúlohy: t.sub je jeden zoznam, x.g je id skupiny z t.grp (bez g = mimo skupín) */
+const subOf=id=>edT.sub.map((x,i)=>({x,i})).filter(({x})=>id?x.g===id:!edT.grp.some(g=>g.id===x.g));
+const subCnt=l=>l.length?`${l.filter(({x})=>x.d).length}/${l.length}`:'';
+const subList=l=>`<ul class="subl">${l.map(({x,i})=>`<li><label class="chk"><input type="checkbox" data-sub="${i}"${x.d?' checked':''}> <span class="${x.d?'sdone':''}">${esc(x.t)}</span></label><button type="button" class="sgx" data-subx="${i}" aria-label="Odstrániť podúlohu">×</button></li>`).join('')}</ul>`;
+function subHtml(){const all=subCnt(edT.sub.map(x=>({x})));
+ return `<span>Podúlohy ${all?`(${all})`:''}</span>
+  ${subList(subOf(0))}
+  <div class="subadd"><input data-suba="0" placeholder="Pridať podúlohu a stlačiť Enter" aria-label="Nová podúloha"><button type="button" class="btns" data-tpl>Šablóna: hypotéka</button></div>
+  ${edT.grp.map(g=>{const l=subOf(g.id);return `<div class="subg"><div class="sgh"><input data-gn="${g.id}" value="${esc(g.n)}" placeholder="Názov skupiny" aria-label="Názov skupiny"><span class="cnt">${subCnt(l)}</span><button type="button" class="sgx" data-gx="${g.id}" aria-label="Odstrániť skupinu">×</button></div>
+   ${subList(l)}
+   <div class="subadd"><input data-suba="${g.id}" placeholder="Pridať úlohu a stlačiť Enter" aria-label="Nová úloha v skupine"></div></div>`}).join('')}
+  <button type="button" class="subnew" data-gadd>+ Pridať skupinu podúloh</button>`}
+/* prekreslí len podúlohy, rozpísaný text v poliach ostane */
+function drawSub(focus){const w=document.getElementById('t-subs'),dr={};w.querySelectorAll('[data-suba]').forEach(i=>dr[i.dataset.suba]=i.value);
+ w.innerHTML=subHtml();w.querySelectorAll('[data-suba]').forEach(i=>i.value=dr[i.dataset.suba]||'');
+ if(focus)w.querySelector(focus)?.focus()}
+function addSub(inp){const v=inp.value.trim(),g=+inp.dataset.suba;inp.value='';if(v)edT.sub.push(g?{t:v,d:false,g}:{t:v,d:false});return !!v}
 function drawTask(){const t=edT;
  ov.innerHTML=`<form class="dlg tdlg" id="ft" role="dialog" aria-modal="true" aria-label="Detail úlohy" novalidate>
  <div class="dh"><label class="tdone"><input type="checkbox" id="t-done"${t.done?' checked':''}> ${t.done?'Splnené':'Označiť ako splnené'}</label><button type="button" class="dx" data-cl aria-label="Zavrieť">×</button></div>
@@ -1212,9 +1240,7 @@ function drawTask(){const t=edT;
  <div class="ff"><span>Typ produktu</span><input type="hidden" id="t-typ" value="${esc(t.typ||'')}"><div class="tpd"><button type="button" class="tpb" data-tpb aria-haspopup="listbox">${typLab(t.typ)}<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="tpl" role="listbox" hidden><button type="button" data-tpv="">${typLab('')}</button>${KAT.filter(k=>k.on).map(k=>`<button type="button" data-tpv="${esc(k.n)}"${k.n===t.typ?' aria-selected="true"':''}>${typLab(k.n)}</button>`).join('')}</div></div></div>
  <label class="ff"><span>Opakovanie</span><select id="t-rep">${['Neopakuje sa','Každý týždeň','Každý mesiac','Každý rok'].map(x=>`<option${x===t.rep?' selected':''}>${x}</option>`).join('')}</select></label></div>
  <label class="ff"><span>Popis</span><textarea id="t-d" rows="3" placeholder="Detaily, čísla, kontakty…">${esc(t.desc)}</textarea></label>
- <div class="ff"><span>Podúlohy ${t.sub.length?`(${t.sub.filter(x=>x.d).length}/${t.sub.length})`:''}</span>
-  <ul class="subl">${t.sub.map((x,i)=>`<li><label class="chk"><input type="checkbox" data-sub="${i}"${x.d?' checked':''}> <span class="${x.d?'sdone':''}">${esc(x.t)}</span></label><button type="button" class="sgx" data-subx="${i}" aria-label="Odstrániť podúlohu">×</button></li>`).join('')}</ul>
-  <div class="subadd"><input id="t-sub" placeholder="Pridať podúlohu a stlačiť Enter"><button type="button" class="btns" data-tpl>Šablóna: hypotéka</button></div></div>
+ <div class="ff" id="t-subs">${subHtml()}</div>
  ${t.kl&&A.some(a=>a.k===t.kl)?`<div class="kpan">${karta(t.kl)}</div>`:''}
  <div class="fa"><button type="button" class="del" data-tdel>Odstrániť úlohu</button><span></span><button type="button" class="btns" data-cl>Zrušiť</button><button type="submit" class="btnp">Uložiť</button></div></form>`;
  ov.hidden=false;
@@ -1236,12 +1262,21 @@ const initTodo=()=>{
   const tpv=e.target.closest('[data-tpv]');if(tpv){ov.querySelector('#t-typ').value=tpv.dataset.tpv;ov.querySelector('.tpb').innerHTML=typLab(tpv.dataset.tpv)+'<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';ov.querySelectorAll('[data-tpv]').forEach(b=>b.toggleAttribute('aria-selected',b===tpv));ov.querySelector('.tpl').hidden=true;return}
   if(!e.target.closest('.tpd')){const l=ov.querySelector('.tpl');if(l)l.hidden=true}
   const pb=e.target.closest('[data-tpr]');if(pb){grab();edT.pr=pb.dataset.tpr;drawTask();return}
-  const sx=e.target.closest('[data-subx]');if(sx){grab();edT.sub.splice(+sx.dataset.subx,1);drawTask();return}
-  if(e.target.closest('[data-tpl]')){grab();['Analýza a protokol','Podklady od klienta','Znalecký posudok','Podanie žiadosti','Schválenie a podpis','Čerpanie'].forEach(x=>{if(!edT.sub.some(s=>s.t===x))edT.sub.push({t:x,d:false})});drawTask();return}
+  const sx=e.target.closest('[data-subx]');if(sx){edT.sub.splice(+sx.dataset.subx,1);drawSub();return}
+  if(e.target.closest('[data-tpl]')){['Analýza a protokol','Podklady od klienta','Znalecký posudok','Podanie žiadosti','Schválenie a podpis','Čerpanie'].forEach(x=>{if(!subOf(0).some(s=>s.x.t===x))edT.sub.push({t:x,d:false})});drawSub();return}
+  if(e.target.closest('[data-gadd]')){const id=edT.grp.reduce((m,g)=>Math.max(m,g.id),0)+1;edT.grp.push({id,n:''});drawSub(`[data-gn="${id}"]`);return}
+  const gx=e.target.closest('[data-gx]');if(gx){const id=+gx.dataset.gx;if(subOf(id).length&&!gx.dataset.sure){gx.dataset.sure=1;gx.classList.add('sure');gx.textContent='Odstrániť aj s úlohami?';return}
+   edT.sub=edT.sub.filter(x=>x.g!==id);edT.grp=edT.grp.filter(g=>g.id!==id);drawSub();return}
   const d=e.target.closest('[data-tdel]');if(d){if(d.dataset.sure){T.splice(T.findIndex(x=>x.id===edT.id),1);ov.hidden=true;render()}else{d.dataset.sure=1;d.textContent='Naozaj odstrániť?'}}});
- ov.addEventListener('change',e=>{if(!document.getElementById('ft'))return;const sb=e.target.closest('[data-sub]');if(sb){grab();edT.sub[+sb.dataset.sub].d=sb.checked;drawTask()}if(e.target.id==='t-done'){grab();drawTask()}});
- ov.addEventListener('keydown',e=>{if(e.target.id==='t-sub'&&e.key==='Enter'){e.preventDefault();const v=e.target.value.trim();if(v){grab();edT.sub.push({t:v,d:false});drawTask();document.getElementById('t-sub').focus()}}});
- ov.addEventListener('submit',e=>{if(e.target.id!=='ft')return;e.preventDefault();grab();if(!edT.t.trim())return;const i=T.findIndex(x=>x.id===edT.id),was=T[i].done;T[i]=edT;ov.hidden=true;render();if(edT.done&&!was)checkAll()});
+ ov.addEventListener('change',e=>{if(!document.getElementById('ft'))return;const sb=e.target.closest('[data-sub]');if(sb){edT.sub[+sb.dataset.sub].d=sb.checked;drawSub(`[data-sub="${sb.dataset.sub}"]`)}if(e.target.id==='t-done'){grab();drawTask()}});
+ ov.addEventListener('input',e=>{const n=e.target.dataset.gn;if(n)edT.grp.find(g=>g.id===+n).n=e.target.value});
+ ov.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const {suba,gn}=e.target.dataset;
+  if(suba){e.preventDefault();if(addSub(e.target))drawSub(`[data-suba="${suba}"]`)}
+  else if(gn){e.preventDefault();ov.querySelector(`[data-suba="${gn}"]`).focus()}});
+ ov.addEventListener('submit',e=>{if(e.target.id!=='ft')return;e.preventDefault();grab();if(!edT.t.trim())return;
+  ov.querySelectorAll('[data-suba]').forEach(addSub);
+  edT.grp=edT.grp.filter(g=>g.n.trim()||subOf(g.id).length);edT.grp.forEach((g,k)=>g.n=g.n.trim()||`Skupina ${k+1}`);if(!edT.grp.length)delete edT.grp;
+  const i=T.findIndex(x=>x.id===edT.id),was=T[i].done;T[i]=edT;ov.hidden=true;render();if(edT.done&&!was)checkAll()});
  main.addEventListener('dragstart',e=>{const c=e.target.closest('.tc');if(!c)return;dragId=+c.dataset.tid;c.classList.add('drag');trashShow(T.find(x=>x.id===dragId));e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',c.dataset.tid)}catch(_){}});
  main.addEventListener('dragend',()=>{dragId=null;trashHide();document.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'));document.getElementById('ph')?.remove()});
  main.addEventListener('dragover',e=>{const l=e.target.closest('.tl');if(!l||dragId==null)return;e.preventDefault();l.classList.add('over');
