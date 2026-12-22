@@ -313,7 +313,7 @@ html,body{min-height:100%}
 .sync i{width:8px;height:8px;border-radius:50%;background:#c3c9d4;flex:none}
 .sync.ok i{background:#22a55a}.sync.busy i{background:#f5a524}.sync.warn i{background:#ef4444}
 .sync button{all:unset;cursor:pointer;color:var(--g);font-weight:600}
-.toastx{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#15171c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100vw - 32px)}
+.toastx{pointer-events:none;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#15171c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100vw - 32px)}
 .banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff1d9;color:#5c3d00;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 .banner span{flex:1 1 16em}
 .banner button{all:unset;cursor:pointer;font-weight:600;font-size:13.5px;color:#8a5a00;padding:4px 8px;border-radius:8px}
@@ -1403,14 +1403,15 @@ function drawTask(){const t=edT;
 function grab(){const g=id=>document.getElementById(id);if(!g('t-t'))return;Object.assign(edT,{t:g('t-t').value,due:g('t-due').value,kl:g('t-kl').value.trim(),typ:g('t-typ').value,rep:g('t-rep').value,desc:g('t-d').value,done:g('t-done').checked})}
 const TRASH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>';
 const trash=document.createElement('div');trash.id='trash';trash.innerHTML=TRASH_SVG+'<span></span>';document.body.appendChild(trash);
-const utoast=document.createElement('div');utoast.id='utoast';utoast.hidden=true;document.body.appendChild(utoast);let undoT=null,undoTimer=0;
-function trashShow(t){if(!t)return;trash.className='on'+(t.done?' ok':' no');trash.querySelector('span').textContent=t.done?'Pustite sem na odstránenie':'Odstrániť sa dá len splnená úloha'}
-function trashHide(){trash.className=''}
+const utoast=document.createElement('div');utoast.id='utoast';utoast.hidden=true;document.body.appendChild(utoast);let undoL=[],undoTimer=0;
+function trashShow(t){if(!t)return;utoast.style.visibility='hidden';trash.className='on'+(t.done?' ok':' no');trash.querySelector('span').textContent=t.done?'Pustite sem na odstránenie':'Odstrániť sa dá len splnená úloha'}
+function trashHide(){trash.className='';utoast.style.visibility=''}
+function undoShow(){clearTimeout(undoTimer);const u=undoL[undoL.length-1];utoast.hidden=!u;if(!u)return;
+ utoast.innerHTML=`<span>Úloha „${esc(u.t.t)}“ bola odstránená.</span><button data-undot>Späť</button>`;undoTimer=setTimeout(()=>{undoL=[];undoShow()},6000)}
 trash.addEventListener('dragover',e=>{const t=T.find(x=>x.id===dragId);if(!t||!t.done)return;e.preventDefault();e.dataTransfer.dropEffect='move';trash.classList.add('hot')});
 trash.addEventListener('dragleave',()=>trash.classList.remove('hot'));
-trash.addEventListener('drop',e=>{e.preventDefault();const i=T.findIndex(x=>x.id===dragId);if(i<0||!T[i].done)return;undoT={t:T[i],i};T.splice(i,1);dragId=null;trashHide();render();
- utoast.innerHTML=`<span>Úloha „${esc(undoT.t.t)}“ bola odstránená.</span><button data-undot>Späť</button>`;utoast.hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(()=>{utoast.hidden=true;undoT=null},6000)});
-utoast.addEventListener('click',e=>{if(!e.target.closest('[data-undot]')||!undoT)return;T.splice(Math.min(undoT.i,T.length),0,undoT.t);undoT=null;utoast.hidden=true;render()});
+trash.addEventListener('drop',e=>{e.preventDefault();const i=T.findIndex(x=>x.id===dragId);if(i<0||!T[i].done)return;undoL.push({t:T[i],i});T.splice(i,1);dragId=null;trashHide();render();undoShow()});
+utoast.addEventListener('click',e=>{if(!e.target.closest('[data-undot]')||!undoL.length)return;const u=undoL.pop();T.splice(Math.min(u.i,T.length),0,u.t);undoShow();render()});
 const initTodo=()=>{
  ov.addEventListener('click',e=>{if(!document.getElementById('ft'))return;
   const tpb=e.target.closest('[data-tpb]');if(tpb){const l=ov.querySelector('.tpl');l.hidden=!l.hidden;return}
@@ -1628,12 +1629,14 @@ async function odLoad(silent){
   if(!silent)toast('Načítané z OneDrive');return true}
  catch(e){if(e.message==='login'){odLoginNeeded();return false}console.error(e);toast('OneDrive: '+e.message);return false}}
 async function odSave(force){clearTimeout(saveTimer);
+ if(saving){saveTimer=setTimeout(()=>odSave(force),300);return}
+ const sent=lastJSON;
  try{saving=true;setStatus();const h={'Content-Type':'application/json'};if(!force&&od.etag)h['If-Match']=od.etag;
   let r=await graph('PUT',odItemUrl()+':/content',JSON.stringify(data,null,1),h);
   if(r.status===412){saving=false;setStatus();
    if(confirm('Dáta na OneDrive medzitým zmenilo iné zariadenie.\n\nOK = načítať verziu z OneDrive (vaše posledné zmeny sa stratia)\nZrušiť = prepísať OneDrive vašimi zmenami')){await odLoad();return}
    saving=true;setStatus();r=await graph('PUT',odItemUrl()+':/content',JSON.stringify(data,null,1),{'Content-Type':'application/json'})}
-  if(!r.ok)throw new Error('HTTP '+r.status);const meta=await r.json();od.etag=meta.eTag;dirty=false}
+  if(!r.ok)throw new Error('HTTP '+r.status);const meta=await r.json();od.etag=meta.eTag;dirty=lastJSON!==sent}
  catch(e){if(e.message==='login'){saving=false;odLoginNeeded();return}console.error(e);toast('Uloženie na OneDrive zlyhalo: '+e.message+'. Skúsim znova pri ďalšej zmene.')}
  saving=false;setStatus()}
 function odDisconnect(){if(!confirm('Odpojiť OneDrive na tomto zariadení? Dáta na OneDrive ostanú, len sa odhlásite.'))return;
