@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Výkony – evidencia produkcie a rozpracovanosti klientov. Jeden súbor, dáta v JSON na OneDrive.
    IDEA hotová aplikácia, ktorá sa dá preklikať
@@ -720,198 +720,345 @@ html.dg .main.dg-in .yh .hc{animation:dgCell .6s both}
  html.dg .kpi b{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){html.dg *,html.dg *:before,html.dg *:after,.dgboot *{animation:none!important;transition:none!important}.dgboot .r2{stroke-dashoffset:0}}
+.tabs{display:contents}.tab .ts{display:none}
 .dgring,.dgring2{display:none}html.dg .dgring,html.dg .dgring2{display:inline}
-/* ===== SVETLÝ DIGITÁLNY (html.dg.dl) – kompromis: biele karty, tmavé menu, jemné žiary, animácie ostávajú ===== */
-html.dl{color-scheme:light;--bg:#f3f6fc;--ink:#15171c;--mut:#667089;--line:#e3e8f4;--card:#f4f6fb;--win:#ffffff;--g:#2b59ff;--soft:#eef2ff;--cy:#12b5d9;--plan:#b8c7ff;--min:#f2828f;--panel:#ffffff}
-html.dl body{background:var(--bg);color:var(--ink)}
-html.dl body:before{background:
-  radial-gradient(1000px 520px at 80% -10%,rgba(43,89,255,.10),transparent 60%),
-  radial-gradient(700px 480px at 0% 105%,rgba(18,181,217,.07),transparent 60%),
-  linear-gradient(rgba(43,89,255,.035) 1px,transparent 1px) 0 0/44px 44px,
-  linear-gradient(90deg,rgba(43,89,255,.035) 1px,transparent 1px) 0 0/44px 44px,
-  #f3f6fc}
-html.dl h1,html.dl h2,html.dl h3,html.dl .brand,html.dl .mh h2,html.dl .box h3,html.dl .acc .att b,html.dl .tch2,html.dl .yqh b,html.dl .rtabs button,html.dl .sw button,html.dl .mname,html.dl .perw select,html.dl .mh small{font-family:var(--ff),sans-serif;letter-spacing:-.02em}
+/* ===== SVETLÝ (html.dl) – predvolený. Biela, nočná modrá, kobalt, zlato len pre peniaze. Bez zelenej.
+   Motív: tri stĺpce z loga = tri mesiace kvartálu. Nezávisí od tmavého vzhľadu (html.dg), stavia priamo na základných štýloch. ===== */
+html.dl{--bg:#f3f5fa;--ink:#10162b;--mut:#5c6681;--line:#e5e9f2;--card:#f5f7fb;--win:#fff;--g:#2b59ff;--soft:#edf1ff;--plan:#bccaff;--min:#f2828f;--night:#10162b;--gold:#f5c542;--sw:264px;--r:22px;
+ --lift:0 0 0 1px rgba(16,22,43,.05),0 1px 2px rgba(16,22,43,.05),0 12px 28px -18px rgba(16,22,43,.22);--ease:cubic-bezier(.2,.8,.2,1)}
+html.dl body{background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 html.dl ::selection{background:rgba(43,89,255,.2)}
-html.dl :focus-visible{outline-color:var(--g)!important}
-/* menu ostáva tmavé */
-html.dl .side{background:linear-gradient(180deg,#1b1e27,#262b3a)}
-html.dl .side:after{background:linear-gradient(180deg,transparent,rgba(65,226,255,.45) 30%,rgba(70,115,255,.35) 70%,transparent)}
-html.dl .tab{font-family:var(--ff)}
-html.dl .tab[aria-selected=true] svg{color:#fff;filter:none}
-html.dl .dg-ind{background:#2b59ff;box-shadow:0 6px 18px rgba(43,89,255,.4)}
-html.dl .dg-ind:before{background:#41e2ff;box-shadow:0 0 8px #41e2ff}
-html.dl .sync.ok i{background:#41e2ff}
+html.dl :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+html.dl .side :focus-visible{outline-color:#fff}
+html.dl :is(small,span){word-spacing:.04em}
+html.dl :is(.kpi b,.pt,.pb .row b,.yqv){word-spacing:.09em}
+@media(min-width:861px){
+ html.dl .win{grid-template-columns:var(--sw) minmax(0,1fr);background:linear-gradient(var(--night),var(--night)) left top/var(--sw) 100% no-repeat}
+ html.dl .side{padding:28px 16px 16px;gap:2px}
+ html.dl .main{padding:32px clamp(24px,2.8vw,40px) 48px}
+}
+/* menu */
+html.dl .side{background:var(--night);position:sticky}
+html.dl .brand{white-space:nowrap;padding:0 10px 26px;font-size:16px;font-weight:700;gap:12px}
+html.dl .bl{width:38px;height:38px;border-radius:11px;box-shadow:none}
+html.dl .perw{padding:0 0 18px}
+html.dl .perw span{padding-left:12px;color:#8e98b5}
+html.dl .perw select{background-color:#1b2340;border-color:#2b3558;border-radius:12px;padding:11px 30px 11px 12px;font-weight:600}
+html.dl .perw select:hover{border-color:#4a5788}
+html.dl .tab{position:relative;z-index:1;padding:12px;border-radius:12px;font-size:14.5px;white-space:nowrap;color:#a9b2cb;transition:color .2s}
+html.dl .tab:hover{background:none;color:#fff}
+html.dl .tab[aria-selected=true]{background:none;box-shadow:none;color:#fff;font-weight:600}
+html.dl .tab svg{width:20px;height:20px}
+html.dl .dg-ind{position:absolute;left:0;top:0;border-radius:12px;background:var(--g);pointer-events:none;transition:transform .4s var(--ease),width .4s,height .4s}
+html.dl .sync{padding:14px 12px 4px;border-top-color:#232c4b;color:#8e98b5}
+html.dl .sync.ok{color:#c8d3ff}
+html.dl .sync.ok i{background:#7f9bff}
+html.dl .sync button{color:#a9bbff}
 /* nadpisy */
-html.dl .mh h2{font-weight:700;letter-spacing:-.03em;text-shadow:none;color:var(--ink)}
-html.dl .hi2{background:#2b59ff;border:0;box-shadow:0 8px 20px rgba(43,89,255,.3)}
-html.dl .hi2 svg{stroke:#fff;filter:none}
-html.dl .hi2:after{background:linear-gradient(180deg,transparent,rgba(255,255,255,.35),transparent)}
-/* panely */
-html.dl .box,html.dl .kpi,html.dl .pb,html.dl .tsb,html.dl .yqc,html.dl .tcol,html.dl .acc,html.dl .tsum div{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(30,50,120,.07)}
-html.dl .box:before,html.dl .kpi:before,html.dl .pb:before,html.dl .tsb:before,html.dl .yqc:before,html.dl .tcol:before,html.dl .acc:before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(43,89,255,.7),rgba(18,181,217,.25) 45%,transparent 70%)}
-html.dl .tcol{background:#f8f9fd}
-/* KPI */
-html.dl .kpi b{color:var(--ink);text-shadow:none}
-html.dl .kpi.hi{background:linear-gradient(125deg,#2b59ff 0%,#4a74ff 55%,#3b4fe0 100%) padding-box,conic-gradient(from var(--ang),rgba(255,255,255,0) 0deg,rgba(255,255,255,.95) 60deg,rgba(120,220,255,.5) 120deg,rgba(43,89,255,.4) 240deg,rgba(255,255,255,0) 360deg) border-box;box-shadow:0 14px 36px rgba(43,89,255,.35)}
-html.dl .kpi.hi b{color:#fff;text-shadow:0 0 16px rgba(255,255,255,.35)}
-html.dl .kpi.hi span{color:#e3eaff}
-html.dl .kpi.hi:after,html.dl .kpi.money:after{display:none}
-html.dl .kpi.money{background:linear-gradient(135deg,#3d4660,#5a6582);border-color:transparent;color:#fff}
-html.dl .kpi.money b{color:#fff;text-shadow:0 0 16px rgba(245,197,66,.35)}
-html.dl .kpi.money span{color:#fff;opacity:.75}
-html.dl .kpi.hi .mm u{background:linear-gradient(90deg,#9ff0ff,#fff);box-shadow:0 0 8px rgba(255,255,255,.7)}
-html.dl .kpi.hi .mm i,html.dl .kpi.money .mm i{background:rgba(255,255,255,.22)}
-html.dl .gbar{background:#e6ebfb}
-html.dl .gbar i{background:linear-gradient(90deg,#2b59ff,#12b5d9);box-shadow:0 0 8px rgba(43,89,255,.35)}
-html.dl .kpi.goal b{color:#2b59ff;text-shadow:none}
-html.dl .kpi.goal.met b{color:#2b59ff}
-/* budík */
-html.dl .dgg .tk{stroke:#c9d1e6}
-html.dl .dgg .tk.on{stroke:#2b59ff;filter:none}
-html.dl .dgg .tr{stroke:#e8ecf8}
-html.dl .dgg .ar{filter:drop-shadow(0 2px 4px rgba(43,89,255,.35))}
-html.dl .dgg .nd line{stroke:#15171c;filter:none}
-html.dl .dgg .hub{fill:#fff;stroke:#2b59ff}
-html.dl .main.dg-in .dgg .tk.on{animation-name:dgTkL}
-@keyframes dgTkL{from{stroke:#c9d1e6}}
-/* grafy */
-html.dl .legend s{box-shadow:none;border-radius:3px}
-html.dl .bt{background:#f1f4fb}
-html.dl .bt i{box-shadow:0 2px 8px color-mix(in srgb,var(--bc,#2b59ff) 35%,transparent)}
-html.dl .bt i:after{box-shadow:0 0 6px rgba(255,255,255,.9)}
-html.dl .mname{color:var(--ink)}
-html.dl .pie circle[stroke-dasharray]{filter:none}
-html.dl .pt{fill:var(--ink)}
-html.dl .dgring{stroke:#c9d1e6}
-html.dl .dgring2{stroke:rgba(43,89,255,.55)}
-html.dl .pl s{box-shadow:none;border-radius:3px}
-/* prepínače a tlačidlá */
-html.dl .sw{background:#fff;border-color:var(--line)}
-html.dl .sw i{background:#2b59ff;box-shadow:0 2px 10px rgba(43,89,255,.35)}
-html.dl .seg{background:#eef1f8}
-html.dl .seg button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(16,24,40,.06);color:var(--ink)}
-html.dl .btnp{background:linear-gradient(180deg,#3f6bff,#2b59ff);box-shadow:0 6px 18px rgba(43,89,255,.35)}
-html.dl .btnp:hover{box-shadow:0 8px 24px rgba(43,89,255,.5)}
-html.dl .btns:hover{background:var(--card)}
-html.dl .btn,html.dl .toast button{color:#2b59ff}html.dl .btn{border-color:#2b59ff}
-html.dl .toast button:hover,html.dl .btn:hover{background:#fff}
-html.dl .toast{background:var(--soft);border-color:#d6defc}
-html.dl .banner{background:#fff1d9;color:#5c3d00;border-color:#f6dcae}
-html.dl .banner button{color:#8a5a00}html.dl .banner button:hover{background:#fff}
-html.dl .del{color:#a8321f}html.dl .del:hover{background:#ffe4e0}
-html.dl .ferr{background:#ffe4e0;color:#a8321f}
+html.dl .mh{align-items:center;margin-bottom:22px}
+html.dl .mh h2{font-size:32px;font-weight:800;letter-spacing:-.035em;gap:14px;text-wrap:balance}
+html.dl .mh small{font-size:14px}
+html.dl .hi2{width:46px;height:46px;border-radius:14px;box-shadow:none}
+html.dl .hi2 svg{width:24px;height:24px}
+/* plochy */
+html.dl :is(.box,.kpi,.pb,.tsb,.yqc,.acc){background:var(--win);border:0;border-radius:var(--r);box-shadow:var(--lift)}
+html.dl .box{padding:24px 26px}
+html.dl .box h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
+html.dl .grid2{align-items:stretch;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+/* hlavné karty */
+html.dl .kpis{gap:16px;margin-bottom:16px}
+html.dl .kpi{padding:24px 26px;position:relative}
+html.dl .kpi b{font-size:clamp(30px,2.7vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+html.dl .kpi b small{font-size:.5em;font-weight:700;letter-spacing:-.01em;opacity:.75}
+html.dl .kpi span{font-size:14px;line-height:1.45;margin-top:6px}
+html.dl .kpi.hi{background:var(--g);animation:none;box-shadow:0 18px 34px -20px rgba(43,89,255,.75)}
+html.dl .kpi.hi span{opacity:1;color:#dfe7ff}
+html.dl .kpi.money{background:var(--night);box-shadow:0 18px 34px -20px rgba(16,22,43,.7)}
+html.dl .kpi.money span{opacity:1;color:#b3bcd6}
+html.dl .kpi.money b{padding-right:52px}
+html.dl .coin{top:22px;right:22px;width:40px;height:40px;font-weight:800;color:#5e4200;background:linear-gradient(145deg,#ffe28a,#f0b92e);box-shadow:inset 0 0 0 2px #ffeeb5,inset 0 0 0 3.5px rgba(150,105,0,.28)}
+html.dl .kpi .mm{margin-top:18px!important}
+html.dl .kpi .mm em{font-size:12px!important;opacity:1!important;color:#b3bcd6}
+html.dl .kpi .mm i{height:6px!important;background:rgba(255,255,255,.16)!important}
+html.dl .kpi .mm small{font-size:12.5px!important;font-weight:600}
+html.dl .kpi .mm.one em{display:none}
+html.dl .kpi.hi .mm i{background:rgba(255,255,255,.24)!important}
+html.dl .gbar{height:8px;background:#e6ebfa;margin-top:14px}
+@media(min-width:1181px){html.dl .kpis.ovk{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.12fr)}}
+html.dl .ovk .kpi{min-height:216px;display:flex;flex-direction:column}
+html.dl .ovk .kpi .mm{margin-top:auto!important}
+html.dl .ovk .kpi.hi{flex-direction:row;gap:28px;align-items:stretch}
+html.dl .kh{flex:1;display:flex;flex-direction:column}
+html.dl .ovk .kpi.hi b{font-size:clamp(42px,4.1vw,58px);line-height:1}
+/* tri stĺpce kvartálu */
+html.dl .qcs{position:relative;flex:none;width:176px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-right:30px}
+html.dl .qc{display:flex;flex-direction:column;gap:7px;align-items:center}
+html.dl .qt{position:relative;flex:1;width:100%;min-height:120px}
+html.dl .qt i,html.dl .qt u{position:absolute;left:0;right:0;bottom:0;border-radius:9px;transform-origin:50% 100%}
+html.dl .qt i{background:rgba(255,255,255,.17)}
+html.dl .qt u{background:rgba(255,255,255,.55)}
+html.dl .qc.cur u{background:#fff}
+html.dl .qc em{font-style:normal;font-size:12px;font-weight:500;color:#dfe7ff}
+html.dl .qc.cur em{color:#fff;font-weight:700}
+html.dl .qm{position:absolute;left:-6px;right:0;top:0;bottom:26px;pointer-events:none}
+html.dl .qm i{position:absolute;left:0;right:30px;border-top:1.5px dashed rgba(255,255,255,.7)}
+html.dl .qm em{position:absolute;right:0;transform:translateY(50%);font-style:normal;font-size:11px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+/* plnenie minima */
+html.dl .ovk .kpi.goal{flex-direction:row;align-items:center;gap:20px}
+html.dl .gw{position:relative;flex:none;width:148px}
+html.dl .gw svg{display:block;width:100%;height:auto;overflow:visible}
+html.dl .gw circle{fill:none;stroke-width:11;stroke-linecap:round}
+html.dl .gw .tr{stroke:#e8ecf8}
+html.dl .gw .ar{stroke:var(--g)}
+html.dl .kpi.goal .gw b{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:30px}
+html.dl .kpi.goal .gw b.lg{font-size:25px}
+html.dl .gt strong{display:block;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+html.dl .gt span{color:var(--mut)}
+/* graf Aktuálne / Plánované / Minimum */
+html.dl .cmp{display:flex;flex-direction:column}
+html.dl .cmp .legend{display:none}
+html.dl .cmp .mon{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;margin:10px 0 0}
+html.dl .cmp .mname{font-size:14px;font-weight:700}
+html.dl .brow,html.dl .axis{grid-template-columns:5.6em minmax(0,1fr) 3.6em}
+html.dl .brow .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+html.dl .bt{height:14px;border-radius:5px;background:var(--card)}
+html.dl .bt i{border-radius:5px}
+html.dl .cmp.one .mon{gap:16px}
+html.dl .cmp.one .brow{font-size:14px}
+html.dl .cmp.one .bt{height:clamp(34px,4vw,54px);border-radius:12px}
+html.dl .cmp.one .bt i{border-radius:12px}
+html.dl .cmp.one .brow .n{font-size:18px;font-weight:700;letter-spacing:-.03em}
+html.dl .axis{border-top:0;margin-top:12px}
+html.dl .axis em:first-child{transform:none}
+html.dl .axis em:last-child{transform:translateX(-100%)}
+/* koláč */
+html.dl .pie{grid-template-columns:184px minmax(0,1fr);gap:28px;margin-top:14px}
+html.dl .pie svg{max-width:184px;margin:0}
+html.dl .box:has(>.pie){display:flex;flex-direction:column}html.dl .box>.pie{flex:1}
+html.dl .pt.lg{font-size:28px!important}
+html.dl .pt{font-size:36px;font-weight:800;letter-spacing:-.04em}
+html.dl .ps{font-size:13px}
+html.dl .pl li{grid-template-columns:10px minmax(0,1fr) max-content 3.7em;padding:8px 0}
+html.dl .pl li:last-child{border-bottom:0}
+html.dl .pl s{width:10px;height:10px;border-radius:3px}
+html.dl .pl b{font-weight:700}
+/* prepínače, tlačidlá, polia */
+html.dl .sw:not(label){background:#e7ebf4;border:0;border-radius:13px;padding:4px}
+html.dl .sw:not(label) i{top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;box-shadow:none;transition:transform .35s var(--ease)}
+html.dl .sw3:not(label) i{width:calc((100% - 8px)/3)}
+html.dl .sw button{padding:7px 17px}
+html.dl .seg{background:#e7ebf4;border-radius:13px;padding:4px}
+html.dl .seg button{border-radius:10px;padding:6px 14px;color:var(--mut);font-weight:600;transition:color .2s}
+html.dl .seg button:hover{color:var(--ink)}
+html.dl .seg button[aria-pressed=true]{color:var(--ink);box-shadow:0 1px 3px rgba(16,22,43,.16)}
+html.dl .btnp{border-radius:12px;padding:11px 18px;transition:background .18s,transform .12s}
+html.dl .btnp:hover{filter:none;background:#1d47e0}
+html.dl .btnp:active{transform:scale(.97)}
+html.dl .btns,html.dl .btn,html.dl .del{border-radius:12px}
+html.dl .toast,html.dl .banner{border-radius:16px;padding:12px 18px}
+html.dl :is(.inp,.fld input[type=text],.djin,.tpb,.ff>input,.ff>select,.ff>textarea,.subadd input,.tbar input[type=search]){border-color:#d9dfec;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+html.dl :is(.inp:focus-within,.fld input[type=text]:focus,.djin:focus,.ff>input:focus,.ff>select:focus,.ff>textarea:focus,.subadd input:focus,.tbar input[type=search]:focus){outline:none;border-color:var(--g);box-shadow:0 0 0 4px rgba(43,89,255,.13)}
+html.dl .djin{border-radius:10px;padding:6px 8px}
 /* tabuľky */
-html.dl th{color:var(--mut);border-bottom-color:var(--line)}
-html.dl td.n{font-family:var(--ff);font-weight:500;font-size:14px}
-html.dl .sum td{font-family:var(--ff);color:var(--ink)}
-html.dl .plt tbody tr:hover td,html.dl .rt tbody tr:hover td{background:#f5f7fe}
-html.dl .plt tbody tr:hover td:first-child,html.dl .rt tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 #2b59ff}
-html.dl .cl:hover{color:#2b59ff;border-bottom-color:#2b59ff}
-html.dl .nt{background:var(--card)}
-html.dl .moved{color:#8a5a00}
-html.dl .pi{background:color-mix(in srgb,var(--c) 11%,#fff);box-shadow:none}
-html.dl .djin{background:#fff;font-family:var(--ff)}
-html.dl .mvb:hover{color:#2b59ff;border-color:#2b59ff;background:var(--soft);box-shadow:none}
-/* stavy */
-html.dl .stav{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E")}
-html.dl .s-k{background-color:#ffe4e0;color:#a8321f;box-shadow:none}
-html.dl .s-a{background-color:#fff1d9;color:#8a5a00;box-shadow:none}
-html.dl .s-p{background-color:#e8eeff;color:#1f45d6;box-shadow:none}
-html.dl .s-s{background-color:#f0eaff;color:#6236c9;box-shadow:none}
-html.dl .s-d{background-color:#d9f3fb;color:#0b6f8c;box-shadow:inset 0 0 0 1px #a8e4f4}
-html.dl .stav option,html.dl select option,html.dl .ff>select option{background:#fff;color:#15171c}
-html.dl .ok{color:#0b8fb3;text-shadow:none}
-html.dl .prp.pv{background:#ffe9e7;color:#b42318}html.dl .prp.pv i{box-shadow:none}
-html.dl .prp.ps{background:#fff4e0;color:#a15c00}html.dl .prp.ps i{box-shadow:none}
-html.dl .prp.pn{background:#f0f2f6;color:#5b6170}
+html.dl .scroll:has(>.plt){background:var(--win);border-radius:var(--r);box-shadow:var(--lift);padding:10px 14px 0}
+html.dl th{font-size:13px;font-weight:600;padding:12px 10px}
+html.dl td{padding:11px 10px;border-bottom-color:#edf0f6}
+html.dl td.n{font-weight:600}
+html.dl .plt tbody tr,html.dl .rt tbody tr{transition:background .15s}
+html.dl .plt tbody tr[data-ai]:hover td,html.dl .rt tbody tr[data-red]:hover td{background:#f5f7fd}
+html.dl :is(.plt,.rt) td:first-child{border-radius:12px 0 0 12px}
+html.dl :is(.plt,.rt) td:last-child{border-radius:0 12px 12px 0}
+html.dl .rt tbody tr:last-child td{border-bottom:0}
+html.dl .rt b{font-weight:600}
+html.dl .cl{font-weight:600;border-bottom:0;font-size:14.5px}
+html.dl .cl:hover{color:var(--g)}
+html.dl .plt .sum td{font-size:15px;font-weight:800;padding-block:16px}
+html.dl .pi{width:32px;height:32px;border-radius:10px}
+html.dl .pi svg{width:18px;height:18px}
+html.dl .tchp .pi{width:18px;height:18px;border-radius:5px}html.dl .tchp .pi svg{width:12px;height:12px}
+html.dl .mvb{border-color:transparent}
+html.dl .plt tr:hover .mvb{border-color:#d9dfec}
+html.dl .mvb:hover{border-color:var(--g)!important}
+html.dl .stav{padding:9px 30px 9px 14px;border-radius:10px;font-size:13.5px}
+html.dl .stav:hover{filter:saturate(1.25) brightness(.985)}
+html.dl .pill,html.dl .prp{border-radius:8px;padding:4px 10px}
+html.dl .s-d{background-color:#d6f1fa;color:#0a627c}
+html.dl .ok{color:var(--g)}
 /* plán mesiaca */
-html.dl .pb .row b,html.dl .pb .op b{color:var(--ink)}
-html.dl .pb .row .r b{color:#2b59ff;text-shadow:none}
-html.dl .pb .pc{background:#eef2ff;color:#2b59ff;box-shadow:none}
-html.dl .pb .trk{background:#eef2ff;box-shadow:none}
-html.dl .pb .trk u{background:linear-gradient(90deg,#2b59ff,#5b7fff 60%,#12b5d9);box-shadow:0 4px 12px rgba(43,89,255,.35)}
-html.dl .pb .trk .mn{background:#15171c;box-shadow:none}html.dl .pb .trk .mn:after{color:#15171c}
-html.dl .pb .trk .pm{background:#9aa6c4}
-html.dl .pb .op .ic{background:#fff6e5;color:#e08a00;box-shadow:none}
+html.dl .pb{padding:28px 30px;margin-bottom:16px;gap:36px}
+html.dl .pb .row{align-items:flex-end;gap:44px}
+html.dl .pb .row span{font-size:14px;margin-bottom:4px}
+html.dl .pb .row b{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+html.dl .pb .pc{border-radius:10px;padding:8px 14px;background:var(--soft)}
+html.dl .pb .trk{height:24px;border-radius:9px;background:#e9edf8;margin:38px 0 26px}
+html.dl .pb .trk u{border-radius:9px;background:var(--g)}
+html.dl .pb .trk u:after{animation-iteration-count:2}
+html.dl .pb .trk .mn{background:var(--ink)}
+html.dl .pb .trk .mn:after,html.dl .pb .trk .pm:after{font-size:12.5px;color:var(--ink)}
+html.dl .pb .trk .mn:after{top:-24px}html.dl .pb .trk .pm:after{top:36px;color:var(--mut)}
+html.dl .pb .op{padding-left:36px}
+html.dl .pb .op b{font-size:42px;font-weight:800;letter-spacing:-.04em}
+html.dl .pb .op span{font-size:14px;line-height:1.4;display:block;margin-top:4px}
 /* to do */
-html.dl .tsb .ring{background:conic-gradient(#2b59ff,#12b5d9 calc(var(--p)*1%),#eef2ff 0);filter:none}
-html.dl .tsb .ring:before{background:#fff;box-shadow:none}
-html.dl .tsb .ring b{color:var(--ink)}
-html.dl .tsb .st>div{background:var(--card);box-shadow:none}
-html.dl .tsb .s1 .ic{background:#eef2ff;color:#2b59ff}
-html.dl .tsb .s2 .ic{background:#fff6e5;color:#e08a00}
-html.dl .tsb .s3{background:#fff1ef!important;box-shadow:none!important}
-html.dl .tsb .s3 .ic{background:#ffdcd6;color:#d6412a}html.dl .tsb .s3 b{color:#d6412a}
-html.dl .tsb .s3.z{background:var(--card)!important}html.dl .tsb .s3.z .ic{background:#eceef3;color:var(--mut)}html.dl .tsb .s3.z b{color:var(--ink)}
-html.dl .tch2 .cnt{background:#fff;color:var(--mut)}
-html.dl .tc{background:#fff;border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
-html.dl .tc:hover{box-shadow:0 8px 20px rgba(30,50,120,.1),0 0 0 1px #c7d3ff}
-html.dl .tck{border-color:#c3c9d4}
-html.dl .tc.done .tck{background:#12b5d9;border-color:#12b5d9;box-shadow:none}html.dl .tc.done .tck svg{stroke:#fff}
-html.dl .tc.done{background:transparent}
-html.dl .tch{background:var(--card);color:var(--mut)}
-html.dl .tch.late{background:#ffe4e0;color:#a8321f}html.dl .tch.today{background:#e8eeff;color:#1f45d6}
-html.dl .tl.over{background:var(--soft)}
-html.dl .tempty{border-color:var(--line)}
-html.dl .tadd input:focus{background:#fff;box-shadow:0 0 0 1px #2b59ff}
-html.dl .tbar input[type=search]{background:#fff}
-html.dl #trash{background:#fff;border-color:#cbd2e0}
+html.dl .tsb{padding:24px 28px;margin-bottom:16px}
+html.dl .tsb h4{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+html.dl .tsb .st>div{padding:16px 18px;border-radius:16px}
+html.dl .tsb .st b,html.dl .tsb .ring b{font-weight:800;letter-spacing:-.04em}
+html.dl .tsb .ring{background:conic-gradient(var(--g) calc(var(--p)*1%),#e8ecf8 0)}
+html.dl .tsb .ring:before{inset:13px}
+html.dl .tcol{background:#e9edf5;border-radius:var(--r);padding:16px 12px 10px}
+html.dl .tch2{font-size:15.5px;letter-spacing:-.02em;padding-bottom:12px}
+html.dl .tch2 .cnt{border-radius:8px;font-weight:600}
+html.dl .tl{gap:8px}
+html.dl .tc{border:0;border-radius:14px;padding:12px 14px 12px 12px;gap:10px;box-shadow:0 1px 2px rgba(16,22,43,.08);transition:box-shadow .2s,transform .2s var(--ease)}
+html.dl .tc:hover{box-shadow:0 12px 22px -12px rgba(16,22,43,.32);transform:translateY(-2px)}
+html.dl .tt{font-size:14.5px;font-weight:600}
+html.dl .tm{margin-top:7px;gap:6px}
+html.dl .tch{font-size:12px;padding:2px 8px}
+html.dl .tck{width:21px;height:21px;margin-top:-1px}
+html.dl .tck:hover{border-color:var(--g)}html.dl .tck:hover svg{stroke:var(--g)}
+html.dl .tc.done{background:rgba(255,255,255,.45);box-shadow:none}
+html.dl .tc.done .tck{background:var(--g);border-color:var(--g)}
+html.dl .tc.done .tck svg{stroke:#fff;opacity:1}
+html.dl .tempty{border-color:#cdd5e5}
+html.dl .tadd input{color:var(--ink)}html.dl .tadd input::placeholder{color:var(--mut);opacity:1}
+html.dl :is(.tdone input,.subl .chk input){accent-color:var(--g)}
+html.dl .tsum .alld{background:var(--g)}
 /* rozpracovanosť */
-html.dl .rtabs button{background:#fff;border-color:var(--line)}
-html.dl .rtabs button span{background:var(--card);color:var(--mut)}
-html.dl .rtabs button[aria-pressed=true]{background:#2b59ff;color:#fff;box-shadow:0 6px 16px rgba(43,89,255,.3)}
-html.dl .rtabs button[aria-pressed=true] span{background:rgba(255,255,255,.22);color:#fff}
-html.dl .k3s:after{box-shadow:none}
-html.dl .k3s .rsh h3{color:var(--c);text-shadow:none}
-html.dl .k3{background:var(--c);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
-html.dl .k3 svg{stroke:#fff}
+html.dl .rtabs{margin-bottom:18px;gap:6px}
+html.dl .rtabs button{border:0;border-radius:12px;padding:10px 15px;font-weight:600;transition:background .2s,color .2s}
+html.dl .rtabs button:hover{background:#e7ebf4}
+html.dl .rtabs button span{background:#e2e7f2;border-radius:7px;font-weight:600}
+html.dl .rtabs button[aria-pressed=true]{background:var(--ink)}
+html.dl .rtabs button[aria-pressed=true] span{background:rgba(255,255,255,.18)}
+html.dl .rsec{position:relative;overflow:hidden;padding:24px 20px 14px 26px}
+html.dl .k3s{border-left:0!important}
+html.dl .k3s:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+html.dl .k3s.s1{--c:#c47400}
+html.dl .rsh{margin-bottom:12px}
+html.dl .k3{width:44px;height:44px;border-radius:13px}
+html.dl .rsh h3{font-size:18px}
+html.dl .rsh .btnp{background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c);padding:9px 15px}
+html.dl .rsh .btnp:hover{background:var(--c);color:#fff}
 /* ročný prehľad */
-html.dl .yqc.off{background:transparent}
-html.dl .yqc.met{border-color:#9fdcf0;box-shadow:0 10px 30px rgba(18,181,217,.12)}
-html.dl .yqh em.ok{color:#0b8fb3}
-html.dl .ych .ax{fill:var(--mut)}
-html.dl .ych line{stroke:var(--line)}
-html.dl .ych rect[fill="var(--g)"]{filter:none}
-html.dl .ych rect[fill="var(--plan)"]{fill:#c4d0ff}
-html.dl .ych line[stroke="var(--min)"]{filter:none}
-html.dl .yh .hc{background:rgba(43,89,255,var(--a));color:var(--ink);box-shadow:none}
-html.dl .yh td.na{color:#c3c8d2}
-html.dl .yh .ydot{box-shadow:none;border-radius:3px}
-/* nastavenia */
-html.dl .acc .aic{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
-html.dl .acc[open] .aic{box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
-html.dl .acc summary:hover{background:var(--card)}
-html.dl .acc[open]{box-shadow:0 0 0 1px #d6defc,0 12px 30px rgba(30,50,120,.08)}
-html.dl .inp,html.dl .fld input[type=text]{background:#fff;border-color:var(--line)}
-/* formuláre */
-html.dl .ov{background:rgba(15,20,35,.32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-html.dl .dlg{background:#fff;border-color:var(--line);box-shadow:0 30px 80px rgba(16,24,40,.25)}
-html.dl .ff>input,html.dl .ff>select,html.dl .ff>textarea,html.dl .subadd input{background-color:#fff;border-color:var(--line)}
-html.dl .ff>select,html.dl .mv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315171c' stroke-width='1.5' opacity='.55'/%3E%3C/svg%3E")}
-html.dl .ff>input:focus,html.dl .ff>select:focus,html.dl .ff>textarea:focus,html.dl .subadd input:focus{border-color:#2b59ff;box-shadow:0 0 0 3px rgba(43,89,255,.12)}
-html.dl .dx:hover{background:var(--card)}
-html.dl .tpb{background:#fff;border-color:var(--line)}
-html.dl .tpl,html.dl .pop{background:#fff;border-color:var(--line);box-shadow:0 18px 50px rgba(16,24,40,.16)}
-html.dl .popq button{background:var(--card);font-family:var(--ff)}
-html.dl .prsel button{border-color:var(--line)}html.dl .prsel button[aria-pressed=true]{border-color:var(--ink);box-shadow:none}
-html.dl .tip{background:var(--soft);border-color:#d6defc}
-html.dl .toastx,html.dl #utoast{background:#15171c;border-color:transparent}
-/* oslava a úvod */
-html.dl .cel{background:rgba(15,20,35,.18)}
-html.dl .celc{background:#fff;border-color:#c7d3ff;box-shadow:0 30px 80px rgba(16,24,40,.25)}
-html.dl .celr{background:radial-gradient(circle at 35% 30%,#6e92ff,#2b59ff)}
-html.dl .celr svg{stroke:#fff}
-html.dl .celc b{font-family:var(--ff)}
-@keyframes dgPulseL{0%{box-shadow:0 0 0 0 rgba(43,89,255,.45)}100%{box-shadow:0 0 0 24px rgba(43,89,255,0)}}
-html.dl .celr{animation-name:dgPulseL}
-html.dl .main.dg-in:after{background:linear-gradient(180deg,transparent,rgba(43,89,255,.06) 70%,rgba(43,89,255,.45) 99%,transparent)}
-html.dl .dgboot{background:radial-gradient(800px 500px at 50% 45%,rgba(43,89,255,.12),transparent 70%),#f3f6fc}
-html.dl .dgboot b{color:#15171c;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;text-shadow:none}
-html.dl .dgboot small{color:#667089;font-family:"Plus Jakarta Sans",sans-serif}
-html.dl .dgboot .r1{stroke:rgba(43,89,255,.3)}
-html.dl .dgboot .r2{stroke:#2b59ff;filter:none}
-html.dl .dgboot .ln{background:#e3e8f4}
-@media(max-width:860px){html.dl .side{background:#1b1e27}}
+html.dl .yq{gap:16px;margin-bottom:16px}
+html.dl .yqc{padding:20px 22px}
+html.dl .yqc.off{background:#e9edf5;box-shadow:none}
+html.dl .yqc.met{background:var(--win);box-shadow:inset 0 0 0 2px var(--g)}
+html.dl .yqh b{font-size:17px;font-weight:700}
+html.dl .yqv{font-size:32px;font-weight:800;letter-spacing:-.04em}
+html.dl .yqv small{letter-spacing:0}
+html.dl .kpis:not(.ovk) .goal b{font-variant-numeric:normal}
+html.dl .yqs{font-size:13px;margin-top:6px}
+html.dl .ystack{gap:16px}
+html.dl .ych .ax{font-size:12px;font-weight:500}
+html.dl .yh .hc{min-width:52px;padding:5px 10px;border-radius:9px;font-weight:600}
+html.dl .yh .hc.hs{color:#fff}
+/* nastavenia, okná */
+html.dl .acc summary{padding:18px 22px}
+html.dl .acc .aic{width:44px;height:44px;border-radius:13px}
+html.dl .ov{background:rgba(16,22,43,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html.dl .ov:not([hidden]) .dlg{animation:plDlg .32s var(--ease)}
+html.dl .tdlg{animation:none!important}
+@keyframes plDlg{from{opacity:0;transform:translateY(16px)}}
+html.dl .dlg{border-radius:24px;padding:28px 30px;box-shadow:0 40px 90px -20px rgba(16,22,43,.5)}
+html.dl .dh h2{font-size:24px;font-weight:800;letter-spacing:-.03em}
+html.dl .ff{margin-bottom:16px}
+html.dl .ff>span:first-child{font-weight:600;color:var(--ink)}
+html.dl .prsel button{border-radius:12px}
+html.dl .pop,html.dl .tpl{border:0;border-radius:18px;box-shadow:0 0 0 1px rgba(16,22,43,.07),0 24px 50px -12px rgba(16,22,43,.32)}
+html.dl .toastx,html.dl #utoast{background:var(--night);border-radius:14px}
+html.dl .cel{background:rgba(16,22,43,.4)}
+html.dl .celc{border-radius:26px;padding:34px 42px 28px}
+html.dl .celr{background:var(--g)}
+html.dl .celc b{font-weight:800;font-size:26px}
+html.dl .celc button{border-radius:12px;padding:11px 26px}
+/* vstup záložky: jeden pokojný nábeh a rast stĺpcov */
+html.dl .main.dg-in>*{animation:plIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes plIn{from{opacity:0;transform:translateY(12px)}}
+html.dl .main.dg-in .qt :is(i,u){animation:plUp .9s var(--ease) both .15s}
+html.dl .main.dg-in .ych rect{transform-box:fill-box;transform-origin:50% 100%;animation:plUp .8s var(--ease) both;animation-delay:calc(var(--bi,0)*35ms + .15s)}
+@keyframes plUp{from{transform:scaleY(0)}}
+html.dl .main.dg-in .tsb .ring{animation:plP 1.1s var(--ease) both}
+@keyframes plP{from{--p:0}}
+/* úvodná obrazovka: tri stĺpce loga vyrastú */
+html.dl .dgboot{background:var(--g);transition:transform .55s cubic-bezier(.7,0,.2,1),visibility .55s}
+html.dl .dgboot.out{opacity:1;transform:translateY(-100%)}
+html.dl .dgboot :is(.r,.ln){display:none}
+html.dl .dgboot .lg{height:96px}
+html.dl .dgboot .core{width:96px;height:96px;background:none;box-shadow:none;animation:none}
+html.dl .dgboot .core svg{width:96px;height:96px}
+html.dl .dgboot b{font:800 30px var(--ff),sans-serif;letter-spacing:-.035em;text-shadow:none}
+html.dl .dgboot small{font:500 15px var(--ff),sans-serif;color:#dfe7ff}
+html.dl .dgboot :is(b,small){animation-name:plIn}
+@media(max-width:1240px){html.dl .grid2:has(.pie){grid-template-columns:minmax(0,1fr)}html.dl .cmp.one .bt{height:34px}}
+@media(max-width:1380px){html.dl .ovk .kpi{padding:22px}html.dl .ovk .kpi.hi{gap:18px}html.dl .ovk .kpi.hi b{font-size:46px}html.dl .qcs{width:150px;gap:9px}html.dl .gw{width:122px}html.dl .ovk .kpi.goal{gap:16px}html.dl .kpi.goal .gw b{font-size:25px}html.dl .kpi.goal .gw b.lg{font-size:21px}html.dl .gt strong{font-size:19px}}
+@media(max-width:1180px){html.dl .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}html.dl .ovk .kpi.hi{grid-column:1/-1}}
+/* mobil: obdobie hore, záložky v lište dole */
+@media(max-width:860px){
+ html.dl .win{background:none}
+ html.dl{--r:20px;--tb:calc(64px + env(safe-area-inset-bottom,0px))}
+ html.dl .side{position:sticky;top:0;z-index:15;height:auto;flex-flow:row nowrap;align-items:center;gap:10px;overflow:visible;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+ html.dl .brand{display:flex;padding:0}html.dl .brand b{display:none}
+ html.dl .bl{width:36px;height:36px}
+ html.dl .perw{width:auto;margin:0;padding:0}html.dl .perw span{display:none}
+ html.dl .perw select{padding:8px 30px 8px 12px;font-size:16px}
+ html.dl .sync{width:auto;flex:1;margin:0;padding:0;border:0;justify-items:end;text-align:right;font-size:12px;line-height:1.3}
+ html.dl .dg-ind{display:none}
+ html.dl .tabs{position:fixed;left:0;right:0;bottom:0;z-index:16;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:var(--tb);padding:0 6px env(safe-area-inset-bottom,0px);background:#fff;box-shadow:0 -1px 0 rgba(16,22,43,.08),0 -10px 26px -14px rgba(16,22,43,.25)}
+ html.dl .tab{flex-direction:column;justify-content:center;gap:4px;padding:0;font-size:11px;font-weight:600;letter-spacing:-.02em;color:var(--mut);border-radius:14px}
+ html.dl .tab svg{width:23px;height:23px}
+ html.dl .tab:hover{color:var(--ink)}
+ html.dl .tab[aria-selected=true],html.dl .tab[aria-selected=true] svg{color:var(--g)}
+ html.dl .tab .tf{display:none}html.dl .tab .ts{display:inline}
+ html.dl :is(.sync.ok,.sync.busy) .row{white-space:nowrap}
+ html.dl .main{padding:22px 16px calc(var(--tb) + 28px)}
+ html.dl .toastx,html.dl #utoast,html.dl #trash{bottom:calc(var(--tb) + 14px)}
+}
+@media(max-width:600px){
+ html.dl .kpis{grid-template-columns:minmax(0,1fr)}
+ html.dl .kpis,html.dl .grid2,html.dl .yq,html.dl .ystack{gap:12px}
+ html.dl .mh{margin-bottom:16px;gap:12px}
+ html.dl .mhl{gap:14px}
+ html.dl .mh h2{font-size:25px;gap:11px}
+ html.dl .hi2{width:40px;height:40px;border-radius:12px}
+ html.dl .kpi{padding:20px}html.dl .ovk .kpi{min-height:0}
+ html.dl .ovk .kpi.hi{gap:16px;min-height:196px}
+ html.dl .ovk .kpi.hi b{font-size:40px}
+ html.dl .qcs{width:132px;gap:8px}
+ html.dl .ovk .kpi.money .mm{margin-top:18px!important}
+ html.dl .gw{width:124px}html.dl .kpi.goal .gw b{font-size:25px}html.dl .kpi.goal .gw b.lg{font-size:21px}
+ html.dl .box{padding:20px 18px}
+ html.dl .pie{grid-template-columns:minmax(0,1fr);gap:16px}html.dl .pie svg{margin:4px auto 0;max-width:200px}
+ html.dl .pb{padding:20px;gap:20px}html.dl .pb .row{gap:14px 26px}
+ html.dl .pb .row b,html.dl .pb .op b{font-size:32px}html.dl .pb .op{padding:18px 0 0}
+ html.dl .tsb{padding:20px}html.dl .tsb .st{gap:8px}html.dl .tsb .st>div{padding:12px}
+ html.dl .axis em:nth-child(even){display:none}
+ /* plán: riadok tabuľky ako karta, nič nepreteká do strany */
+ html.dl .scroll:has(>.plt){padding:4px 18px 0}
+ html.dl .plt,html.dl .plt tbody{display:block}html.dl .plt thead{display:none}
+ html.dl .plt tr{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid #edf0f6}
+ html.dl .plt tr:last-child{border-bottom:0}
+ html.dl .plt td{display:block;padding:0!important;border:0;border-radius:0!important;background:none!important}
+ html.dl .plt td:empty{display:none}
+ html.dl .plt td.n{grid-column:2/4;text-align:right}
+ html.dl .plt td.n:before{content:"plán ";font-weight:500;color:var(--mut)}
+ html.dl .plt td.n+td.n:before{content:"realita "}
+ html.dl .plt td:nth-child(1){grid-area:1/1}html.dl .plt td:nth-child(3){grid-area:1/2/auto/4}html.dl .plt td:nth-child(4){grid-area:2/2/auto/4}
+ html.dl .plt td:nth-child(2):not(:empty){display:block;grid-area:2/1}
+ html.dl .plt td:nth-child(5){grid-area:3/1/auto/3;margin-top:8px}html.dl .plt td:nth-child(6){grid-area:3/3;margin-top:8px}
+ html.dl .plt .empty{grid-area:1/1/auto/4!important;padding:20px 0!important}
+ html.dl .plt .mvb{width:40px;height:40px;border-color:#d9dfec}
+ html.dl .cl{font-size:16px}html.dl .prod{font-size:14px;color:var(--mut)}html.dl .prod .pi{width:24px;height:24px;border-radius:7px}html.dl .prod .pi svg{width:14px;height:14px}
+ html.dl th,html.dl td{padding:10px 6px}
+ html.dl .plt .stav{width:100%;padding-block:12px}
+ html.dl .rtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}html.dl .rtabs button{flex:none}
+ html.dl .rsec{padding:20px 12px 10px 18px}
+ html.dl .yqc{padding:16px}html.dl .yqv{font-size:26px}
+ html.dl .dlg{padding:22px 18px}
+}
+@media(max-width:350px){html.dl .ovk .kpi.hi b{font-size:33px}}
+@media(prefers-reduced-motion:reduce){html.dl *,html.dl *:before,html.dl *:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -920,21 +1067,23 @@ html.dl .dgboot .ln{background:#e3e8f4}
    <nav class="side" role="tablist">
     <div class="brand"><span class="bl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="3.6" height="8" rx="1.2" opacity=".6"/><rect x="10.2" y="8" width="3.6" height="12" rx="1.2" opacity=".8"/><rect x="16.4" y="4" width="3.6" height="16" rx="1.2"/></svg></span><b>Sledovanie výkonov</b></div>
     <label class="perw"><span>Obdobie</span><select id="per" aria-label="Obdobie"></select></label>
-    <button class="tab" role="tab" data-v="prehlad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Prehľad</button>
-    <button class="tab" role="tab" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg>Plán mesiaca</button>
-    <button class="tab" role="tab" data-v="hypo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9l1.8 1.8L12.5 7.5M7.5 15.5l1.8 1.8 3.2-3.3M14.5 9.5H17M14.5 16H17"/></svg>To do List</button>
-    <button class="tab" role="tab" data-v="klienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Rozpracovanosť klientov</button>
-    <button class="tab" role="tab" data-v="rok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="11" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/></svg>Ročný prehľad</button>
-    <button class="tab" role="tab" data-v="nast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>Nastavenia</button>
+    <div class="tabs">
+    <button class="tab" role="tab" data-v="prehlad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tf">Prehľad</span><span class="ts">Prehľad</span></button>
+    <button class="tab" role="tab" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg><span class="tf">Plán mesiaca</span><span class="ts">Plán</span></button>
+    <button class="tab" role="tab" data-v="hypo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9l1.8 1.8L12.5 7.5M7.5 15.5l1.8 1.8 3.2-3.3M14.5 9.5H17M14.5 16H17"/></svg><span class="tf">To do List</span><span class="ts">To do</span></button>
+    <button class="tab" role="tab" data-v="klienti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg><span class="tf">Rozpracovanosť klientov</span><span class="ts">Klienti</span></button>
+    <button class="tab" role="tab" data-v="rok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="11" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/></svg><span class="tf">Ročný prehľad</span><span class="ts">Rok</span></button>
+    <button class="tab" role="tab" data-v="nast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><span class="tf">Nastavenia</span><span class="ts">Nastavenia</span></button>
+    </div>
     <div class="sync" id="sync"></div>
    </nav>
    <div class="main" id="main"></div>
   </div>
 </div>
 <script>
-/* vzhľad: digitálny (predvolený) alebo klasický */
+/* vzhľad: svetlý (predvolený, html.dl), tmavý (html.dg) alebo klasický (bez triedy); DGON = svetlý aj tmavý */
 const THEME=(()=>{try{return localStorage.getItem('vykony-theme')||'light'}catch(e){return 'light'}})(),DGON=THEME!=='classic',DLON=THEME==='light';
-if(DGON){document.documentElement.classList.add('dg');if(DLON)document.documentElement.classList.add('dl');document.querySelector('meta[name=theme-color]').content=DLON?'#2b59ff':'#050915'}
+if(DGON){document.documentElement.classList.add(DLON?'dl':'dg');document.querySelector('meta[name=theme-color]').content=DLON?'#10162b':'#050915'}
 function fitZoom(){const z=Math.min(1.6,Math.max(1,innerWidth/1440));const d=document.documentElement;d.style.zoom=z;d.style.setProperty('--z',z)}
 function ZM(){return parseFloat(document.documentElement.style.zoom)||1}
 fitZoom();addEventListener('resize',fitZoom);
@@ -979,14 +1128,20 @@ const kc=c=>(DGON&&c&&KCM[String(c).toLowerCase()])||c;
 function gauge(p){const R0=46,C=2*Math.PI*R0,L=C*2/3,f=Math.max(0,Math.min(1,p||0)),rad=a=>a*Math.PI/180;
  let tk='';for(let k=0;k<=24;k++){const a=rad(150+10*k),r1=52,r2=k%6===0?59:56;tk+=`<line class="tk${k/24<=f+1e-9&&f>0?' on':''}" style="--k:${k}" x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60+r1*Math.sin(a)).toFixed(1)}" x2="${(60+r2*Math.cos(a)).toFixed(1)}" y2="${(60+r2*Math.sin(a)).toFixed(1)}"/>`}
  const e=rad(150);return `<svg class="dgg" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="dggr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#41e2ff"/><stop offset=".45" stop-color="#4673ff"/><stop offset="1" stop-color="#2f55f0"/></linearGradient></defs>${tk}<circle class="tr" cx="60" cy="60" r="${R0}" stroke-dasharray="${L} ${C}" transform="rotate(150 60 60)"/>${f>0?`<circle class="ar" cx="60" cy="60" r="${R0}" stroke-dasharray="${(L*f).toFixed(2)} ${C}" transform="rotate(150 60 60)"/>`:''}<g class="nd" style="transform:rotate(${(240*f).toFixed(1)}deg)"><line x1="60" y1="60" x2="${(60+38*Math.cos(e)).toFixed(1)}" y2="${(60+38*Math.sin(e)).toFixed(1)}"/></g><circle class="hub" cx="60" cy="60" r="4.5"/><text x="20" y="97" text-anchor="middle">0</text><text x="100" y="97" text-anchor="middle">100 %</text></svg>`}
-function kolac(ks){
+/* svetlý vzhľad: plnenie minima (oblúk s percentom) a tri stĺpce kvartálu */
+function goalL(R,CI,isM){const f=CI?Math.max(0,Math.min(1,R/CI)):0,C=2*Math.PI*52,L=C*3/4,pc=nf.format(CI?R/CI*100:0)+' %',d=nf.format(Math.abs(CI-R))+'\u00a0EH',T=nf.format(CI)+'\u00a0EH';
+ return `<div class="gw"><svg viewBox="0 0 120 112" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52" stroke-dasharray="${L} ${C}" transform="rotate(135 60 60)"/>${f>0?`<circle class="ar" cx="60" cy="60" r="52" stroke-dasharray="${(L*f).toFixed(2)} ${C}" transform="rotate(135 60 60)"/>`:''}</svg><b${pc.length>6?' class="lg"':''}>${pc}</b></div>
+ <div class="gt">${R>=CI?`<strong>Splnené</strong><span>${isM?'mesačné':'kvartálne'} minimum ${T}${R>CI?`, o ${d} viac`:''}</span>`:`<strong>Chýba ${d}</strong><span>do ${isM?'mesačného':'kvartálneho'} minima ${T}</span>`}</div>`}
+function qcols(mm,isM){const ks=[0,1,2].map(i=>qs(per)+i),t=ks.map(tot),mx=Math.max(S.min,...t.map(x=>Math.max(x.p,x.r)))||1,h=v=>(v/mx*100).toFixed(1);
+ return `<div class="qcs" role="img" aria-label="${ks.map((k,i)=>`${MN[k%12]}: ${nf.format(t[i].r)} z ${nf.format(t[i].p)} EH`).join(', ')}. Minimum ${nf.format(S.min)} EH.">${t.map((x,i)=>`<div class="qc${!isM||ks[i]===mm?' cur':''}" title="${MN[ks[i]%12]}: realizované ${nf.format(x.r)} EH, plán ${nf.format(x.p)} EH"><div class="qt"><i style="height:${h(x.p)}%"></i><u style="height:${h(x.r)}%"></u></div><em>${MN[ks[i]%12].slice(0,3)}</em></div>`).join('')}<div class="qm"><i style="bottom:${h(S.min)}%"></i><em style="bottom:${h(S.min)}%">${nf.format(S.min)}</em></div></div>`}
+function kolac(ks){const SW=DLON?22:30;
  const L=A.filter(a=>ks.includes(a.mk));
  const v=KAT.map((k,ki)=>({...k,ki})).filter(k=>k.on).map(({n,c,ki})=>({n,c:kc(c),e:L.filter(a=>katIdx(a)===ki).reduce((s,a)=>s+(pie==='r'?(a.re||0):a.pl),0)}));
  v.push({n:'Dojednotkovanie',c:'#b4bcc8',e:ks.reduce((s,mk)=>s+(pie==='r'?(dj(mk)[1]||0):dj(mk)[0]),0)});
  const vv=v.filter(x=>x.e>0);
  const T=v.reduce((s,x)=>s+x.e,0),R=70,C=2*Math.PI*R;let off=0;
- const arcs=T?v.filter(x=>x.e>0).map(x=>{const d=x.e/T*C,el=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.c}" stroke-width="30" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=d;return el}).join(''):`<circle r="${R}" cx="100" cy="100" fill="none" stroke="var(--line)" stroke-width="30"/>`;
- return `<div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Koláčový graf portfólia"><circle class="dgring" r="93" cx="100" cy="100"/><circle class="dgring2" r="93" cx="100" cy="100"/>${arcs}<text x="100" y="98" text-anchor="middle" class="pt">${nf.format(T)}</text><text x="100" y="120" text-anchor="middle" class="ps">EH ${pie==='r'?'aktuálne':'plánované'}</text></svg>
+ const arcs=T?v.filter(x=>x.e>0).map(x=>{const d=x.e/T*C,g=DLON&&vv.length>1?Math.max(d-3,1):d,el=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.c}" stroke-width="${SW}" stroke-dasharray="${g} ${C-g}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=d;return el}).join(''):`<circle r="${R}" cx="100" cy="100" fill="none" stroke="var(--line)" stroke-width="${SW}"/>`;
+ return `<div class="pie"><svg viewBox="${DLON?'18 18 164 164':'0 0 200 200'}" role="img" aria-label="Koláčový graf portfólia"><circle class="dgring" r="93" cx="100" cy="100"/><circle class="dgring2" r="93" cx="100" cy="100"/>${arcs}<text x="100" y="98" text-anchor="middle" class="pt${nf.format(T).length>5?' lg':''}">${nf.format(T)}</text><text x="100" y="120" text-anchor="middle" class="ps">EH ${pie==='r'?'aktuálne':'plánované'}</text></svg>
  <ul class="pl">${vv.length?'':'<li class="pe">Zatiaľ bez produkcie v tomto období.</li>'}${vv.map(x=>`<li><s style="background:${x.c}"></s><span>${esc(x.n)}</span><b>${nf.format(x.e)}</b><em>${T?nf.format(x.e/T*100):0} %</em></li>`).join('')}</ul></div>`;
 }
 const HY=[['Peter Deďo','kúpa RD',215000,'',''],['Roman Králik','refinanc',260000,'X','X'],['Filip Vadovič','refinanc',100000,'','']];
@@ -1006,10 +1161,10 @@ function prehlad(){
  return `<div class="mh"><div class="mhl"><h2>${isM?`Prehľad – ${MN[mm%12]} ${Math.floor(mm/12)}`:`Prehľad ${per[1]}. kvartálu ${per[0]}`}</h2>
  <div class="sw${isM?'':' q'}" role="group" aria-label="Obdobie prehľadu"><i></i><button data-ovm="m" aria-pressed="${isM}">Mesiac</button><button data-ovm="q" aria-pressed="${!isM}">Kvartál</button></div></div>
  <small>${cur?'stav k '+new Date().toLocaleDateString('sk-SK'):'plán kvartálu'}</small></div>
- <div class="kpis"><div class="kpi hi"><b>${nf.format(R)} EH</b><span>realizované z ${nf.format(P)} plánovaných${P&&!isM?` (${Math.round(R/P*100)} %)`:''}</span>${miniEH}</div>
+ <div class="kpis ovk"><div class="kpi hi">${DLON?`<div class="kh"><b>${nf.format(R)} <small>EH</small></b><span>realizované z ${nf.format(P)} plánovaných${P&&!isM?` (${Math.round(R/P*100)} %)`:''}</span>${isM?miniEH:''}</div>${qcols(mm,isM)}`:`<b>${nf.format(R)} EH</b><span>realizované z ${nf.format(P)} plánovaných${P&&!isM?` (${Math.round(R/P*100)} %)`:''}</span>${miniEH}`}</div>
  <div class="kpi money"><div class="coin" aria-hidden="true">€</div><b>${eur(R*S.bod)}</b><span>príjem z ${eur(P*S.bod)} plánovaných</span>${mini}</div>
- <div class="kpi goal${CI&&R>=CI?' met':''}"><b>${nf.format(R/CI*100)} %</b><span>plnenie ${isM?'mesačného minima':'minimálneho cieľa'} ${nf.format(CI)} EH, ${R>=CI?'splnené':'chýba '+nf.format(Math.max(CI-R,0))+' EH'}</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div>${gauge(CI?R/CI:0)}</div></div>
- <div class="grid2"><div class="box"><h3>${isM?`Aktuálne, plánované a minimum – ${MN[mm%12].toLowerCase()}`:'Aktuálne, plánované a minimum po mesiacoch'}</h3>
+ <div class="kpi goal${CI&&R>=CI?' met':''}">${DLON?goalL(R,CI,isM):`<b>${nf.format(R/CI*100)} %</b><span>plnenie ${isM?'mesačného minima':'minimálneho cieľa'} ${nf.format(CI)} EH, ${R>=CI?'splnené':'chýba '+nf.format(Math.max(CI-R,0))+' EH'}</span><div class="gbar"><i style="width:${Math.min(R/CI*100,100)}%"></i></div>${gauge(CI?R/CI:0)}`}</div></div>
+ <div class="grid2"><div class="box cmp${isM?' one':''}"><h3>${isM?`Aktuálne, plánované a minimum – ${MN[mm%12].toLowerCase()}`:'Aktuálne, plánované a minimum po mesiacoch'}</h3>
  <div class="legend" style="margin-bottom:6px"><span><s style="background:var(--g)"></s>aktuálne EH</span><span><s style="background:var(--plan)"></s>plánované EH</span><span><s style="background:var(--min)"></s>minimum ${nf.format(S.min)} EH</span></div>
  ${t.map((x,i)=>`<div class="mon">${isM?'':`<div class="mname">${MN[ks[i]%12]}</div>`}${[['Aktuálne',x.r,'var(--g)'],['Plánované',x.p,'var(--plan)'],['Minimum',S.min,'var(--min)']].map(([l,v,c])=>`<div class="brow"><span>${l}</span><div class="bt"><i style="width:${v/sc*100}%;background:${c};--bc:${c}"></i></div><span class="n">${nf.format(v)}</span></div>`).join('')}</div>`).join('')}
  <div class="axis"><span></span><div>${[0,1,2,3,4].map(k=>`<em style="left:${k*25}%">${nf.format(sc*k/4)}</em>`).join('')}</div><span></span></div>
@@ -1287,7 +1442,7 @@ const initTodo=()=>{
  main.addEventListener('drop',e=>{const l=e.target.closest('.tl');if(!l||dragId==null)return;e.preventDefault();
   const ph=document.getElementById('ph'),nx=ph?.nextElementSibling?.closest?.('.tc');const t=T.splice(T.findIndex(x=>x.id===dragId),1)[0];t.pr=l.dataset.pr;
   if(nx){T.splice(T.findIndex(x=>x.id===+nx.dataset.tid),0,t)}else{const lastI=T.map(x=>x.pr).lastIndexOf(t.pr);T.splice(lastI+1,0,t)}
-  dragId=null;render()});
+  dragId=null;trashHide();render()});
  main.addEventListener('submit',e=>{const f=e.target.closest('[data-tadd]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;T.push({id:++tid,t:v,pr:f.dataset.tadd,due:'',kl:'',typ:'',desc:'',sub:[],done:false,rep:'Neopakuje sa'});render();main.querySelector(`[data-tadd="${f.dataset.tadd}"] input`)?.focus()});
  main.addEventListener('input',e=>{if(e.target.id==='tq'){tq=e.target.value.toLowerCase();const pos=e.target.selectionStart;render();const q=document.getElementById('tq');q.focus();q.setSelectionRange(pos,pos)}});
  main.addEventListener('change',e=>{if(e.target.id==='thide'){tHide=e.target.checked;render()}});
@@ -1518,7 +1673,7 @@ function rok(){
   <div class="ycw"><svg class="ych" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf EH po mesiacoch"><defs><linearGradient id="dgbar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f55f0"/><stop offset="1" stop-color="#41e2ff"/></linearGradient></defs>${grid}${minL}${bars}</svg></div></div>
  <div class="box"><h3>Produkty podľa kvartálov</h3><p class="yhn">Realizované EH. Čím tmavšie políčko, tým silnejší kvartál pre daný produkt.</p>
   <div class="scroll"><table class="yh"><thead><tr><th>Produkt</th>${Q.map(x=>`<th class="n">Q${x.q}</th>`).join('')}<th class="n">Rok</th><th class="n">Podiel</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr${r.t?'':' class="z"'}><td><span class="ydot" style="background:${r.c}"></span>${esc(r.n)}</td>${r.v.map(v=>v==null?'<td class="n na">–</td>':`<td class="n"><span class="hc" style="--a:${v?(.12+.6*v/mx).toFixed(2):0}">${v?nf.format(v):'·'}</span></td>`).join('')}<td class="n"><b>${nf.format(r.t)}</b></td><td class="n">${RT?nf.format(r.t/RT*100):0} %</td></tr>`).join('')}
+  ${rows.map(r=>`<tr${r.t?'':' class="z"'}><td><span class="ydot" style="background:${r.c}"></span>${esc(r.n)}</td>${r.v.map(v=>v==null?'<td class="n na">–</td>':`<td class="n"><span class="hc${v/mx>.6?' hs':''}" style="--a:${v?(DLON&&v/mx>.6?1:.12+.6*v/mx).toFixed(2):0}">${v?nf.format(v):'·'}</span></td>`).join('')}<td class="n"><b>${nf.format(r.t)}</b></td><td class="n">${RT?nf.format(r.t/RT*100):0} %</td></tr>`).join('')}
   <tr class="sum"><td>Spolu</td>${Q.map(x=>`<td class="n">${x.on?nf.format(x.R):'–'}</td>`).join('')}<td class="n">${nf.format(YR)} EH</td><td></td></tr></tbody></table></div></div></div>`;
 }
 
@@ -1531,7 +1686,7 @@ function countUp(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
 function grow(){
  main.querySelectorAll('[style*="width:"]:not(th):not(td):not(input),.mm u,.trk u').forEach(el=>{const o=el.style.width;el.style.transition='none';el.style.width='0';el.offsetWidth;el.style.transition='width 1.125s cubic-bezier(.2,.8,.2,1)';el.style.width=o;setTimeout(()=>{el.style.transition=''},1250)});
  main.querySelectorAll('.pie circle[stroke-dasharray]').forEach(c=>{const d=c.getAttribute('stroke-dasharray'),C=d.split(' ').reduce((a,b)=>a+ +b,0);c.style.transition='none';c.style.strokeDasharray='0 '+C;c.getBoundingClientRect();c.style.transition='stroke-dasharray 1.125s cubic-bezier(.2,.8,.2,1)';c.style.strokeDasharray=d.split(' ').join('px ')+'px'});
- main.querySelectorAll('.dgg .ar').forEach(c=>{const [a,b]=c.getAttribute('stroke-dasharray').split(' ');c.style.transition='none';c.style.strokeDasharray='0 '+b;c.getBoundingClientRect();c.style.transition='stroke-dasharray 1.5s cubic-bezier(.2,.8,.2,1) .15s';c.style.strokeDasharray=a+'px '+b+'px'});
+ main.querySelectorAll('.dgg .ar,.gw .ar').forEach(c=>{const [a,b]=c.getAttribute('stroke-dasharray').split(' ');c.style.transition='none';c.style.strokeDasharray='0 '+b;c.getBoundingClientRect();c.style.transition='stroke-dasharray 1.5s cubic-bezier(.2,.8,.2,1) .15s';c.style.strokeDasharray=a+'px '+b+'px'});
  main.querySelectorAll('.dgg .nd').forEach(g=>{const t=g.style.transform;g.style.transition='none';g.style.transform='rotate(0deg)';g.getBoundingClientRect();g.style.transition='transform 1.6s cubic-bezier(.3,1.3,.45,1) .15s';g.style.transform=t});
  main.querySelectorAll('.kpi b,.pie .pt,.pb .row b,.pb .pc,.pb .op b,.tsb b,.yqv').forEach(countUp)}
 function goalCheck(){const cm=curMk(),r=tot(cm).r,pp=PER.find(x=>inQ(cm,x));
@@ -1548,7 +1703,7 @@ function moveInd(jump){if(!DGON)return;const t=tabs.find(x=>x.dataset.v===view);
  if(jump){dgInd.offsetWidth;dgInd.style.transition=''}}
 function dgAfter(){if(!DGON)return;const k=[view,rtab,per&&pl(per),mon,ovm,yr].join('|'),first=!dgKey;moveInd(first);if(k===dgKey)return;
  const vc=!first&&dgKey.split('|')[0]!==view;dgKey=k;
- if(vc||first){const t=tabs.find(x=>x.dataset.v===view),sd=t&&t.parentElement;if(sd&&sd.scrollWidth>sd.clientWidth+4)sd.scrollTo({left:t.offsetLeft-sd.clientWidth/2+t.offsetWidth/2,behavior:first?'auto':'smooth'})}
+ if(vc||first){const t=tabs.find(x=>x.dataset.v===view),sd=t&&t.closest('.side');if(sd&&sd.scrollWidth>sd.clientWidth+4)sd.scrollTo({left:t.offsetLeft-sd.clientWidth/2+t.offsetWidth/2,behavior:first?'auto':'smooth'})}
  if(RMQ.matches)return;
  [...main.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));
  main.classList.remove('dg-in');void main.offsetWidth;main.classList.add('dg-in');clearTimeout(dgT);dgT=setTimeout(()=>main.classList.remove('dg-in'),1600)}
@@ -1560,7 +1715,7 @@ if(DGON){
  if(!seen&&!RMQ.matches){const b=document.createElement('div');b.className='dgboot';b.setAttribute('role','presentation');
   const d=new Date(),dn=d.toLocaleDateString('sk-SK',{weekday:'long'});
   b.innerHTML=`<div class="bx"><div class="lg"><svg class="r" viewBox="0 0 118 118"><circle class="r1" cx="59" cy="59" r="56"/><circle class="r2" cx="59" cy="59" r="52"/></svg><div class="core"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="3.6" height="8" rx="1.2" opacity=".6"/><rect x="10.2" y="8" width="3.6" height="12" rx="1.2" opacity=".8"/><rect x="16.4" y="4" width="3.6" height="16" rx="1.2"/></svg></div></div><b>Sledovanie výkonov</b><small>${dn[0].toUpperCase()+dn.slice(1)}, ${d.getDate()}. ${MG[d.getMonth()]} ${d.getFullYear()}</small><div class="ln"><i></i></div></div>`;
-  document.body.appendChild(b);const close=()=>{if(b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),600)};b.addEventListener('click',close);setTimeout(close,1900)}}
+  document.body.appendChild(b);const close=()=>{if(b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),600)};b.addEventListener('click',close);setTimeout(close,DLON?1500:1900)}}
 function render(){
  if(!render.ok){render.ok=1;const v=lsGet('vykony-view'),r=lsGet('vykony-rtab');if(v&&/^(prehlad|plan|klienti|rok|hypo|nast)$/.test(v))view=v;if(r&&RS[r])rtab=r}
  lsSet('vykony-view',view);lsSet('vykony-rtab',rtab);
